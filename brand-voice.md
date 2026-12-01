@@ -44,29 +44,37 @@ It is not a writing tool. It is not an AI generator. It is a **thinking tool bui
 
 ## Design Language
 
-**Palette — Nautical: Maritime & Fog**
+**Palette — Steel & Indigo Ink (adopted Dec 2026; replaces the earlier "Nautical" spec and the forest-green build)**
+
+Variable names in `app/globals.css` still say `--green*` so nothing broke during the switch; the values are the ones below.
 
 | Token | Hex | Use |
 |---|---|---|
-| Primary (teal) | `#4A8C8C` | Buttons (hover), active states, accents, teal italic |
-| Teal dark | `#3A7070` | Hover states |
-| Page background | `#F2EDE4` | Sailcloth — warm canvas |
-| Off-white | `#EAE4DA` | Section backgrounds |
-| Paper | `#F7F3EC` | Card surfaces |
-| Deep sea ink | `#1B3A4B` | Nav background, dark sections, primary text |
-| Text mid | `#3D5560` | Secondary text |
-| Text soft | `#7A9099` | Muted labels, captions |
-| Border | `#D4C8B8` | Card and input borders |
-| Fog grey | `#8BA5A0` | Secondary accent, stat bars |
+| `--green` (indigo ink) | `#2A2760` | Primary buttons, headings accent, focus ring |
+| `--green-mid` (steel blue) | `#3E5C7A` | Hover, secondary accent |
+| `--green-light` (indigo-lavender) | `#5D57A8` | Links, small accents (6.19:1 on white) |
+| `--green-pale` (lavender wash) | `#EEEBF8` | Tinted surfaces, selected states |
+| `--green-border` (lavender border) | `#D3CDEE` | Tinted borders |
+| `--lavender` | `#B9B2E0` | Text and marks on dark bands only (6.75:1 on ink) |
+| `--text-dark` | `#1B1A33` | Body text, footer ground |
+| `--text-mid` | `#47455F` | Secondary text (9.19:1) |
+| `--text-soft` | `#646280` | Labels, captions (5.83:1 on white) |
+| `--off-white` / `--paper` / `--warm-white` | `#F3F2F8` / `#F8F7FC` / `#FBFBFD` | Cool page grounds |
+| `--border` | `#DEDCEA` | Card and input borders |
 
-**Typography:**
-- Headers: **EB Garamond** — classical, warm, literary
-- Body/UI: **Lato** — clean, readable, modern
-- Mono: **JetBrains Mono** — labels, timestamps, code
+**Gradients (on purpose, not decoration everywhere):**
+- `--grad-ink`: `135deg, #1B1A33 → #2A2760 → #3E5C7A`. Dark bands, the Pro pricing card, the plan badge.
+- `--grad-lavender`: `180deg, #FBFBFD → #EEEBF8`. Auth and legal page grounds.
+- Buttons stay solid. No rainbow or multi-hue gradients on controls.
+
+**Typography (self-hosted from /public/fonts, SIL OFL):**
+- Display: **Playfair Display**
+- Body/UI: **DM Sans**
+- Mono: **JetBrains Mono**, data labels only
 
 **Border radius:** 9px buttons, 12px cards.
 
-**The visual feeling:** A maritime chart table in a well-lit cabin. Deep ink, warm canvas, sea glass. Nothing decorative — everything purposeful.
+**The visual feeling:** ink on a steel-blue evening sky, lavender light at the edges. Calm, literary, precise.
 
 ## Framework System (Core Product Element)
 

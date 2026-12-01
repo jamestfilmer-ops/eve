@@ -220,7 +220,7 @@ function DashboardInner() {
                               <div style={{
                                 height: '100%', borderRadius: '2px',
                                 width: Math.round((p.sceneDone / p.sceneCount) * 100) + '%',
-                                background: 'linear-gradient(90deg, #2D5016, var(--green))',
+                                background: 'linear-gradient(90deg, #2A2760, var(--green))',
                                 transition: 'width 0.3s ease',
                               }} />
                             </div>

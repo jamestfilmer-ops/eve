@@ -1,47 +1,68 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@300;400;500&display=swap');
 @import "tailwindcss";
+
+/* Self-hosted variable fonts (SIL OFL, licences in /public/fonts).
+   Replaces the Google Fonts @import, which the Tailwind 4 build stripped: the
+   live site was rendering Georgia + system-ui. Also: no third-party font requests. */
+@font-face{font-family:'Playfair Display';font-style:normal;font-display:swap;font-weight:400 900;src:url('/fonts/playfair-display-latin-wght-normal.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Playfair Display';font-style:normal;font-display:swap;font-weight:400 900;src:url('/fonts/playfair-display-latin-ext-wght-normal.woff2') format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Playfair Display';font-style:italic;font-display:swap;font-weight:400 900;src:url('/fonts/playfair-display-latin-wght-italic.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Playfair Display';font-style:italic;font-display:swap;font-weight:400 900;src:url('/fonts/playfair-display-latin-ext-wght-italic.woff2') format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:normal;font-display:swap;font-weight:100 1000;src:url('/fonts/dm-sans-latin-wght-normal.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:normal;font-display:swap;font-weight:100 1000;src:url('/fonts/dm-sans-latin-ext-wght-normal.woff2') format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'DM Sans';font-style:italic;font-display:swap;font-weight:100 1000;src:url('/fonts/dm-sans-latin-wght-italic.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'DM Sans';font-style:italic;font-display:swap;font-weight:100 1000;src:url('/fonts/dm-sans-latin-ext-wght-italic.woff2') format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:100 800;src:url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-display:swap;font-weight:100 800;src:url('/fonts/jetbrains-mono-latin-ext-wght-normal.woff2') format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'JetBrains Mono';font-style:italic;font-display:swap;font-weight:100 800;src:url('/fonts/jetbrains-mono-latin-wght-italic.woff2') format('woff2-variations');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'JetBrains Mono';font-style:italic;font-display:swap;font-weight:100 800;src:url('/fonts/jetbrains-mono-latin-ext-wght-italic.woff2') format('woff2-variations');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 /* ─── Design Tokens ──────────────────────────────────────────── */
 :root {
-  --green:        #2D5016;
-  --green-mid:    #3a6b1c;
-  --green-light:  #4a8a24;
-  --green-pale:   #EFF6E7;
-  --green-border: #C3D9A8;
-  --green-glow:   rgba(45,80,22,0.18);
-  --green-glow-strong: rgba(45,80,22,0.30);
+  --green:        #2A2760;  /* indigo ink — primary actions (name kept for compatibility) */
+  --green-mid:    #3E5C7A;  /* steel blue — hover */
+  --green-light:  #5D57A8;  /* indigo-lavender — links, small accents (6.19:1 on white) */
+  --green-pale:   #EEEBF8;  /* lavender wash */
+  --green-border: #D3CDEE;  /* lavender border */
+  --green-glow:   rgba(42,39,96,0.18);
+  --green-glow-strong: rgba(42,39,96,0.30);
   --amber:        #B5700A;
   --amber-pale:   #FEF3E2;
   --amber-border: #F5C57A;
-  --off-white:    #F5F2EC;
-  --warm-white:   #FDFCF9;
-  --paper:        #FAF8F4;
-  --border:       #E0D8CE;
-  --border-mid:   #CCC3B8;
-  --text-dark:    #18140F;
-  --text-mid:     #4A433D;  /* darkened from #56504A — WCAG AA 5.0:1 on off-white */
-  --text-soft:    #8A837C;
+  --off-white:    #F3F2F8;
+  --warm-white:   #FBFBFD;
+  --paper:        #F8F7FC;
+  --border:       #DEDCEA;
+  --border-mid:   #C9C6DB;
+  --text-dark:    #1B1A33;
+  --text-mid:     #47455F;  /* 9.19:1 on white */
+  --text-soft:    #646280;  /* 5.83:1 on white, was #646280 at 3.74:1 */
+  /* Brand gradients — steel blue, indigo ink, lavender */
+  --steel:        #3E5C7A;
+  --lavender:     #B9B2E0;
+  --grad-ink:     linear-gradient(135deg, #1B1A33 0%, #2A2760 48%, #3E5C7A 100%);
+  --grad-lavender: linear-gradient(180deg, #FBFBFD 0%, #EEEBF8 100%);
   --font-display: 'Playfair Display', Georgia, serif;
   --font-ui:      'DM Sans', system-ui, sans-serif;
   --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
 
   /* Aliases — referenced in pricing, paywall, and other pages */
   --white:        #FFFFFF;
-  --font-sans:    'DM Sans', system-ui, sans-serif;  /* alias for --font-ui */
+  --font-sans:    'DM Sans', system-ui, sans-serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;  /* used by ~95 inline styles; was undefined */  /* alias for --font-ui */
 
   /* Layered shadow system */
-  --shadow-xs:    0 1px 2px rgba(26,20,15,0.07);
-  --shadow-sm:    0 1px 3px rgba(26,20,15,0.06), 0 4px 14px rgba(26,20,15,0.05);
-  --shadow-md:    0 2px 6px rgba(26,20,15,0.07), 0 10px 32px rgba(26,20,15,0.08);
-  --shadow-lg:    0 4px 12px rgba(26,20,15,0.09), 0 20px 56px rgba(26,20,15,0.10);
-  --shadow-xl:    0 8px 24px rgba(26,20,15,0.11), 0 32px 72px rgba(26,20,15,0.12);
-  --shadow-green: 0 4px 20px rgba(45,80,22,0.28), 0 1px 4px rgba(45,80,22,0.18);
+  --shadow-xs:    0 1px 2px rgba(27,26,51,0.07);
+  --shadow-sm:    0 1px 3px rgba(27,26,51,0.06), 0 4px 14px rgba(27,26,51,0.05);
+  --shadow-md:    0 2px 6px rgba(27,26,51,0.07), 0 10px 32px rgba(27,26,51,0.08);
+  --shadow-lg:    0 4px 12px rgba(27,26,51,0.09), 0 20px 56px rgba(27,26,51,0.10);
+  --shadow-xl:    0 8px 24px rgba(27,26,51,0.11), 0 32px 72px rgba(27,26,51,0.12);
+  --shadow-green: 0 4px 20px rgba(42,39,96,0.24), 0 1px 4px rgba(42,39,96,0.16);
 
   /* Dark surface shadow — for green blocks, footer, Pro tile */
   --shadow-dark:
     inset 0 1px 0 rgba(255,255,255,0.08),
-    0 4px 20px rgba(26,20,15,0.20),
-    0 1px 4px rgba(26,20,15,0.14);
+    0 4px 20px rgba(27,26,51,0.20),
+    0 1px 4px rgba(27,26,51,0.14);
 
   /* Easing curves — spring dialed back to feel precise, not bouncy */
   --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
@@ -253,7 +274,7 @@ input, textarea, select, button {
 }
 .input:focus {
   border-color: var(--green-light);
-  box-shadow: 0 0 0 3px rgba(74,138,36,0.13);
+  box-shadow: 0 0 0 3px rgba(93,87,168,0.13);
   background: #fff;
 }
 .input::placeholder {
@@ -373,7 +394,7 @@ input, textarea, select, button {
   background: linear-gradient(90deg, var(--green-light), var(--green));
   border-radius: 3px;
   transition: width 0.7s var(--ease-out);
-  box-shadow: 0 0 6px rgba(45,80,22,0.3);
+  box-shadow: 0 0 6px rgba(42,39,96,0.3);
 }
 
 /* ─── Empty state ────────────────────────────────────────────── */
@@ -465,13 +486,13 @@ input, textarea, select, button {
 
 /* ─── Gradient text ───────────────────────────────────────────── */
 .text-gradient {
-  background: linear-gradient(135deg, #18140F 0%, var(--green-mid) 55%, #3a8020 100%);
+  background: linear-gradient(135deg, #1B1A33 0%, var(--green-mid) 55%, #3a8020 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .text-gradient-green {
-  background: linear-gradient(135deg, #2D5016 0%, #4a9a28 60%, #2D5016 100%);
+  background: linear-gradient(135deg, #2A2760 0%, #4a9a28 60%, #2A2760 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -496,7 +517,7 @@ input, textarea, select, button {
 /* ─── Glow pulse ─────────────────────────────────────────────── */
 @keyframes glowPulse {
   0%, 100% { box-shadow: var(--shadow-green); }
-  50%       { box-shadow: 0 4px 32px rgba(45,80,22,0.48), 0 1px 6px rgba(45,80,22,0.24); }
+  50%       { box-shadow: 0 4px 32px rgba(42,39,96,0.48), 0 1px 6px rgba(42,39,96,0.24); }
 }
 .glow-pulse { animation: glowPulse 3s ease-in-out infinite; }
 
@@ -527,8 +548,8 @@ input, textarea, select, button {
 .card-lift:hover {
   transform: translateY(-3px);
   box-shadow:
-    0 8px 32px rgba(45,80,22,0.10),
-    0 2px 6px rgba(26,20,15,0.07),
+    0 8px 32px rgba(42,39,96,0.10),
+    0 2px 6px rgba(27,26,51,0.07),
     inset 0 1px 0 rgba(255,255,255,0.92);
   border-color: var(--green-border);
 }
@@ -1191,7 +1212,7 @@ input, textarea, select, button {
 /* ── Green hero gradient overlay ───────────────────────────────── */
 .hero-green {
   background:
-    linear-gradient(160deg, #1e3a0c 0%, var(--green) 45%, #3a6b1c 100%);
+    linear-gradient(160deg, #1e3a0c 0%, var(--green) 45%, #3E5C7A 100%);
 }
 
 /* ── Subtle grain on green sections ────────────────────────────── */
@@ -1374,8 +1395,8 @@ input, textarea, select, button {
 }
 .lesson-card-available:hover {
   box-shadow:
-    0 6px 24px rgba(45,80,22,0.09),
-    0 2px 6px rgba(26,20,15,0.06),
+    0 6px 24px rgba(42,39,96,0.09),
+    0 2px 6px rgba(27,26,51,0.06),
     inset 0 1px 0 rgba(255,255,255,0.92);
   transform: translateY(-2px);
   border-color: var(--green-border);
@@ -1552,3 +1573,15 @@ nav[data-scrolled="true"] {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* Frameworks page: extra frameworks list stacks on phones */
+@media (max-width: 640px) { .fw-more-row { grid-template-columns: 1fr !important; } }
+
+/* Links styled as buttons (replaces <a><button> nesting) */
+a.btn-primary, a.btn-ghost { display: inline-flex; align-items: center; text-decoration: none; }
+
+/* Legal pages */
+.legal-body p { margin: 0 0 12px; }
+.legal-body ul { margin: 0 0 12px; padding-left: 20px; }
+.legal-body li { margin-bottom: 6px; }
+.legal-body a { color: var(--green); }

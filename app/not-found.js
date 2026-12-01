@@ -1,5 +1,11 @@
 import Link from 'next/link'
 
+export const metadata = {
+  title: 'Page not found',
+  robots: { index: false },
+  alternates: { canonical: null },
+}
+
 export default function NotFound() {
   return (
     <div style={{
@@ -8,7 +14,7 @@ export default function NotFound() {
     }}>
       <div style={{ maxWidth: '480px' }}>
         <p style={{
-          fontFamily: 'Playfair Display, serif', fontSize: '100px', fontWeight: '700',
+          fontFamily: 'var(--font-display)', fontSize: '100px', fontWeight: '700',
           color: 'var(--green-pale)', lineHeight: '1', marginBottom: '8px',
           letterSpacing: '-4px',
         }}>404</p>
@@ -19,12 +25,8 @@ export default function NotFound() {
           Nothing here. Try heading back to the dashboard or the craft library.
         </p>
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/dashboard" style={{ textDecoration: 'none' }}>
-            <button className="btn-primary">Go to Dashboard</button>
-          </Link>
-          <Link href="/" style={{ textDecoration: 'none' }}>
-            <button className="btn-ghost">Home</button>
-          </Link>
+          <Link href="/dashboard" className="btn-primary">Go to Dashboard</Link>
+          <Link href="/" className="btn-ghost">Home</Link>
         </div>
       </div>
     </div>

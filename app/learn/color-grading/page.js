@@ -4,7 +4,7 @@ import { WikiImage } from '../../components/CraftImage'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: 'Color Grading as Storytelling | Eve',
+  title: 'Color Grading as Storytelling',
   description: 'How color grading shapes mood, genre, and character in film. The teal-orange look, desaturation, bleach bypass, and what each grade communicates to audiences.',
 }
 
@@ -104,7 +104,7 @@ export default function ColorGradingLesson() {
         </div>
       </div>
 
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '740px', margin: '0 auto' }}>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 5vw, 46px)', fontWeight: '700', color: '#fff', lineHeight: '1.15', marginBottom: '20px' }}>
             Color Grading as Storytelling

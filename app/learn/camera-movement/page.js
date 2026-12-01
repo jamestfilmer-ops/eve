@@ -3,7 +3,7 @@ import PaywallBlur from '../../components/PaywallBlur'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: 'Camera Movement and Emotional Meaning | Eve',
+  title: 'Camera Movement and Emotional Meaning',
   description: 'What dolly, zoom, handheld, steadicam, pan, tilt, and crane shots communicate emotionally. How camera movement creates meaning before any actor speaks.',
   keywords: 'camera movement film meaning, dolly shot emotion, handheld camera effect, steadicam storytelling, zoom shot meaning, tracking shot film',
 }
@@ -132,7 +132,7 @@ export default function CameraMovementLesson() {
       </div>
 
       {/* Hero */}
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '740px', margin: '0 auto' }}>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 5vw, 46px)', fontWeight: '700', color: '#fff', lineHeight: '1.15', marginBottom: '20px' }}>
             Camera Movement and Emotional Meaning

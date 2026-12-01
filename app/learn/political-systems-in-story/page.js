@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Political Systems in Story | Eve',
+  title: 'Political Systems in Story',
   description: 'How political structure shapes character behavior, creates stakes, and generates conflict — without turning your script into a lecture.',
 }
 

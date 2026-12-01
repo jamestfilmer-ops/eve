@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase'
 import { useRouter } from 'next/navigation'
 import { useToast } from '../components/Toast'
 import { SkeletonPage } from '../components/Skeleton'
+import { isLimitError, limitMessage } from '../../lib/planUtils'
 
 export const dynamic = 'force-dynamic'
 
@@ -225,7 +226,7 @@ export default function IdeasPage() {
       .from('ideas').insert({ user_id: user.id, type: newIdea.type, text: newIdea.text, pinned: false })
       .select().single()
     if (error) {
-      toast.error('Could not save idea. Try again.')
+      toast.error(isLimitError(error) ? limitMessage(error) : 'Could not save idea. Try again.')
     } else {
       setIdeas(prev => [data, ...prev])
       setNewIdea({ type: 'One-liner', text: '' })
@@ -319,7 +320,7 @@ export default function IdeasPage() {
             placeholder={
               newIdea.type === 'Dialogue'   ? 'Write the line exactly as you heard it in your head...' :
               newIdea.type === 'One-liner'  ? 'A single sentence that captures the whole story...' :
-              newIdea.type === 'Scene'      ? 'Describe the scene —what happens, what it feels like...' :
+              newIdea.type === 'Scene'      ? 'Describe the scene — what happens, what it feels like...' :
               newIdea.type === 'Character'  ? "Who is this person? What's the one thing that makes them interesting?" :
               newIdea.type === 'Theme'      ? 'A statement, a question, or a contradiction...' :
               'Write it down...'

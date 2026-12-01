@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Building Factions | Eve',
+  title: 'Building Factions',
   description: 'Factions are not decoration. They are the machinery of conflict. How to build groups that drive story rather than fill a wiki.',
 }
 

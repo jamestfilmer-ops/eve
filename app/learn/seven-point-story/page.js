@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function Lesson() {
   const points = [
-    { num: 1, name: 'Hook', position: 'Start', color: '#EFF6E7', border: '#6AAF3D', text: '#2D5016',
+    { num: 1, name: 'Hook', position: 'Start', color: '#EEEBF8', border: '#6AAF3D', text: '#2A2760',
       desc: 'The starting state — the opposite of the resolution. If your character ends the story confident and connected, they begin isolated and afraid. The hook establishes what needs to change, without yet suggesting that it will.',
       note: 'Write your resolution first, then write the hook as its mirror image.' },
     { num: 2, name: 'Plot Turn 1', position: '25%', color: '#F0F2FF', border: '#6366F1', text: '#4338CA',
@@ -26,7 +26,7 @@ export default function Lesson() {
     { num: 6, name: 'Plot Turn 2', position: '75%', color: '#F0F2FF', border: '#6366F1', text: '#4338CA',
       desc: 'The protagonist gains the final piece they need to reach the resolution — information, an object, an ally, an internal shift. This is not victory. It is the thing that makes victory possible. The climax can now be fought.',
       note: 'Plant this in Act 1. It should feel inevitable in retrospect.' },
-    { num: 7, name: 'Resolution', position: 'End', color: '#EFF6E7', border: '#6AAF3D', text: '#2D5016',
+    { num: 7, name: 'Resolution', position: 'End', color: '#EEEBF8', border: '#6AAF3D', text: '#2A2760',
       desc: 'The opposite of the hook. The protagonist has become what they needed to become. The conflict is resolved — not necessarily happily, but completely. Everything that was established in the hook has been answered.',
       note: 'Write this before anything else. The resolution is the compass point the entire structure navigates toward.' },
   ]
@@ -49,7 +49,7 @@ export default function Lesson() {
         </div>
       </div>
 
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }} className="fade-up">
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 38px)', fontWeight: '700', color: '#fff', lineHeight: '1.2', marginBottom: '16px' }}>
             Dan Wells&apos; Seven-Point Story Structure

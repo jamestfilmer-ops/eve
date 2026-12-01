@@ -41,19 +41,30 @@ export async function POST(req) {
         const userId = sub.metadata?.supabase_user_id
         if (!userId) break
 
-        const priceId = sub.items.data[0]?.price?.id
+        const item = sub.items?.data?.[0]
+        const priceId = item?.price?.id
         const plan = getPlanFromPriceId(priceId)
-        const status = sub.status // active, trialing, past_due, canceled
+        const status = sub.status // active, trialing, past_due, unpaid, canceled, incomplete
 
-        await supabase
+        // Stripe API 2025-03+ moved current_period_end onto the subscription item.
+        // An invalid date here used to throw and 500 the webhook, so Pro never activated.
+        const periodEnd = item?.current_period_end ?? sub.current_period_end
+        const expires = Number.isFinite(periodEnd) ? new Date(periodEnd * 1000).toISOString() : null
+
+        // past_due keeps Pro while Stripe retries the card (Smart Retries); unpaid/canceled ends it
+        const keepsAccess = status === 'active' || status === 'trialing' || status === 'past_due'
+
+        const { error } = await supabase
           .from('profiles')
           .update({
-            plan: status === 'active' || status === 'trialing' ? plan : 'free',
+            plan: keepsAccess ? plan : 'free',
+            stripe_customer_id: typeof sub.customer === 'string' ? sub.customer : sub.customer?.id,
             stripe_subscription_id: sub.id,
             stripe_subscription_status: status,
-            plan_expires_at: new Date(sub.current_period_end * 1000).toISOString(),
+            plan_expires_at: expires,
           })
           .eq('id', userId)
+        if (error) throw error
         break
       }
 
@@ -91,8 +102,21 @@ export async function POST(req) {
         break
       }
 
+      case 'checkout.session.completed': {
+        // Links the Stripe customer to the account as soon as checkout finishes.
+        // The plan itself is set by customer.subscription.created/updated above.
+        const cs = event.data.object
+        const userId = cs.client_reference_id || cs.metadata?.supabase_user_id
+        if (userId && cs.customer) {
+          await supabase.from('profiles')
+            .update({ stripe_customer_id: typeof cs.customer === 'string' ? cs.customer : cs.customer.id })
+            .eq('id', userId)
+        }
+        break
+      }
+
       default:
-        // Unhandled event type —ignore
+        // Unhandled event type — ignore
         break
     }
   } catch (err) {

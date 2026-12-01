@@ -7,6 +7,8 @@ import Link from 'next/link'
 import { supabase } from '../../lib/supabase'
 import { useToast } from '../components/Toast'
 import { FRAMEWORK_GUIDED_PROMPTS, UNIVERSAL_PREMISE_QUESTIONS } from '../../lib/storyStarterPrompts'
+import { usePlan } from '../components/usePlan'
+import { FREE_LIMITS, isLimitError, limitMessage } from '../../lib/planUtils'
 
 // ─── Framework selector data ─────────────────────────────────────────────────
 const FRAMEWORKS = [
@@ -117,6 +119,7 @@ function GuidedTextarea({ prompt, hint, placeholder, value, onChange, minHeight 
 export default function StoryStarter() {
   const router = useRouter()
   const toast = useToast()
+  const { plan } = usePlan()
 
   const [step, setStep] = useState(0)
   const [user, setUser] = useState(null)
@@ -185,7 +188,7 @@ export default function StoryStarter() {
       if (error) throw error
       project = data
     } catch (e) {
-      toast.error('Could not create project.')
+      toast.error(isLimitError(e) ? limitMessage(e) : 'Could not create project.')
       setSaving(false)
       return
     }
@@ -207,7 +210,12 @@ export default function StoryStarter() {
           status:      wizardAnswer ? 'in_progress' : 'draft',
         }
       })
-      await supabase.from('scenes').insert(scenes)
+      // Free plan: only the first FREE_LIMITS.scenes beats fit (the database enforces this too)
+      const toInsert = plan === 'free' ? scenes.slice(0, FREE_LIMITS.scenes) : scenes
+      await supabase.from('scenes').insert(toInsert)
+      if (toInsert.length < scenes.length) {
+        toast.success(`Added the first ${toInsert.length} beats. Pro adds all ${scenes.length}.`)
+      }
     }
 
     // 3. Save premise notes as a session_beat
@@ -447,10 +455,10 @@ export default function StoryStarter() {
           disabled={saving}
           style={{
             width: '100%', padding: '16px', borderRadius: '10px', border: 'none',
-            background: saving ? 'var(--text-soft)' : 'linear-gradient(135deg, #3a6b1e 0%, var(--green) 100%)',
+            background: saving ? 'var(--text-soft)' : 'linear-gradient(135deg, #3E5C7A 0%, var(--green) 100%)',
             color: '#fff', fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '16px',
             cursor: saving ? 'not-allowed' : 'pointer',
-            boxShadow: saving ? 'none' : '0 4px 16px rgba(74,138,36,0.35), inset 0 1px 0 rgba(255,255,255,0.15)',
+            boxShadow: saving ? 'none' : '0 4px 16px rgba(93,87,168,0.35), inset 0 1px 0 rgba(255,255,255,0.15)',
             transition: 'all 0.2s ease',
           }}
         >
@@ -500,7 +508,7 @@ export default function StoryStarter() {
                   color: canAdvance() ? '#fff' : 'var(--text-soft)',
                   fontFamily: 'var(--font-ui)', fontSize: '14px', fontWeight: '700',
                   cursor: canAdvance() ? 'pointer' : 'not-allowed',
-                  boxShadow: canAdvance() ? '0 2px 8px rgba(74,138,36,0.25)' : 'none',
+                  boxShadow: canAdvance() ? '0 2px 8px rgba(93,87,168,0.25)' : 'none',
                   transition: 'all 0.15s ease',
                 }}
               >

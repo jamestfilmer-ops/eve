@@ -4,7 +4,7 @@ import { UnsplashImage } from '../../components/CraftImage'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: 'Composition and Meaning—Framing, Rule of Thirds, Negative Space | Eve',
+  title: 'Composition and Meaning—Framing, Rule of Thirds, Negative Space',
   description: 'How framing communicates power, isolation, and longing. Rule of thirds, headroom, lead room, and the compositions that give scenes meaning without dialogue.',
 }
 
@@ -76,7 +76,7 @@ export default function CompositionLesson() {
         </div>
       </div>
 
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '740px', margin: '0 auto' }}>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 5vw, 46px)', fontWeight: '700', color: '#fff', lineHeight: '1.15', marginBottom: '20px' }}>
             Composition: The Frame as Argument

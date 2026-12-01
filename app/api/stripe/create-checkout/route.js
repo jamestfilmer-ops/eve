@@ -18,7 +18,19 @@ async function getAuthUser(request) {
   return user ?? null
 }
 
+// Test keys always work. Live keys only work once STRIPE_LIVE_ENABLED=true is set,
+// so a live key sitting in Production can't take real money before launch day.
+function checkoutAllowed() {
+  const key = process.env.STRIPE_SECRET_KEY || ''
+  if (!key) return false
+  if (key.startsWith('sk_test_') || key.startsWith('rk_test_')) return true
+  return process.env.STRIPE_LIVE_ENABLED === 'true'
+}
+
 export async function POST(req) {
+  if (!checkoutAllowed()) {
+    return Response.json({ error: 'Pro subscriptions open soon. Early accounts have everything unlocked in the meantime.' }, { status: 503 })
+  }
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
   try {
     // ── Auth: derive userId from verified session, never from body ──
@@ -65,16 +77,27 @@ export async function POST(req) {
         .eq('id', userId)
     }
 
+    // Send people back to the deployment they came from (preview or production)
+    const origin = req.headers.get('origin') || process.env.NEXT_PUBLIC_SITE_URL
+    const annual = priceKey.endsWith('_annual')
+
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       mode: 'subscription',
-      payment_method_types: ['card'],
       line_items: [{ price: priceId, quantity: 1 }],
-      success_url: `${process.env.NEXT_PUBLIC_SITE_URL}/dashboard?upgraded=true`,
-      cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL}/pricing`,
+      success_url: `${origin}/pricing?upgraded=1`,
+      cancel_url: `${origin}/pricing?checkout=${annual ? 'annual' : 'monthly'}`,
       allow_promotion_codes: true,
+      client_reference_id: userId,
+      metadata: { supabase_user_id: userId },
       subscription_data: {
         metadata: { supabase_user_id: userId },
+      },
+      // Auto-renewal disclosure shown next to Stripe's pay button
+      custom_text: {
+        submit: {
+          message: `Eve Pro renews automatically every ${annual ? 'year' : 'month'} at this price until you cancel. Cancel anytime from Profile > Manage billing in Eve. See Eve's Terms and Refund Policy.`,
+        },
       },
     })
 

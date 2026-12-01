@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'The World Bible | Eve',
+  title: 'The World Bible',
   description: 'What a world bible is, what belongs in it, and how professional writers use it — as a living document, not a finished product.',
 }
 

@@ -4,7 +4,7 @@ import { WikiImage, ImagePair } from '../../components/CraftImage'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: 'Color Theory in Film and Fiction—Visual Storytelling | Eve',
+  title: 'Color Theory in Film and Fiction—Visual Storytelling',
   description: 'How color functions as storytelling language. Red, blue, yellow, and the psychological associations that make color one of the fastest communicators in film.',
 }
 
@@ -256,7 +256,7 @@ export default function ColorTheoryLesson() {
       </div>
 
       {/* Hero */}
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '740px', margin: '0 auto' }}>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 5vw, 46px)', fontWeight: '700', color: '#fff', lineHeight: '1.15', marginBottom: '20px' }}>
             Color Theory in Film and Fiction

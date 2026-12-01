@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Idea Bank | Eve',
+  title: 'Idea Bank',
   description: 'Capture story fragments, one-liners, scene sparks, and half-formed ideas before they disappear. Your personal idea bank in Eve.',
 }
 

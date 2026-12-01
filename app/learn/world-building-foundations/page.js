@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'World-Building Foundations | Eve',
+  title: 'World-Building Foundations',
   description: 'What world-building actually means for screenwriters and story writers — and why the novelist\'s approach will sink your script.',
 }
 

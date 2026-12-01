@@ -1,64 +1,28 @@
 'use client'
 import Link from 'next/link'
-import { useState, useEffect } from 'react'
-import { supabase } from '../../lib/supabase'
+import { usePlan } from './usePlan'
+import { PAYWALL_LAUNCHED } from '../../lib/planUtils'
 
 // PaywallBlur — wraps lesson body content for paid-only lessons.
 // Free users and guests see the first ~400px then hit an upgrade gate.
 // Pass slug prop so free lessons can bypass the check entirely.
 
 export default function PaywallBlur({ children, slug }) {
-  // PAYWALL_ENFORCEMENT: disabled until Stripe is wired and users can actually purchase Pro.
-  // When Stripe is live, delete the next line. The rest of the logic is ready.
-  return <>{children}</>
+  const { status: who, plan } = usePlan()
+  const status = who === 'loading' ? 'loading' : plan === 'pro' ? 'pro' : who === 'guest' ? 'guest' : 'free'
 
-  // PAYWALL_DISABLED env flag: set NEXT_PUBLIC_PAYWALL_DISABLED=true in .env.local for testing.
-  // Never set this in production Vercel environment variables.
-  const PAYWALL_DISABLED = process.env.NEXT_PUBLIC_PAYWALL_DISABLED === 'true'
-  if (PAYWALL_DISABLED) return <>{children}</>
-
-  const [status, setStatus] = useState('loading') // loading | free | pro | guest
-
-  useEffect(() => {
-    let mounted = true
-    async function check() {
-      try {
-        const { data: { session } } = await supabase.auth.getSession()
-        if (!session) { if (mounted) setStatus('guest'); return }
-        const { data: profile } = await supabase
-          .from('profiles')
-          .select('plan')
-          .eq('id', session.user.id)
-          .single()
-        if (!mounted) return
-        const plan = profile?.plan
-        setStatus(plan && plan !== 'free' ? 'pro' : 'free')
-      } catch {
-        if (mounted) setStatus('guest')
-      }
-    }
-    check()
-    return () => { mounted = false }
-  }, [])
-
-  // Pro users always get full content
+  // Pro users (and everyone, until the paywall is switched on for them) get full content
   if (status === 'pro') return <>{children}</>
 
   // Loading state — show blurred preview to avoid layout flash
   if (status === 'loading') {
+    // Before launch nobody is gated by default, so don't clip while we check
+    if (!PAYWALL_LAUNCHED) return <>{children}</>
     return (
-      <div style={{ position: 'relative' }}>
+      <div style={{ position: 'relative' }} aria-busy="true">
         <div style={{ maxHeight: '400px', overflow: 'hidden', position: 'relative', pointerEvents: 'none' }}>
           {children}
-          <div style={{
-            position: 'absolute', bottom: 0, left: 0, right: 0, height: '260px',
-            background: 'linear-gradient(to bottom, rgba(245,242,236,0) 0%, rgba(245,242,236,0.75) 50%, var(--off-white) 80%)',
-          }} />
         </div>
-        <div style={{ textAlign: 'center', padding: '48px 24px', background: 'var(--off-white)' }}>
-          <div style={{ width: '22px', height: '22px', borderRadius: '50%', border: '2px solid var(--green-border)', borderTopColor: 'var(--green)', animation: 'spin 0.7s linear infinite', margin: '0 auto' }} />
-        </div>
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
       </div>
     )
   }
@@ -72,7 +36,7 @@ export default function PaywallBlur({ children, slug }) {
         {children}
         <div style={{
           position: 'absolute', bottom: 0, left: 0, right: 0, height: '260px',
-          background: 'linear-gradient(to bottom, rgba(245,242,236,0) 0%, rgba(245,242,236,0.75) 50%, var(--off-white) 80%)',
+          background: 'linear-gradient(to bottom, rgba(243,242,248,0) 0%, rgba(243,242,248,0.75) 50%, var(--off-white) 80%)',
         }} />
       </div>
 
@@ -86,7 +50,7 @@ export default function PaywallBlur({ children, slug }) {
         <p style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', color: 'var(--text-mid)', maxWidth: '380px', margin: '0 auto 28px', lineHeight: '1.75' }}>
           {isGuest
             ? 'Create a free account to read 10 lessons. Upgrade to Pro for all lessons, every framework, and the full project workspace.'
-            : '$4.99 a month unlocks every lesson, all 7 frameworks, and unlimited projects. Less than a latte.'}
+            : '$4.99 a month, or $30 a year, unlocks every lesson, all 17 frameworks, and unlimited projects.'}
         </p>
 
         <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -106,7 +70,7 @@ export default function PaywallBlur({ children, slug }) {
           ) : (
             <Link href="/pricing" style={{ textDecoration: 'none' }}>
               <button style={{ background: 'var(--green)', color: '#fff', fontFamily: 'var(--font-sans)', fontWeight: '700', fontSize: '14px', padding: '12px 32px', borderRadius: '8px', border: 'none', cursor: 'pointer' }}>
-                Upgrade to Pro &rarr;
+                Upgrade to Pro
               </button>
             </Link>
           )}

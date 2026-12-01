@@ -45,8 +45,8 @@ export function useToast() {
 function IconSuccess() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <circle cx="8" cy="8" r="7" fill="rgba(45,80,22,0.15)" stroke="#2D5016" strokeWidth="1.25"/>
-      <path d="M5 8l2 2 4-4" stroke="#2D5016" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="8" cy="8" r="7" fill="rgba(42,39,96,0.15)" stroke="#2A2760" strokeWidth="1.25"/>
+      <path d="M5 8l2 2 4-4" stroke="#2A2760" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
   )
 }
@@ -61,9 +61,9 @@ function IconError() {
 function IconWarning() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-      <circle cx="8" cy="8" r="7" fill="rgba(181,112,10,0.12)" stroke="#C3D9A8" strokeWidth="1.25"/>
-      <path d="M8 5v4" stroke="#C3D9A8" strokeWidth="1.5" strokeLinecap="round"/>
-      <circle cx="8" cy="11" r="0.75" fill="#C3D9A8"/>
+      <circle cx="8" cy="8" r="7" fill="rgba(181,112,10,0.12)" stroke="#D3CDEE" strokeWidth="1.25"/>
+      <path d="M8 5v4" stroke="#D3CDEE" strokeWidth="1.5" strokeLinecap="round"/>
+      <circle cx="8" cy="11" r="0.75" fill="#D3CDEE"/>
     </svg>
   )
 }
@@ -85,9 +85,9 @@ function IconClose() {
 }
 
 const variants = {
-  success: { border: '#C3D9A8', accent: '#2D5016', iconComp: IconSuccess },
+  success: { border: '#D3CDEE', accent: '#2A2760', iconComp: IconSuccess },
   error:   { border: '#FECDD3', accent: '#9F1239', iconComp: IconError   },
-  warning: { border: '#F5C57A', accent: '#C3D9A8', iconComp: IconWarning },
+  warning: { border: '#F5C57A', accent: '#D3CDEE', iconComp: IconWarning },
   info:    { border: '#BFDBFE', accent: '#1D4ED8', iconComp: IconInfo    },
 }
 
@@ -120,7 +120,7 @@ function ToastItem({ toast, onDismiss }) {
       border: `1px solid ${v.border}`,
       borderLeft: `3px solid ${v.accent}`,
       borderRadius: '12px',
-      boxShadow: '0 4px 16px rgba(26,20,15,0.10), 0 1px 4px rgba(26,20,15,0.07)',
+      boxShadow: '0 4px 16px rgba(27,26,51,0.10), 0 1px 4px rgba(27,26,51,0.07)',
       padding: '12px 14px',
       display: 'flex', alignItems: 'flex-start', gap: '10px',
       minWidth: '260px', maxWidth: '380px',
@@ -129,14 +129,14 @@ function ToastItem({ toast, onDismiss }) {
         : 'toastIn 0.32s cubic-bezier(0.22,1,0.36,1) both',
     }}>
       <div style={{ flexShrink: 0, marginTop: '1px' }}><Icon /></div>
-      <p style={{ flex: 1, fontSize: '14px', lineHeight: '1.55', color: '#2D5016', margin: 0, fontFamily: 'var(--font-ui, DM Sans, system-ui, sans-serif)' }}>
+      <p style={{ flex: 1, fontSize: '14px', lineHeight: '1.55', color: '#2A2760', margin: 0, fontFamily: 'var(--font-ui, DM Sans, system-ui, sans-serif)' }}>
         {toast.message}
       </p>
       <button
         onClick={() => onDismiss(toast.id)}
-        style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '1px', color: '#8A837C', flexShrink: 0, display: 'flex', alignItems: 'center', borderRadius: '4px', transition: 'color 0.15s' }}
-        onMouseEnter={e => e.currentTarget.style.color = '#2D5016'}
-        onMouseLeave={e => e.currentTarget.style.color = '#8A837C'}
+        style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '1px', color: '#646280', flexShrink: 0, display: 'flex', alignItems: 'center', borderRadius: '4px', transition: 'color 0.15s' }}
+        onMouseEnter={e => e.currentTarget.style.color = '#2A2760'}
+        onMouseLeave={e => e.currentTarget.style.color = '#646280'}
         aria-label="Dismiss"
       >
         <IconClose />
