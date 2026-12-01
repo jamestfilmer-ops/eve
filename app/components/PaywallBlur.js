@@ -41,7 +41,7 @@ export default function PaywallBlur({ children, slug }) {
       </div>
 
       <div style={{ textAlign: 'center', padding: '32px 24px 48px', background: 'var(--off-white)' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '12px' }}>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '12px' }}>
           Pro lesson
         </p>
         <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 2.5vw, 26px)', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '10px', lineHeight: '1.3' }}>

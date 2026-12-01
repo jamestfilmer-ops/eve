@@ -2,7 +2,7 @@
 export const dynamic = 'force-dynamic'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { supabase } from '../../lib/supabase'
+import { supabase, getSessionUser } from '../../lib/supabase'
 import { useRouter } from 'next/navigation'
 import { useToast } from '../components/Toast'
 import { planLabel } from '../../lib/planUtils'
@@ -20,7 +20,7 @@ export default function ProfilePage() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => {
+    getSessionUser().then(({ data: { user } }) => {
       setUser(user)
       if (user) {
         loadAll(user)

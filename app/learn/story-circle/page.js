@@ -28,9 +28,9 @@ export default function LessonStoryCircle() {
             All lessons
           </a>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F0F2FF', color: '#3D52C4' }}>Framework</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)' }}>8 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Beginner</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F0F2FF', color: '#3D52C4' }}>Framework</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>8 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Beginner</span>
                       <LessonProgress slug="story-circle" />
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function LessonStoryCircle() {
               </g>
             ))}
           </svg>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)', margin: 0, letterSpacing: '0.05em' }}>Top = comfort zone · Bottom = unfamiliar world</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', margin: 0, letterSpacing: '0.05em' }}>Top = comfort zone · Bottom = unfamiliar world</p>
         </div>
 
         <hr style={{ border: 'none', borderTop: '1px solid var(--border)', margin: '28px 0' }} />
@@ -100,7 +100,7 @@ export default function LessonStoryCircle() {
           {steps.map(s => (
             <div key={s.n} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
               <div style={{ width: '30px', height: '30px', borderRadius: '50%', flexShrink: 0, background: s.n <= 2 || s.n === 8 ? 'var(--green-pale)' : s.n >= 5 ? '#F3E8FF' : '#FFF7ED', border: `1px solid ${s.n <= 2 || s.n === 8 ? 'var(--green-border)' : s.n >= 5 ? '#DDD6FE' : '#F5C57A'}`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: '700', color: s.n <= 2 || s.n === 8 ? 'var(--green)' : s.n >= 5 ? '#7C3AED' : '#D3CDEE' }}>{s.n}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: s.n <= 2 || s.n === 8 ? 'var(--green)' : s.n >= 5 ? '#7C3AED' : '#D3CDEE' }}>{s.n}</span>
               </div>
               <div style={{ paddingTop: '4px' }}>
                 <p style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '3px', fontFamily: 'var(--font-ui)' }}>{s.label}</p>

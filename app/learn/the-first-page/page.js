@@ -17,10 +17,10 @@ export default function Lesson() {
             All lessons
           </Link>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', background: 'var(--green-pale)', color: 'var(--green)', border: '1px solid var(--green-border)', padding: '3px 8px', borderRadius: '4px' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', background: 'var(--green-pale)', color: 'var(--green)', border: '1px solid var(--green-border)', padding: '3px 8px', borderRadius: '4px' }}>
               Start Here
             </span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)' }}>6 min</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>6 min</span>
                       <LessonProgress slug="the-first-page" />
           </div>
         </div>
@@ -73,23 +73,23 @@ export default function Lesson() {
 
         <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '12px', padding: '24px 28px', margin: '0 0 32px' }}>
           <div style={{ marginBottom: '20px' }}>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: '700', color: 'var(--green)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '6px' }}>1. Weather</p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: 'var(--green)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '6px' }}>1. Weather</p>
             <p style={{ fontSize: '15px', lineHeight: '1.7', color: 'var(--text-mid)', margin: 0 }}>Opening with weather is the cliché it is for a reason — it signals that the writer doesn't know where to start. Skip the atmospheric stage-setting. Start with a person doing something.</p>
           </div>
           <div style={{ borderTop: '1px solid var(--border)', paddingTop: '20px', marginBottom: '20px' }}>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: '700', color: 'var(--green)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '6px' }}>2. Backstory</p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: 'var(--green)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '6px' }}>2. Backstory</p>
             <p style={{ fontSize: '15px', lineHeight: '1.7', color: 'var(--text-mid)', margin: 0 }}>The reader doesn't care about where the character came from yet. They care about what's happening right now. Backstory is earned, not given. Save it.</p>
           </div>
           <div style={{ borderTop: '1px solid var(--border)', paddingTop: '20px', marginBottom: '20px' }}>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: '700', color: 'var(--green)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '6px' }}>3. Dreams and waking up</p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: 'var(--green)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '6px' }}>3. Dreams and waking up</p>
             <p style={{ fontSize: '15px', lineHeight: '1.7', color: 'var(--text-mid)', margin: 0 }}>Starting with a character waking up or dreaming is so overused it's become a signal of amateur writing. The reader needs to trust that what they're reading is real. Dreams undercut that immediately.</p>
           </div>
           <div style={{ borderTop: '1px solid var(--border)', paddingTop: '20px', marginBottom: '20px' }}>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: '700', color: 'var(--green)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '6px' }}>4. World-building dumps</p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: 'var(--green)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '6px' }}>4. World-building dumps</p>
             <p style={{ fontSize: '15px', lineHeight: '1.7', color: 'var(--text-mid)', margin: 0 }}>In genre fiction especially: don't front-load the rules of your world. Introduce context as it becomes relevant. The reader doesn't need a manual — they need a door in.</p>
           </div>
           <div style={{ borderTop: '1px solid var(--border)', paddingTop: '20px' }}>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: '700', color: 'var(--green)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '6px' }}>5. Starting too early</p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: 'var(--green)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '6px' }}>5. Starting too early</p>
             <p style={{ fontSize: '15px', lineHeight: '1.7', color: 'var(--text-mid)', margin: 0 }}>Most stories start two scenes before they should. Where does the story actually begin? Usually later than you think. The inciting incident — the thing that sets the story in motion — should arrive within the first 10-15% of a screenplay, earlier in short fiction.</p>
           </div>
         </div>
@@ -107,7 +107,7 @@ export default function Lesson() {
         </p>
 
         <div style={{ background: 'var(--green-pale)', border: '1px solid var(--green-border)', borderRadius: '12px', padding: '24px 28px', margin: '36px 0' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--green)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '12px', fontWeight: '700' }}>The question to ask</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--green)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '12px', fontWeight: '700' }}>The question to ask</p>
           <p style={{ fontSize: '15px', lineHeight: '1.7', color: 'var(--text-dark)', margin: 0 }}>
             Read your first page and ask: if I removed everything except this page, would someone believe this world exists? Would they want to know what happens to this person? If the answer is no — rewrite. The entire rest of the story depends on getting this right.
           </p>

@@ -359,7 +359,7 @@ function QuestionItem({ number, text }) {
       <span style={{
         flexShrink:0,
         fontFamily:'var(--font-mono)',
-        fontSize:'11px',
+        fontSize: '12px',
         color:'var(--text-soft)',
         lineHeight:'1.6',
         minWidth:'28px',
@@ -376,7 +376,7 @@ function SectionBlock({ section, startNum, phaseColor }) {
       <div style={{ display:'flex',alignItems:'baseline',gap:'12px',marginBottom:'6px' }}>
         <span style={{
           fontFamily:'var(--font-mono)',
-          fontSize:'10px',
+          fontSize: '12px',
           fontWeight:'600',
           letterSpacing:'0.12em',
           textTransform:'uppercase',
@@ -388,7 +388,7 @@ function SectionBlock({ section, startNum, phaseColor }) {
         }}>
           Section {section.number}
         </span>
-        <span style={{ fontFamily:'var(--font-mono)',fontSize:'11px',color:'var(--text-soft)',letterSpacing:'0.04em' }}>
+        <span style={{ fontFamily:'var(--font-mono)',fontSize: '12px',color:'var(--text-soft)',letterSpacing:'0.04em' }}>
           Q{section.range}
         </span>
       </div>
@@ -433,7 +433,7 @@ export default function QuestionnairePage() {
           <div style={{ display:'flex',alignItems:'center',gap:'10px',marginBottom:'20px' }}>
             <span style={{
               fontFamily:'var(--font-mono)',
-              fontSize:'10px',
+              fontSize: '12px',
               fontWeight:'600',
               letterSpacing:'0.12em',
               textTransform:'uppercase',
@@ -444,7 +444,7 @@ export default function QuestionnairePage() {
             }}>
               Reference
             </span>
-            <span style={{ fontFamily:'var(--font-mono)',fontSize:'11px',color:'var(--text-soft)' }}>150 questions — 21 sections</span>
+            <span style={{ fontFamily:'var(--font-mono)',fontSize: '12px',color:'var(--text-soft)' }}>150 questions — 21 sections</span>
           </div>
 
           <h1 style={{
@@ -496,7 +496,7 @@ export default function QuestionnairePage() {
         }}>
           <div style={{ display:'flex',alignItems:'center',gap:'10px',marginBottom:'8px' }}>
             <div style={{ width:'8px',height:'8px',borderRadius:'50%',background:'var(--green)',flexShrink:0 }}/>
-            <span style={{ fontFamily:'var(--font-mono)',fontSize:'10px',fontWeight:'600',letterSpacing:'0.12em',textTransform:'uppercase',color:'var(--green)' }}>
+            <span style={{ fontFamily:'var(--font-mono)',fontSize: '12px',fontWeight:'600',letterSpacing:'0.12em',textTransform:'uppercase',color:'var(--green)' }}>
               Phase 1 — The Writer's Layer
             </span>
           </div>
@@ -527,7 +527,7 @@ export default function QuestionnairePage() {
         }}>
           <div style={{ display:'flex',alignItems:'center',gap:'10px',marginBottom:'8px' }}>
             <div style={{ width:'8px',height:'8px',borderRadius:'50%',background:'#7c3aed',flexShrink:0 }}/>
-            <span style={{ fontFamily:'var(--font-mono)',fontSize:'10px',fontWeight:'600',letterSpacing:'0.12em',textTransform:'uppercase',color:'#7c3aed' }}>
+            <span style={{ fontFamily:'var(--font-mono)',fontSize: '12px',fontWeight:'600',letterSpacing:'0.12em',textTransform:'uppercase',color:'#7c3aed' }}>
               Phase 2 — The Director's Layer
             </span>
           </div>

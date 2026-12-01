@@ -334,7 +334,7 @@ input, textarea, select, button {
 .badge {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -349,14 +349,14 @@ input, textarea, select, button {
 /* ─── Utilities ──────────────────────────────────────────────── */
 .mono {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.02em;
 }
 
 .chip {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-mid);
   background: var(--off-white);
   border: 1px solid var(--border);
@@ -369,7 +369,7 @@ input, textarea, select, button {
   align-items: center;
   gap: 12px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--text-soft);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1338,7 +1338,7 @@ input, textarea, select, button {
 /* ── Prevent text truncation on small screens ── */
 @media (max-width: 380px) {
   h1 { word-break: break-word; }
-  .badge { font-size: 9px !important; padding: 3px 8px !important; }
+  .badge { font-size: 12px !important; padding: 3px 8px !important; }
 }
 
 /* ── Fix 4: Focus rings (WCAG 2.4.7) ────────────────────────────────────────── */
@@ -1585,3 +1585,42 @@ a.btn-primary, a.btn-ghost { display: inline-flex; align-items: center; text-dec
 .legal-body ul { margin: 0 0 12px; padding-left: 20px; }
 .legal-body li { margin-bottom: 6px; }
 .legal-body a { color: var(--green); }
+
+
+/* ─── Mobile polish (Dec 2026) — later rules here override the older blocks above ─── */
+@media (max-width: 900px) {
+  /* Show the Beat Tracker preview on phones too: it's the best proof of the product */
+  .hero-mockup { display: block !important; }
+  .hero-grid { padding-top: 28px !important; gap: 28px !important; }
+}
+@media (max-width: 640px) {
+  /* Hero stats: tidy 2 x 2 instead of 3 + 1 */
+  .hero-stats { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px 24px !important; }
+
+  /* Homepage frameworks: one swipeable row instead of 11 stacked cards */
+  .hp-fw-swipe {
+    display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory;
+    gap: 12px !important; margin-right: -16px; padding: 2px 16px 12px 0;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .hp-fw-swipe::-webkit-scrollbar { display: none; }
+  .hp-fw-swipe > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .hp-framework-grid-4:not(.hp-fw-swipe), .hp-framework-grid-3 { display: none !important; }
+
+  /* Pricing comparison: keep both plan columns on screen */
+  .cmp-row { grid-template-columns: minmax(0, 1fr) 76px 92px !important; }
+  .cmp-row > * { padding: 12px 8px !important; font-size: 13px !important; overflow-wrap: anywhere; }
+
+  /* Footer: two short columns, brand block full width */
+  .footer-grid { grid-template-columns: 1fr 1fr !important; gap: 28px 20px !important; }
+  .footer-grid > :first-child { grid-column: 1 / -1; }
+  .footer-link { padding: 6px 0; }
+
+  /* Cookie notice: smaller footprint */
+  .consent-bar { padding: 10px 16px !important; gap: 10px !important; flex-wrap: nowrap !important; }
+  .consent-bar p { font-size: 12px !important; line-height: 1.5 !important; }
+
+  /* Comfortable reading */
+  body { font-size: 16px; }
+  .legal-body { font-size: 16px; }
+}

@@ -76,8 +76,8 @@ export default function LensesAndDepthLesson() {
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <span className="badge">Visual</span>
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)' }}>11 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Advanced</span>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)' }}>11 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Advanced</span>
                       <LessonProgress slug="lenses-and-depth" />
           </div>
         </div>
@@ -113,7 +113,7 @@ export default function LensesAndDepthLesson() {
                   </div>
                 )}
                 <div style={{ background: 'var(--off-white)', borderRadius: '6px', padding: '12px 14px', marginBottom: '12px' }}>
-                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '5px' }}>Craft note</p>
+                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '5px' }}>Craft note</p>
                   <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-mid)', lineHeight: '1.65', margin: 0 }}>{lens.craftUse}</p>
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>

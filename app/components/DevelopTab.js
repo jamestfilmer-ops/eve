@@ -183,19 +183,19 @@ export default function DevelopTab({ projectId, toast, characters, setCharacters
         {/* Overall progress */}
         <div style={{ marginBottom: '20px', paddingBottom: '16px', borderBottom: '1px solid var(--border)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '6px' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Progress</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>Progress</span>
             <span style={{ fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: '700', color: 'var(--green)' }}>{pct}%</span>
           </div>
           <div style={{ height: '4px', background: 'var(--green-pale)', borderRadius: '2px' }}>
             <div style={{ width: `${pct}%`, height: '100%', background: 'var(--green)', borderRadius: '2px', transition: 'width 0.4s var(--ease-out)' }} />
           </div>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)', marginTop: '5px' }}>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', marginTop: '5px' }}>
             {answered} / {ALL_QUESTION_IDS.length} answered
           </p>
         </div>
 
         {/* Phase 1 */}
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '6px', fontWeight: '600' }}>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '6px', fontWeight: '600' }}>
           Writer's Layer
         </p>
         {SECTIONS.filter(s => s.phase === 1).map(sec => {
@@ -220,7 +220,7 @@ export default function DevelopTab({ projectId, toast, characters, setCharacters
                 {sec.number}. {sec.title}
               </span>
               <span style={{
-                fontFamily: 'var(--font-mono)', fontSize: '9px', flexShrink: 0,
+                fontFamily: 'var(--font-mono)', fontSize: '12px', flexShrink: 0,
                 color: sp === 100 ? 'var(--green)' : sp > 0 ? 'var(--text-soft)' : 'var(--border)',
               }}>
                 {sp === 100 ? '✓' : sp > 0 ? `${sp}%` : '—'}
@@ -230,7 +230,7 @@ export default function DevelopTab({ projectId, toast, characters, setCharacters
         })}
 
         {/* Phase 2 */}
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7c3aed', marginBottom: '6px', fontWeight: '600', marginTop: '16px' }}>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: '#7c3aed', marginBottom: '6px', fontWeight: '600', marginTop: '16px' }}>
           Director's Layer
         </p>
         {SECTIONS.filter(s => s.phase === 2).map(sec => {
@@ -256,7 +256,7 @@ export default function DevelopTab({ projectId, toast, characters, setCharacters
                 {sec.number}. {sec.title}
               </span>
               <span style={{
-                fontFamily: 'var(--font-mono)', fontSize: '9px', flexShrink: 0,
+                fontFamily: 'var(--font-mono)', fontSize: '12px', flexShrink: 0,
                 color: sp === 100 ? '#7c3aed' : sp > 0 ? 'var(--text-soft)' : 'var(--border)',
               }}>
                 {sp === 100 ? '✓' : sp > 0 ? `${sp}%` : '—'}
@@ -293,14 +293,14 @@ export default function DevelopTab({ projectId, toast, characters, setCharacters
             {activeSection !== 'closing' && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
                 <span style={{
-                  fontFamily: 'var(--font-mono)', fontSize: '9px', fontWeight: '600',
+                  fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600',
                   letterSpacing: '0.1em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '100px',
                   background: activeSec?.phase === 1 ? 'var(--green-pale)' : '#f0e8ff',
                   color: activeSec?.phase === 1 ? 'var(--green)' : '#7c3aed',
                 }}>
                   {activeSec?.phase === 1 ? "Writer's Layer" : "Director's Layer"}
                 </span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)' }}>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>
                   Section {activeSec?.number} — {activeSec?.questions.length} questions
                 </span>
               </div>
@@ -317,7 +317,7 @@ export default function DevelopTab({ projectId, toast, characters, setCharacters
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
             {/* Save status */}
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: saveStatus === 'saved' ? 'var(--green)' : saveStatus === 'saving' ? 'var(--text-soft)' : 'var(--amber)' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: saveStatus === 'saved' ? 'var(--green)' : saveStatus === 'saving' ? 'var(--text-soft)' : 'var(--amber)' }}>
               {saveStatus === 'saved' ? '✓ saved' : saveStatus === 'saving' ? 'saving...' : 'unsaved'}
             </span>
 
@@ -370,7 +370,7 @@ export default function DevelopTab({ projectId, toast, characters, setCharacters
                 <div key={q.id}>
                   <div style={{ display: 'flex', gap: '10px', marginBottom: '7px', alignItems: 'flex-start' }}>
                     <span style={{
-                      fontFamily: 'var(--font-mono)', fontSize: '10px', color: hasAnswer ? 'var(--green)' : 'var(--text-soft)',
+                      fontFamily: 'var(--font-mono)', fontSize: '12px', color: hasAnswer ? 'var(--green)' : 'var(--text-soft)',
                       minWidth: '28px', paddingTop: '1px', fontWeight: '600',
                     }}>
                       {globalNum}
@@ -379,7 +379,7 @@ export default function DevelopTab({ projectId, toast, characters, setCharacters
                       {q.text}
                       {q.seeds && (
                         <span style={{
-                          marginLeft: '6px', fontSize: '9px', fontFamily: 'var(--font-mono)', fontWeight: '600',
+                          marginLeft: '6px', fontSize: '12px', fontFamily: 'var(--font-mono)', fontWeight: '600',
                           color: 'var(--green)', background: 'var(--green-pale)', border: '1px solid var(--green-border)',
                           padding: '1px 5px', borderRadius: '4px', verticalAlign: 'middle', letterSpacing: '0.04em',
                         }}>

@@ -2,7 +2,7 @@
 export const dynamic = 'force-dynamic'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { supabase } from '../../../lib/supabase'
+import { supabase, getSessionUser } from '../../../lib/supabase'
 import { useToast } from '../../components/Toast'
 import { usePlan } from '../../components/usePlan'
 import { FREE_FRAMEWORKS, isLimitError, limitMessage } from '../../../lib/planUtils'
@@ -291,7 +291,7 @@ export default function NewProject() {
     setSaveErr(null)
 
     // Get current user
-    const { data: { user }, error: authErr } = await supabase.auth.getUser()
+    const { data: { user }, error: authErr } = await getSessionUser()
     if (authErr || !user) {
       setSaveErr('You need to be signed in to create a project.')
       toast.error('Sign in to create a project.')

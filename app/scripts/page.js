@@ -688,7 +688,7 @@ export default function FamousScripts() {
       {/* Hero */}
       <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px', textAlign: 'center' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }}>
-          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: '20px' }}>
+          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: '20px' }}>
             Script Library
           </p>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 6vw, 54px)', fontWeight: '700', color: '#fff', lineHeight: '1.12', marginBottom: '24px' }}>
@@ -764,13 +764,13 @@ export default function FamousScripts() {
                       <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '3px' }}>
                         {script.title}
                       </h3>
-                      <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.04em' }}>
+                      <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.04em' }}>
                         {script.writer} —{script.year}
                       </p>
                     </div>
                     <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexShrink: 0 }}>
                       {script.lessonLink && (
-                        <Link href={script.lessonLink} style={{ display: 'inline-block', background: 'var(--green-pale)', color: 'var(--green)', fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '11px', padding: '5px 11px', borderRadius: '20px', textDecoration: 'none', border: '1px solid var(--green-border)', whiteSpace: 'nowrap' }}>
+                        <Link href={script.lessonLink} style={{ display: 'inline-block', background: 'var(--green-pale)', color: 'var(--green)', fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '12px', padding: '5px 11px', borderRadius: '20px', textDecoration: 'none', border: '1px solid var(--green-border)', whiteSpace: 'nowrap' }}>
                           Study: {script.lessonLabel}
                         </Link>
                       )}
@@ -788,13 +788,13 @@ export default function FamousScripts() {
                   </p>
 
                   <div style={{ borderLeft: '3px solid var(--green-light)', paddingLeft: '14px' }}>
-                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '5px' }}>What it teaches</p>
+                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '5px' }}>What it teaches</p>
                     <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-mid)', lineHeight: '1.7' }}>
                       {script.teaches}
                     </p>
                   </div>
 
-                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', color: 'var(--text-soft)', marginTop: '12px', letterSpacing: '0.04em' }}>
+                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)', marginTop: '12px', letterSpacing: '0.04em' }}>
                     Source: {script.source}
                   </p>
                 </article>

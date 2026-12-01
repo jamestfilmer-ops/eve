@@ -123,8 +123,8 @@ export default function ColorPalettesLesson() {
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <span className="badge">Visual</span>
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)' }}>10 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Intermediate</span>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)' }}>10 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Intermediate</span>
                       <LessonProgress slug="color-palettes" />
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function ColorPalettesLesson() {
 
               {/* Color swatches */}
               <div style={{ padding: '20px 26px', borderBottom: '1px solid var(--border)' }}>
-                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '12px' }}>Palette breakdown</p>
+                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '12px' }}>Palette breakdown</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   {study.palette.map((zone) => (
                     <div key={zone.zone} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
@@ -173,7 +173,7 @@ export default function ColorPalettesLesson() {
                       <div style={{ flex: 1 }}>
                         <div style={{ display: 'flex', gap: '8px', alignItems: 'baseline', flexWrap: 'wrap', marginBottom: '2px' }}>
                           <span style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', fontWeight: '700', color: 'var(--text-dark)' }}>{zone.zone}</span>
-                          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)' }}>{zone.colorName}</span>
+                          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)' }}>{zone.colorName}</span>
                         </div>
                         <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-mid)', margin: 0, lineHeight: '1.6' }}>{zone.meaning}</p>
                       </div>
@@ -184,7 +184,7 @@ export default function ColorPalettesLesson() {
 
               {/* Craft note */}
               <div style={{ padding: '18px 26px', background: 'var(--green-pale)' }}>
-                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Craft note</p>
+                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Craft note</p>
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', lineHeight: '1.75', color: 'var(--text-dark)', margin: 0 }}>{study.craftNote}</p>
               </div>
             </div>
@@ -201,7 +201,7 @@ export default function ColorPalettesLesson() {
               <div key={i} style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '10px', padding: '20px 22px' }}>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
                   <div style={{ flexShrink: 0, width: '26px', height: '26px', borderRadius: '50%', background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '1px' }}>
-                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
+                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
                   </div>
                   <div>
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '15px', fontWeight: '700', color: 'var(--text-dark)', margin: '0 0 8px' }}>{item.principle}</h3>

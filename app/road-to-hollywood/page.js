@@ -152,7 +152,7 @@ export default function RoadToHollywood() {
       {/* Hero */}
       <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '56px 48px 48px', textAlign: 'left' }}>
         <div style={{ maxWidth: '800px' }}>
-          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: '20px' }}>
+          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: '20px' }}>
             The Industry Guide
           </p>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(34px, 6vw, 58px)', fontWeight: '700', color: '#fff', lineHeight: '1.12', marginBottom: '24px' }}>
@@ -176,7 +176,7 @@ export default function RoadToHollywood() {
       <section style={{ background: '#fff', borderBottom: '1px solid var(--border)', padding: '14px 24px', position: 'sticky', top: '52px', zIndex: 10 }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', gap: '6px', overflowX: 'auto', paddingBottom: '2px' }}>
           {stages.map((s) => (
-            <a key={s.number} href={`#stage-${s.number}`} style={{ display: 'inline-block', whiteSpace: 'nowrap', padding: '5px 12px', borderRadius: '16px', background: 'var(--off-white)', border: '1px solid var(--border)', fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', fontWeight: '500', color: 'var(--text-mid)', textDecoration: 'none', letterSpacing: '0.04em' }}>
+            <a key={s.number} href={`#stage-${s.number}`} style={{ display: 'inline-block', whiteSpace: 'nowrap', padding: '5px 12px', borderRadius: '16px', background: 'var(--off-white)', border: '1px solid var(--border)', fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', fontWeight: '500', color: 'var(--text-mid)', textDecoration: 'none', letterSpacing: '0.04em' }}>
               {s.number}
             </a>
           ))}
@@ -203,7 +203,7 @@ export default function RoadToHollywood() {
                   <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 2.5vw, 28px)', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '4px', lineHeight: '1.2' }}>
                     {stage.title}
                   </h2>
-                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
                     {stage.subtitle}
                   </p>
                 </div>
@@ -237,7 +237,7 @@ export default function RoadToHollywood() {
                 {stage.resources && stage.resources.length > 0 && (
                   <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '10px', overflow: 'hidden', boxShadow: 'var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.8)' }}>
                     <div style={{ padding: '12px 18px', borderBottom: '1px solid var(--border)', background: 'var(--off-white)' }}>
-                      <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', margin: 0 }}>Resources</p>
+                      <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', margin: 0 }}>Resources</p>
                     </div>
                     {stage.resources.map((r, k) => (
                       <a key={k} href={r.url} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 18px', borderBottom: k < stage.resources.length - 1 ? '1px solid var(--border)' : 'none', textDecoration: 'none', gap: '16px' }}>

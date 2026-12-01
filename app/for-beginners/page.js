@@ -145,7 +145,7 @@ export default function ForBeginners() {
       <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
           <div style={{ display: 'inline-block', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '20px', padding: '4px 13px', marginBottom: '14px' }}>
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>Start Here</span>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.7)' }}>Start Here</span>
           </div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(26px, 3.5vw, 38px)', fontWeight: '700', color: '#fff', lineHeight: '1.15', marginBottom: '12px', textShadow: '0 2px 12px rgba(0,0,0,0.25)' }}>
             How to start writing.<br />
@@ -176,7 +176,7 @@ export default function ForBeginners() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '16px' }}>
           {truths.map(t => (
             <div key={t.number} className="card card-lift" style={{ padding: '28px 28px 24px' }}>
-              <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--green)', letterSpacing: '0.1em', marginBottom: '12px' }}>{t.number}</div>
+              <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--green)', letterSpacing: '0.1em', marginBottom: '12px' }}>{t.number}</div>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '12px', lineHeight: '1.3' }}>{t.title}</h3>
               <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-mid)', lineHeight: '1.75' }}>{t.body}</p>
             </div>
@@ -196,7 +196,7 @@ export default function ForBeginners() {
           {firstSteps.map((step, i) => (
             <div key={step.step} style={{ background: '#fff', padding: '24px 28px', borderBottom: i < firstSteps.length - 1 ? '1px solid var(--border)' : 'none', display: 'flex', gap: '20px', alignItems: 'flex-start' }}>
               <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: 'var(--green-pale)', border: '1px solid var(--green-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
-                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', fontWeight: '700', color: 'var(--green)' }}>{step.step}</span>
+                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', fontWeight: '700', color: 'var(--green)' }}>{step.step}</span>
               </div>
               <div style={{ flex: 1 }}>
                 <h3 style={{ fontFamily: 'var(--font-ui)', fontSize: '16px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '6px' }}>{step.title}</h3>
@@ -230,7 +230,7 @@ export default function ForBeginners() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <div>
                   <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', fontWeight: '600', color: 'var(--green)' }}>{q.person}</span>
-                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', color: 'var(--text-soft)', marginLeft: '8px' }}>{q.source}</span>
+                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)', marginLeft: '8px' }}>{q.source}</span>
                 </div>
                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="var(--green)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </div>
@@ -250,10 +250,10 @@ export default function ForBeginners() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '10px' }}>
           {beginnerLessons.map((l, i) => (
             <Link key={l.slug} href={`/learn/${l.slug}`} className="card card-lift" style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '14px 16px', textDecoration: 'none' }}>
-              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)', minWidth: '20px' }}>{String(i + 1).padStart(2, '0')}</span>
+              <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)', minWidth: '20px' }}>{String(i + 1).padStart(2, '0')}</span>
               <div style={{ flex: 1 }}>
                 <span style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', fontWeight: '500', color: 'var(--text-dark)', display: 'block', lineHeight: '1.4' }}>{l.title}</span>
-                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', color: 'var(--text-soft)' }}>{l.time} read</span>
+                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)' }}>{l.time} read</span>
               </div>
               <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5h6M5 2l3 3-3 3" stroke="var(--text-soft)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </Link>

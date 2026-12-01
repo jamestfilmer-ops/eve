@@ -97,8 +97,8 @@ export default function ColorGradingLesson() {
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <span className="badge">Visual</span>
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)' }}>11 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Advanced</span>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)' }}>11 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Advanced</span>
                       <LessonProgress slug="color-grading" />
           </div>
         </div>
@@ -122,7 +122,7 @@ export default function ColorGradingLesson() {
             <div key={style.name} style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '12px', padding: '24px 26px' }}>
               <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: '6px' }}>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '19px', fontWeight: '700', color: 'var(--text-dark)', margin: 0, flex: 1 }}>{style.name}</h2>
-                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', color: 'var(--text-soft)', whiteSpace: 'nowrap', marginTop: '4px' }}>{style.period}</span>
+                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)', whiteSpace: 'nowrap', marginTop: '4px' }}>{style.period}</span>
               </div>
               <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-soft)', fontStyle: 'italic', margin: '0 0 14px' }}>{style.description}</p>
               <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', lineHeight: '1.8', color: 'var(--text-dark)', margin: '0 0 14px' }}>{style.howItWorks}</p>
@@ -134,7 +134,7 @@ export default function ColorGradingLesson() {
               )}
 
               <div style={{ background: 'var(--off-white)', borderRadius: '8px', padding: '12px 16px', marginBottom: '14px' }}>
-                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '6px' }}>The counter-argument</p>
+                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '6px' }}>The counter-argument</p>
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-dark)', lineHeight: '1.7', margin: 0, fontStyle: 'italic' }}>{style.counter}</p>
               </div>
 

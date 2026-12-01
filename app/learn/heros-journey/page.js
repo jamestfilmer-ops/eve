@@ -32,9 +32,9 @@ export default function LessonHerosJourney() {
             All lessons
           </a>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F0F2FF', color: '#3D52C4' }}>Framework</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)' }}>10 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Beginner</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F0F2FF', color: '#3D52C4' }}>Framework</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>10 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Beginner</span>
                       <LessonProgress slug="heros-journey" />
           </div>
         </div>
@@ -75,7 +75,7 @@ export default function LessonHerosJourney() {
           {stages.map((s, i) => (
             <div key={i} style={{ display: 'flex', gap: '0', borderBottom: i < stages.length - 1 ? '1px solid var(--border)' : 'none' }}>
               <div style={{ width: '36px', flexShrink: 0, background: i < 5 ? 'var(--green-pale)' : i < 9 ? '#FFF7ED' : '#EEF2FF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '700', color: i < 5 ? 'var(--green)' : i < 9 ? '#D3CDEE' : '#6366F1' }}>{s.n}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: i < 5 ? 'var(--green)' : i < 9 ? '#D3CDEE' : '#6366F1' }}>{s.n}</span>
               </div>
               <div style={{ padding: '13px 16px', flex: 1 }}>
                 <p style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '3px', fontFamily: 'var(--font-ui)' }}>{s.world}</p>
@@ -92,7 +92,7 @@ export default function LessonHerosJourney() {
           Understanding it also lets you break it deliberately. <em>No Country for Old Men</em> refuses the Resurrection — Moss dies off-screen, the antagonist is never defeated, and Sheriff Bell retires rather than returning with an elixir. That refusal is the film&#39;s point. You can only make that choice knowingly if you understand what you are refusing.
         </p>
         <div style={{ background: 'var(--off-white)', border: '1px solid var(--border)', borderRadius: '10px', padding: '16px 20px', marginBottom: '28px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Further reading</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Further reading</p>
           <a href="https://www.amazon.com/Writer-Journey-Mythic-Structure-Storytellers/dp/1932907360" target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--green)', fontWeight: '600', textDecoration: 'none' }}>The Writer&#39;s Journey — Christopher Vogler →</a>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>

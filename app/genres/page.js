@@ -666,7 +666,7 @@ function GenreCard({ genre }) {
           <div style={{ marginTop: '24px', marginBottom: '24px' }}>
             <p style={{
               fontFamily: 'JetBrains Mono, monospace',
-              fontSize: '10px',
+              fontSize: '12px',
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               color: 'var(--text-soft)',
@@ -688,7 +688,7 @@ function GenreCard({ genre }) {
             <div>
               <p style={{
                 fontFamily: 'JetBrains Mono, monospace',
-                fontSize: '10px',
+                fontSize: '12px',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 color: 'var(--text-soft)',
@@ -710,7 +710,7 @@ function GenreCard({ genre }) {
             <div>
               <p style={{
                 fontFamily: 'JetBrains Mono, monospace',
-                fontSize: '10px',
+                fontSize: '12px',
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
                 color: 'var(--text-soft)',
@@ -733,7 +733,7 @@ function GenreCard({ genre }) {
           <div style={{ marginBottom: '20px' }}>
             <p style={{
               fontFamily: 'JetBrains Mono, monospace',
-              fontSize: '10px',
+              fontSize: '12px',
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               color: 'var(--text-soft)',
@@ -767,7 +767,7 @@ function GenreCard({ genre }) {
           <div>
             <p style={{
               fontFamily: 'JetBrains Mono, monospace',
-              fontSize: '10px',
+              fontSize: '12px',
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               color: 'var(--text-soft)',
@@ -791,7 +791,7 @@ function GenreCard({ genre }) {
                     <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-mid)', lineHeight: '1.6', margin: '0 0 8px' }}>{s.note}</p>
                     <p style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', fontWeight: '600', color: 'var(--text-dark)', margin: '0 0 4px' }}>What sets it apart</p>
                     <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-mid)', lineHeight: '1.6', margin: '0 0 10px' }}>{s.distinction}</p>
-                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', margin: '0 0 6px' }}>Famous examples</p>
+                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', margin: '0 0 6px' }}>Famous examples</p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                       {s.examples.map((ex, j) => (
                         <span key={j} style={{
@@ -845,7 +845,7 @@ export default function GenresPage() {
       {/* Hero */}
       <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)', marginBottom: '16px' }}>
+          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)', marginBottom: '16px' }}>
             Reference
           </p>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 3.5vw, 36px)', fontWeight: '700', color: '#fff', lineHeight: '1.15', marginBottom: '12px', textShadow: '0 2px 12px rgba(0,0,0,0.25)' }}>

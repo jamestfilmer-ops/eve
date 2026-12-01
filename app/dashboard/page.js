@@ -3,7 +3,7 @@ import React from 'react'
 import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import { supabase } from '../../lib/supabase'
+import { supabase, getSessionUser } from '../../lib/supabase'
 import { useToast } from '../components/Toast'
 import { SkeletonPage } from '../components/Skeleton'
 
@@ -44,7 +44,7 @@ function DashboardInner() {
 
   useEffect(() => {
     async function load() {
-      const { data: { user }, error: authErr } = await supabase.auth.getUser()
+      const { data: { user }, error: authErr } = await getSessionUser()
       if (authErr || !user) {
         toast.error('Please sign in to view your dashboard.')
         setLoading(false)
@@ -185,7 +185,7 @@ function DashboardInner() {
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '3px', flexWrap: 'wrap' }}>
                               <h2 style={{ fontSize: '17px', margin: 0, color: 'var(--text-dark)' }}>{p.title}</h2>
-                              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', fontWeight: '600', letterSpacing: '0.07em', textTransform: 'uppercase', padding: '2px 7px', borderRadius: '4px', background: sc2.bg, color: sc2.color, border: `1px solid ${sc2.border}`, flexShrink: 0 }}>
+                              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600', letterSpacing: '0.07em', textTransform: 'uppercase', padding: '2px 7px', borderRadius: '4px', background: sc2.bg, color: sc2.color, border: `1px solid ${sc2.border}`, flexShrink: 0 }}>
                                 {statusLabel[status] || 'Seed'}
                               </span>
                             </div>
@@ -201,7 +201,7 @@ function DashboardInner() {
                             { val: p.sceneCount,     label: 'scene' },
                             { val: p.plotHoleCount,  label: 'plot hole' },
                           ].map(({ val, label }) => (
-                            <span key={label} style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-mid)', background: 'var(--off-white)', border: '1px solid var(--border)', padding: '2px 8px', borderRadius: '20px' }}>
+                            <span key={label} style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-mid)', background: 'var(--off-white)', border: '1px solid var(--border)', padding: '2px 8px', borderRadius: '20px' }}>
                               {val} {label}{val !== 1 ? 's' : ''}
                             </span>
                           ))}
@@ -209,10 +209,10 @@ function DashboardInner() {
                         {p.sceneCount > 0 && (
                           <div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
-                              <span style={{ fontSize: '10px', fontFamily: 'var(--font-ui)', color: 'var(--text-soft)' }}>
+                              <span style={{ fontSize: '12px', fontFamily: 'var(--font-ui)', color: 'var(--text-soft)' }}>
                                 {p.sceneDone} of {p.sceneCount} scenes complete
                               </span>
-                              <span style={{ fontSize: '10px', fontFamily: 'var(--font-ui)', fontWeight: '600', color: p.sceneDone === p.sceneCount ? 'var(--green)' : 'var(--text-soft)' }}>
+                              <span style={{ fontSize: '12px', fontFamily: 'var(--font-ui)', fontWeight: '600', color: p.sceneDone === p.sceneCount ? 'var(--green)' : 'var(--text-soft)' }}>
                                 {Math.round((p.sceneDone / p.sceneCount) * 100)}%
                               </span>
                             </div>
@@ -244,7 +244,7 @@ function DashboardInner() {
 
             {/* Today's lesson */}
             <div className="card" style={{ padding: '20px 22px' }}>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '10px' }}>Today</p>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '10px' }}>Today</p>
               <p style={{ fontFamily: 'var(--font-display)', fontSize: '15px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '6px', lineHeight: '1.3' }}>{todaysTip.label}</p>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'var(--text-mid)', lineHeight: '1.65', marginBottom: '14px', fontStyle: 'italic' }}>&ldquo;{todaysTip.tip}&rdquo;</p>
               <Link href={`/learn/${todaysTip.slug}`} style={{ textDecoration: 'none' }}>
@@ -254,7 +254,7 @@ function DashboardInner() {
 
             {/* Quick links */}
             <div className="card" style={{ padding: '20px 22px' }}>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '12px' }}>Quick links</p>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '12px' }}>Quick links</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                 {[
                   { label: 'Craft library', href: '/learn', sub: '100+ lessons' },
@@ -265,7 +265,7 @@ function DashboardInner() {
                   <Link key={link.href} href={link.href} style={{ textDecoration: 'none' }}>
                     <div className="track-lesson-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', borderRadius: '6px', cursor: 'pointer' }}>
                       <span style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', fontWeight: '500', color: 'var(--text-dark)' }}>{link.label}</span>
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)' }}>{link.sub}</span>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>{link.sub}</span>
                     </div>
                   </Link>
                 ))}

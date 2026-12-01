@@ -36,7 +36,7 @@ export default function MarketsClient({ markets }) {
             {g}
           </button>
         ))}
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', alignSelf: 'center', marginLeft: '4px' }}>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', alignSelf: 'center', marginLeft: '4px' }}>
           {sorted.length} markets
         </span>
       </div>
@@ -70,7 +70,7 @@ export default function MarketsClient({ markets }) {
                   <span style={{ fontFamily: 'var(--font-display)', fontSize: '15px', fontWeight: '700', color: 'var(--text-dark)' }}>{m.name}</span>
                   <span style={{
                     fontFamily: 'JetBrains Mono, monospace',
-                    fontSize: '9px',
+                    fontSize: '12px',
                     fontWeight: '700',
                     letterSpacing: '0.06em',
                     textTransform: 'uppercase',
@@ -83,7 +83,7 @@ export default function MarketsClient({ markets }) {
                   {activeGenre === 'All' && (
                     <span style={{
                       fontFamily: 'JetBrains Mono, monospace',
-                      fontSize: '9px',
+                      fontSize: '12px',
                       letterSpacing: '0.04em',
                       textTransform: 'uppercase',
                       padding: '2px 7px',

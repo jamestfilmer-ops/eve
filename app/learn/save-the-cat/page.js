@@ -37,9 +37,9 @@ export default function LessonSaveTheCat() {
             All lessons
           </a>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F0F2FF', color: '#3D52C4' }}>Framework</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)' }}>9 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Beginner</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F0F2FF', color: '#3D52C4' }}>Framework</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>9 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Beginner</span>
                       <LessonProgress slug="save-the-cat" />
           </div>
         </div>
@@ -61,7 +61,7 @@ export default function LessonSaveTheCat() {
         <div style={{ display: 'flex', gap: '10px', alignItems: 'center', marginBottom: '20px' }}>
           <span className="badge badge-green">Frameworks</span>
           <span style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>6 min</span>
-          <span style={{ fontSize: '11px', fontWeight: '600', padding: '2px 8px', borderRadius: '20px', background: '#EEEBF8', color: '#2A2760', border: '1px solid #D3CDEE', fontFamily: 'var(--font-mono)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Beginner</span>
+          <span style={{ fontSize: '12px', fontWeight: '600', padding: '2px 8px', borderRadius: '20px', background: '#EEEBF8', color: '#2A2760', border: '1px solid #D3CDEE', fontFamily: 'var(--font-mono)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Beginner</span>
         </div>
         <h1 style={{ fontSize: 'clamp(26px, 4vw, 36px)', lineHeight: '1.2', marginBottom: '16px' }}>
           Save the Cat: Blake Snyder&#39;s 15-beat structure
@@ -80,8 +80,8 @@ export default function LessonSaveTheCat() {
             return (
               <div key={i} style={{ display: 'flex', gap: '0', border: '1px solid var(--border)', borderRadius: '10px', overflow: 'hidden' }}>
                 <div style={{ width: '64px', flexShrink: 0, background: col.bg, borderRight: `1px solid ${col.border}`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '12px 6px', gap: '4px' }}>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', fontWeight: '700', color: col.text, textTransform: 'uppercase', letterSpacing: '0.06em', textAlign: 'center', lineHeight: '1.3' }}>Act {b.act}</span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', color: col.text, opacity: 0.7 }}>p.{b.page}</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: col.text, textTransform: 'uppercase', letterSpacing: '0.06em', textAlign: 'center', lineHeight: '1.3' }}>Act {b.act}</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: col.text, opacity: 0.7 }}>p.{b.page}</span>
                 </div>
                 <div style={{ padding: '12px 16px', flex: 1 }}>
                   <p style={{ fontSize: '13px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '4px', fontFamily: 'var(--font-ui)' }}>{b.beat}</p>
@@ -95,7 +95,7 @@ export default function LessonSaveTheCat() {
           <strong>How to use it.</strong> Don&#39;t start at Beat 1. Start at Break into Two (p.25) — who is your protagonist and what do they choose? Then work backwards to find the Catalyst that forced the choice, and the Opening Image that shows who they were before it.
         </div>
         <div style={{ background: 'var(--off-white)', border: '1px solid var(--border)', borderRadius: '10px', padding: '16px 20px', marginBottom: '28px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Further reading</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Further reading</p>
           <a href="https://www.amazon.com/Save-Cat-Last-Screenwriting-Book/dp/1932907009" target="_blank" rel="noopener noreferrer" style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--green)', fontWeight: '600', textDecoration: 'none' }}>Save the Cat! — Blake Snyder →</a>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>

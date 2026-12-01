@@ -239,7 +239,7 @@ export default function FrameworksPage() {
       {/* Hero */}
       <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '12px' }}>Story Structure</p>
+          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '12px' }}>Story Structure</p>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(26px, 3.5vw, 38px)', fontWeight: '700', color: '#fff', lineHeight: '1.15', marginBottom: '12px', textShadow: '0 2px 12px rgba(0,0,0,0.25)' }}>
             17 frameworks. Pick the one that fits how you think.
           </h1>
@@ -256,7 +256,7 @@ export default function FrameworksPage() {
       <section style={{ background: '#fff', borderBottom: '1px solid var(--border)', padding: '12px 24px', position: 'sticky', top: '52px', zIndex: 10 }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto', display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '2px' }}>
           {frameworks.map(f => (
-            <a key={f.slug || f.id} href={`#${f.slug || f.id}`} style={{ display: 'inline-block', whiteSpace: 'nowrap', padding: '5px 12px', borderRadius: '20px', background: 'var(--off-white)', border: '1px solid var(--border)', fontFamily: 'var(--font-ui)', fontSize: '12px', fontWeight: '600', color: 'var(--text-mid)', textDecoration: 'none' }}>
+            <a key={f.slug || f.id} href={`#${f.slug || f.id}`} style={{ display: 'inline-flex', alignItems: 'center', minHeight: '40px', whiteSpace: 'nowrap', padding: '6px 14px', borderRadius: '20px', background: 'var(--off-white)', border: '1px solid var(--border)', fontFamily: 'var(--font-ui)', fontSize: '12px', fontWeight: '600', color: 'var(--text-mid)', textDecoration: 'none' }}>
               {f.name}
             </a>
           ))}
@@ -275,7 +275,7 @@ export default function FrameworksPage() {
                     <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px', flexWrap: 'wrap' }}>
                       <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 2.5vw, 24px)', fontWeight: '700', color: 'var(--text-dark)', margin: 0 }}>{f.name}</h2>
                     </div>
-                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.04em' }}>
+                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.04em' }}>
                       {[f.creator, f.year, f.acts ? `${f.acts} acts` : null, f.beats ? `${f.beats} beats` : null].filter(Boolean).join(' · ')}
                     </p>
                   </div>
@@ -297,17 +297,17 @@ export default function FrameworksPage() {
                 <div>
                   <p style={{ fontFamily: 'var(--font-ui)', fontSize: '15px', lineHeight: '1.75', color: 'var(--text-mid)', marginBottom: '20px' }}>{f.summary}</p>
                   <div style={{ marginBottom: '16px' }}>
-                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Best for</p>
+                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Best for</p>
                     <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-dark)', fontWeight: '600' }}>{f.bestFor}</p>
                   </div>
                   <div>
-                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Not ideal for</p>
+                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Not ideal for</p>
                     <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-mid)' }}>{f.notFor}</p>
                   </div>
                 </div>
                 <div>
                   <div style={{ marginBottom: '20px' }}>
-                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '10px' }}>Strengths</p>
+                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '10px' }}>Strengths</p>
                     {f.strengths.map((s, j) => (
                       <div key={j} style={{ display: 'flex', gap: '10px', marginBottom: '8px' }}>
                         <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--green)', marginTop: '7px', flexShrink: 0 }} />
@@ -316,7 +316,7 @@ export default function FrameworksPage() {
                     ))}
                   </div>
                   <div style={{ marginBottom: '20px' }}>
-                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '10px' }}>Limitations</p>
+                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '10px' }}>Limitations</p>
                     {f.limitations.map((l, j) => (
                       <div key={j} style={{ display: 'flex', gap: '10px', marginBottom: '8px' }}>
                         <span style={{ width: '5px', height: '5px', borderRadius: '50%', background: 'var(--text-soft)', marginTop: '7px', flexShrink: 0 }} />
@@ -325,7 +325,7 @@ export default function FrameworksPage() {
                     ))}
                   </div>
                   <div>
-                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Examples</p>
+                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Examples</p>
                     <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-mid)' }}>{f.films.join(' · ')}</p>
                   </div>
                 </div>
