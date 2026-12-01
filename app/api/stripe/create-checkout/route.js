@@ -18,7 +18,19 @@ async function getAuthUser(request) {
   return user ?? null
 }
 
+// Test keys always work. Live keys only work once STRIPE_LIVE_ENABLED=true is set,
+// so a live key sitting in Production can't take real money before launch day.
+function checkoutAllowed() {
+  const key = process.env.STRIPE_SECRET_KEY || ''
+  if (!key) return false
+  if (key.startsWith('sk_test_') || key.startsWith('rk_test_')) return true
+  return process.env.STRIPE_LIVE_ENABLED === 'true'
+}
+
 export async function POST(req) {
+  if (!checkoutAllowed()) {
+    return Response.json({ error: 'Pro subscriptions open soon. Early accounts have everything unlocked in the meantime.' }, { status: 503 })
+  }
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
   try {
     // ── Auth: derive userId from verified session, never from body ──

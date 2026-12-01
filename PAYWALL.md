@@ -9,7 +9,7 @@ Branch: `preview/steel-indigo-paywall`. Nothing here changes what real users see
 | `paywall_enforced = true`, `plan = 'free'` | Free limits (below) |
 | `plan = 'pro'` (set by the Stripe webhook) | Everything |
 | `role = 'admin'` | Everything, always; shows an **Admin** badge |
-| Signed-out visitor | Everything, until `NEXT_PUBLIC_PAYWALL_LAUNCHED=true` |
+| Signed-out visitor, or a profile that can't be read (e.g. migration not run yet) | Everything, until `NEXT_PUBLIC_PAYWALL_LAUNCHED=true` |
 
 Free limits, enforced twice (UI in `lib/planUtils.js`, database in `supabase/migrations/20261201_paywall_roles.sql`; change both together):
 - 10 Start Here lessons (`FREE_SLUGS`); the rest show the Pro gate
@@ -45,7 +45,7 @@ Signed in as **Test-FreeUser** (badge "Free · Upgrade"):
 Signed in as **Test-Admin**: everything unlocked, "Admin" badge.
 
 ## Launch day (when Stripe goes live)
-1. Live-mode prices, keys and webhook in **Production** env vars.
+1. Live-mode prices, keys and webhook in **Production** env vars, plus `STRIPE_LIVE_ENABLED=true` (checkout refuses live keys without it).
 2. `UPDATE public.profiles SET paywall_enforced = true;` and
    `ALTER TABLE public.profiles ALTER COLUMN paywall_enforced SET DEFAULT true;`
    (Decide first whether early users get grandfathered Pro instead: `UPDATE … SET plan = 'pro' WHERE created_at < '…'`.)
