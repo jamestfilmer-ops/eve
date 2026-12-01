@@ -150,3 +150,4 @@ End of Regression Avoidance Protocol.
 - **Never let the client write `plan`, `role`, `paywall_enforced` or `stripe_*`.** The `protect_profile_billing_fields` trigger reverts it; keep it.
 - **Account deletion cancels Stripe first.** Keep that order in `/api/delete-account`.
 - **Links styled as buttons:** use `<Link className="btn-primary">`, never `<Link><button>`.
+- **Never call `supabase.auth.*` or a Supabase query inside an `onAuthStateChange` callback.** It deadlocks supabase-js: every later auth call on the page hangs (Dec 1, 2026: Projects/Ideas/Profile stuck on skeletons, Sign out dead). Use the `session` argument and wrap any query in `setTimeout(() => ..., 0)`.
