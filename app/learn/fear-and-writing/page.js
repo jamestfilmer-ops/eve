@@ -2,7 +2,7 @@ import Link from 'next/link'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: 'Fear and Writing: Why Most Writers Stop and How Not To | Eve',
+  title: 'Fear and Writing: Why Most Writers Stop and How Not To',
   description: 'Fear is at the root of most bad writing. Understanding what writers are actually afraid of is the first step to writing through it.',
 }
 
@@ -17,7 +17,7 @@ export default function Lesson() {
             All lessons
           </Link>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#EFF6E7', color: '#2D5016' }}>Start Here</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#EEEBF8', color: '#2A2760' }}>Start Here</span>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)' }}>6 min</span>
             <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Beginner</span>
                       <LessonProgress slug="fear-and-writing" />
@@ -25,7 +25,7 @@ export default function Lesson() {
         </div>
       </div>
 
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }} className="fade-up">
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 38px)', fontWeight: '700', color: '#fff', lineHeight: '1.2', marginBottom: '16px' }}>
             Fear and Writing: Why Most Writers Stop and How Not To

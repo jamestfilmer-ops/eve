@@ -3,7 +3,7 @@ import PaywallBlur from '../../components/PaywallBlur'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: "The Sopranos and the Pause: What Not to Rush | Eve",
+  title: "The Sopranos and the Pause: What Not to Rush",
   description: "The Sopranos taught television that silence, hesitation, and the unspoken carry more dramatic weight than anything said aloud. Here is the technique.",
 }
 
@@ -18,7 +18,7 @@ export default function Lesson() {
             All lessons
           </Link>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#EFF6E7', color: '#2D5016' }}>Craft</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#EEEBF8', color: '#2A2760' }}>Craft</span>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)' }}>8 min</span>
             <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Advanced</span>
                       <LessonProgress slug="sopranos-drama" />
@@ -26,7 +26,7 @@ export default function Lesson() {
         </div>
       </div>
 
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }} className="fade-up">
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 38px)', fontWeight: '700', color: '#fff', lineHeight: '1.2', marginBottom: '14px', textShadow: '0 2px 12px rgba(0,0,0,0.2)' }}>
             The Sopranos and the Pause: What Not to Rush

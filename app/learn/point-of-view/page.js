@@ -3,7 +3,7 @@ import PaywallBlur from '../../components/PaywallBlur'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: 'Point of View: The Most Important Technical Choice in Fiction | Eve',
+  title: 'Point of View: The Most Important Technical Choice in Fiction',
   description: 'Point of view is not just a technical choice about pronoun—it is a fundamental decision about what knowledge is available to the narrativ',
 }
 
@@ -28,7 +28,7 @@ export default function Lesson() {
         </div>
       </div>
 
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }} className="fade-up">
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 38px)', fontWeight: '700', color: '#fff', lineHeight: '1.2', marginBottom: '16px' }}>
             Point of View: The Most Important Technical Choice in Fiction

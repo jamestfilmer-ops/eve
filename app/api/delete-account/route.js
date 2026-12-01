@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
+import Stripe from 'stripe'
 
 async function getAuthUser(request) {
   const token = request.headers.get('authorization')?.split('Bearer ')[1]
@@ -24,6 +25,23 @@ export async function DELETE(request) {
       process.env.SUPABASE_SERVICE_ROLE_KEY
     )
 
+    // 0. Stop billing first. Deleting the account without cancelling the Stripe
+    //    subscription would keep charging the card with no account to use.
+    const { data: billing } = await supabase
+      .from('profiles')
+      .select('stripe_subscription_id, stripe_subscription_status')
+      .eq('id', userId)
+      .single()
+    if (billing?.stripe_subscription_id && billing.stripe_subscription_status !== 'canceled' && process.env.STRIPE_SECRET_KEY) {
+      try {
+        const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
+        await stripe.subscriptions.cancel(billing.stripe_subscription_id)
+      } catch (e) {
+        console.error('Stripe cancel on account deletion failed:', e.message)
+        return Response.json({ error: 'Could not cancel your subscription. Nothing was deleted. Try again or email us.' }, { status: 502 })
+      }
+    }
+
     // Delete in dependency order
     // 1. Get all projects first
     const { data: projects } = await supabase
@@ -41,6 +59,7 @@ export async function DELETE(request) {
         supabase.from('plot_holes').delete().in('project_id', projectIds),
         supabase.from('themes').delete().in('project_id', projectIds),
         supabase.from('session_beats').delete().in('project_id', projectIds),
+        supabase.from('world_elements').delete().in('project_id', projectIds),
       ])
       // 3. Delete projects
       await supabase.from('projects').delete().eq('user_id', userId)

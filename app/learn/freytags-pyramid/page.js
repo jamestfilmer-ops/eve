@@ -8,19 +8,19 @@ export const metadata = {
 
 export default function Lesson() {
   const stages = [
-    { name: 'Exposition', pct: '0–20%', color: '#C3D9A8', textColor: '#2D5016',
+    { name: 'Exposition', pct: '0–20%', color: '#D3CDEE', textColor: '#2A2760',
       desc: 'Establish the world, the protagonist, and the circumstances that make the conflict possible. Introduce the "exciting force" — the element that will set the story in motion. Everything here is setup. Plant what you will need later.',
       example: 'Hamlet learns his father is dead and his uncle has taken the throne. The world is already wrong before the ghost appears.' },
     { name: 'Rising Action', pct: '20–50%', color: '#6AAF3D', textColor: '#fff',
       desc: 'A chain of causally linked complications, each emerging from the last. Tension escalates steadily. The protagonist pursues their goal, obstacles multiply, and the stakes become personal. This is the longest section — most of the story lives here.',
       example: 'Hamlet investigates, stages the play, accidentally kills Polonius, is sent to England. Each event triggers the next.' },
-    { name: 'Climax', pct: '50%', color: '#2D5016', textColor: '#fff',
+    { name: 'Climax', pct: '50%', color: '#2A2760', textColor: '#fff',
       desc: 'The turning point — not the ending, but the pivot. The highest moment of tension. The outcome is determined here, though consequences unfold afterward. Everything in the rising action has been building toward this moment.',
       example: 'Hamlet returns from England, duels Laertes. The poisoned blade, the poisoned wine. There is no way back.' },
     { name: 'Falling Action', pct: '50–80%', color: '#6AAF3D', textColor: '#fff',
       desc: 'The consequences of the climax play out. Tension unravels. Secondary characters face what the protagonist set in motion. The outcome is clear but not yet fully resolved — a period of aftermath before equilibrium returns.',
       example: 'Gertrude drinks the poison. Laertes confesses. Hamlet kills the king. The deaths cascade.' },
-    { name: 'Denouement', pct: '80–100%', color: '#C3D9A8', textColor: '#2D5016',
+    { name: 'Denouement', pct: '80–100%', color: '#D3CDEE', textColor: '#2A2760',
       desc: 'The "untying" — the French word for unknotting a tangled thread. Conflict settles, characters reach their new state, the world finds equilibrium. Does not have to be happy. Has to be complete.',
       example: 'Horatio survives to tell the story. Fortinbras arrives to restore order. Denmark has a king again.' },
   ]
@@ -43,7 +43,7 @@ export default function Lesson() {
         </div>
       </div>
 
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }} className="fade-up">
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 38px)', fontWeight: '700', color: '#fff', lineHeight: '1.2', marginBottom: '16px' }}>
             Freytag&apos;s Pyramid: The Original Dramatic Structure
@@ -71,11 +71,11 @@ export default function Lesson() {
           <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '20px' }}>The arc</p>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px', height: '100px', marginBottom: '10px' }}>
             {[
-              { h: 28, color: '#C3D9A8' },
+              { h: 28, color: '#D3CDEE' },
               { h: 60, color: '#6AAF3D' },
-              { h: 100, color: '#2D5016' },
+              { h: 100, color: '#2A2760' },
               { h: 50, color: '#6AAF3D' },
-              { h: 22, color: '#C3D9A8' },
+              { h: 22, color: '#D3CDEE' },
             ].map((s, i) => (
               <div key={i} style={{ flex: 1, height: s.h + 'px', background: s.color, borderRadius: '4px 4px 0 0', transition: 'opacity 0.2s' }} />
             ))}

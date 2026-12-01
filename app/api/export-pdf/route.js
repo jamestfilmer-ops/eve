@@ -111,10 +111,10 @@ PDF_FILE  = ${JSON.stringify(tmpPdf)}
 with open(DATA_FILE, 'r', encoding='utf-8') as f:
     d = json.load(f)
 
-GREEN      = colors.HexColor('#2D5016')
-GREEN_PALE = colors.HexColor('#EFF6E7')
-AMBER      = colors.HexColor('#C3D9A8')
-TEXT_DARK  = colors.HexColor('#1A140F')
+GREEN      = colors.HexColor('#2A2760')
+GREEN_PALE = colors.HexColor('#EEEBF8')
+AMBER      = colors.HexColor('#D3CDEE')
+TEXT_DARK  = colors.HexColor('#1B1A33')
 TEXT_MID   = colors.HexColor('#5C4A37')
 TEXT_SOFT  = colors.HexColor('#9C836A')
 BORDER     = colors.HexColor('#D9CDBF')

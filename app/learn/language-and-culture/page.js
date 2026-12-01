@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'Language and Culture | Eve',
+  title: 'Language and Culture',
   description: 'How dialect, naming, taboo, and cultural logic make a world feel inhabited — and how to build all of it without writing a textbook.',
 }
 

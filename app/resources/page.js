@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'The Reading List | Eve',
+  title: 'The Reading List',
   description: 'The craft books worth reading, organized by what they teach. Each one has a verdict so you know where to start.',
 }
 
@@ -59,7 +59,7 @@ export default function ResourcesPage() {
       {books.map((cat, ci) => (
         <div key={ci} className={`fade-up fade-up-delay-${Math.min(ci + 1, 4)}`} style={{ marginBottom: '48px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-            <div style={{ width: '4px', height: '24px', background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', borderRadius: '2px' }} />
+            <div style={{ width: '4px', height: '24px', background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', borderRadius: '2px' }} />
             <h2 style={{ fontSize: '20px' }}>{cat.category}</h2>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>

@@ -1,151 +1,92 @@
+import Link from 'next/link'
+import LegalPage from '../components/LegalPage'
+import { LEGAL } from '../../lib/legal'
+
 export const metadata = {
-  title: 'Privacy Policy —Eve',
-  description: 'Privacy Policy for Eve, the story workspace for writers.',
+  title: 'Privacy Policy',
+  description: 'What Eve collects, why, who processes it, and how to export or delete your data.',
+  alternates: { canonical: '/privacy' },
 }
+
+const L = LEGAL
+
+const sections = [
+  { id: 'who', title: 'Who we are', body: <>
+    <p>Eve is operated by {L.operator}, {L.operatorType}, {L.location}. We are responsible for the personal information described here. Contact: {L.email}.</p>
+  </> },
+  { id: 'collect', title: 'What we collect', body: <>
+    <ul>
+      <li><strong>Account details:</strong> your email address, the name you give us, and your password, which our sign-in provider stores only in hashed form.</li>
+      <li><strong>Your Content:</strong> projects, scenes, characters, plot holes, themes, world notes, questionnaire answers, and ideas you create.</li>
+      <li><strong>Preferences:</strong> what you are writing and where you are in it, if you answer the welcome questions.</li>
+      <li><strong>Billing details (Pro only):</strong> Stripe collects your payment card and billing address. We receive and store your Stripe customer and subscription IDs, your plan, subscription status, and renewal date. We never receive or store your full card number.</li>
+      <li><strong>Technical logs:</strong> our hosting and database providers record IP addresses, browser type, and request times in server logs, used for security and troubleshooting.</li>
+      <li><strong>On your device:</strong> which lessons you have marked as read and whether you dismissed the cookie notice are stored in your own browser, not on our servers.</li>
+      <li><strong>Messages:</strong> anything you send us by email.</li>
+    </ul>
+    <p>We do not run advertising, ad trackers, or third-party analytics on Eve.</p>
+  </> },
+  { id: 'use', title: 'How we use it', body: <>
+    <ul>
+      <li>To run your account and show you your work (necessary to provide the Service).</li>
+      <li>To process payments, manage subscriptions, send receipts and renewal notices, and prevent fraud (necessary for the contract; legal obligations).</li>
+      <li>To send account emails such as sign-up confirmation and password resets.</li>
+      <li>To keep Eve secure, find and fix bugs, and stop abuse (our legitimate interest in a working, safe service).</li>
+      <li>To answer you when you contact us.</li>
+    </ul>
+  </> },
+  { id: 'ai', title: 'Your writing and AI', body: <>
+    <p>Eve contains no generative AI. We do not use Your Content to train artificial intelligence, and we do not sell, license, or share it with anyone for that purpose. We do not read Your Content except when you ask for help, when needed to keep the Service secure or working, or when the law requires it.</p>
+  </> },
+  { id: 'share', title: 'Who processes it for us', body: <>
+    <p>We use a small number of service providers, each under its own data-protection terms, only to run Eve:</p>
+    <ul>
+      {L.vendors.map(v => <li key={v.name}><strong>{v.name}</strong>: {v.purpose} (<a href={v.link}>privacy policy</a>)</li>)}
+    </ul>
+    <p>Stripe also uses payment data under its own privacy policy to process payments, meet financial regulations, and detect fraud.</p>
+    <p>We do not sell personal information, and we do not share it for cross-context behavioral advertising. We may disclose information if the law requires it, to protect someone&rsquo;s safety, or as part of a sale or reorganization of Eve, in which case this policy continues to apply to your information.</p>
+  </> },
+  { id: 'cookies', title: 'Cookies and browser storage', body: <>
+    <p>Eve uses only what it needs to work: browser storage that keeps you signed in, your lesson progress, and your cookie-notice choice. Stripe&rsquo;s checkout pages set their own cookies for security and fraud prevention. We use no advertising or analytics cookies, so there is nothing to opt out of.</p>
+  </> },
+  { id: 'retention', title: 'How long we keep it', body: <>
+    <ul>
+      <li>Account details and Your Content: while your account exists.</li>
+      <li>After you delete your account: removed from our live database immediately; any copies in provider backups expire within {L.deletionDays} days.</li>
+      <li>Payment records: Stripe keeps transaction records as financial law requires. We keep subscription IDs only while your account exists.</li>
+      <li>Server logs: kept by our hosting and database providers for their standard log periods, then deleted.</li>
+    </ul>
+  </> },
+  { id: 'rights', title: 'Your choices and rights', body: <>
+    <ul>
+      <li><strong>Export:</strong> Profile &rarr; Export my data downloads everything you have written as a file.</li>
+      <li><strong>Correct:</strong> edit your name and details on your Profile.</li>
+      <li><strong>Delete:</strong> Profile &rarr; Delete account removes your account and content and cancels any subscription.</li>
+      <li><strong>Billing:</strong> Profile &rarr; Manage billing opens Stripe&rsquo;s portal to update your card, see invoices, or cancel.</li>
+    </ul>
+    <p>Depending on where you live (for example California, other US states, the UK, or the EU), you may also have the right to know what we hold about you, to object to or restrict certain uses, and to appeal a decision about your request. Email {L.email}; we will answer within 30 days. We will not treat you differently for using these rights. If you are in the UK or EU, you can also complain to your data protection authority.</p>
+  </> },
+  { id: 'security', title: 'Security', body: <>
+    <p>Data is encrypted in transit (HTTPS) and at rest by our database provider. Row-level security means each account can only reach its own records. Billing fields can only be changed by our payment system, not from a browser. No system is perfectly secure; if a breach affects your information, we will tell you as the law requires.</p>
+  </> },
+  { id: 'children', title: 'Children', body: <>
+    <p>Eve is not directed to children under {L.minAge}, and we do not knowingly collect their information. If you believe a child under {L.minAge} has an account, email {L.email} and we will delete it.</p>
+  </> },
+  { id: 'transfers', title: 'Where data is processed', body: <>
+    <p>Eve is run from the United States. Our providers may process data in the United States and other countries. Where the law requires, they rely on approved safeguards such as standard contractual clauses.</p>
+  </> },
+  { id: 'changes', title: 'Changes to this policy', body: <>
+    <p>We will post changes here and update the date above. For material changes we will notify you by email or in the app at least 14 days before they take effect. We review this policy at least once a year.</p>
+  </> },
+]
 
 export default function PrivacyPage() {
   return (
-    <div style={{ background: 'var(--white)', minHeight: '100vh', paddingTop: '64px' }}>
-      <div style={{ maxWidth: '720px', margin: '0 auto', padding: '64px 24px 96px' }}>
-
-        <div style={{ marginBottom: '48px' }}>
-          <span className="badge" style={{ marginBottom: '16px', display: 'inline-block' }}>Legal</span>
-          <h1 style={{
-            fontFamily: 'Playfair Display, serif',
-            fontSize: 'clamp(28px, 4vw, 40px)',
-            fontWeight: '700',
-            color: 'var(--text-dark)',
-            lineHeight: '1.2',
-            marginBottom: '16px',
-          }}>Privacy Policy</h1>
-          <p style={{ fontSize: '14px', color: 'var(--text-soft)' }}>
-            Last updated: March 2026
-          </p>
-        </div>
-
-        <div className="tip-box" style={{ marginBottom: '40px' }}>
-          <strong>The short version:</strong> Your story content belongs to you. We store only what we need to run the service. We never sell your data or use your writing to train AI models. Ever.
-        </div>
-
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
-
-          <section>
-            <h2 style={h2}>1. What We Collect</h2>
-            <p style={p}>We collect the minimum necessary to provide the Service:</p>
-            <ul style={ul}>
-              <li style={li}><strong>Account data:</strong> Your email address and display name when you create an account.</li>
-              <li style={li}><strong>Story content:</strong> Projects, scenes, characters, ideas, and notes you create inside Eve. This is stored securely in our database and is only accessible by you.</li>
-              <li style={li}><strong>Usage data:</strong> Aggregate, anonymized data about feature usage (e.g., how many sessions are started) to help us improve the product. This is never tied to your identity.</li>
-              <li style={li}><strong>Payment data:</strong> If you subscribe to Eve Pro, payment is processed by Stripe. We never store your card details —Stripe handles all payment data under their own privacy policy.</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 style={h2}>2. What We Never Do</h2>
-            <ul style={ul}>
-              <li style={li}>We never sell your personal data to third parties.</li>
-              <li style={li}>We never use your story content to train AI models.</li>
-              <li style={li}>We never show you targeted advertising.</li>
-              <li style={li}>We never share your content with other users without your explicit action.</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 style={h2}>3. How We Use Your Data</h2>
-            <p style={p}>Your data is used exclusively to:</p>
-            <ul style={ul}>
-              <li style={li}>Provide and maintain the Eve service.</li>
-              <li style={li}>Send account-related emails (confirmation, password reset, billing).</li>
-              <li style={li}>Respond to your support requests.</li>
-              <li style={li}>Improve the product using anonymized, aggregate usage patterns.</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 style={h2}>4. Data Storage and Security</h2>
-            <p style={p}>Your data is stored using Supabase, a secure cloud database provider. All data is encrypted in transit (TLS) and at rest. We use industry-standard security practices and conduct regular access reviews.</p>
-          </section>
-
-          <section>
-            <h2 style={h2}>5. Cookies</h2>
-            <p style={p}>Eve uses a small number of cookies strictly necessary to keep you signed in and remember your preferences. We do not use advertising or tracking cookies. You can dismiss our cookie notice once, and it will not appear again.</p>
-          </section>
-
-          <section>
-            <h2 style={h2}>6. Your Rights</h2>
-            <p style={p}>You have the right to:</p>
-            <ul style={ul}>
-              <li style={li}><strong>Access:</strong> Request a copy of all data we hold about you.</li>
-              <li style={li}><strong>Deletion:</strong> Delete your account and all associated content at any time from your profile settings.</li>
-              <li style={li}><strong>Export:</strong> Request an export of your story data in a portable format.</li>
-              <li style={li}><strong>Correction:</strong> Update your account information at any time.</li>
-            </ul>
-            <p style={{ ...p, marginTop: '12px' }}>To exercise any of these rights, contact us at the address below.</p>
-          </section>
-
-          <section>
-            <h2 style={h2}>7. Data Retention</h2>
-            <p style={p}>We retain your data for as long as your account is active. If you delete your account, your personal data and story content are permanently removed within 30 days.</p>
-          </section>
-
-          <section>
-            <h2 style={h2}>8. Children's Privacy</h2>
-            <p style={p}>Eve is not intended for users under 13 years of age. We do not knowingly collect data from children. If we become aware that a user is under 13, we will delete their account promptly.</p>
-          </section>
-
-          <section>
-            <h2 style={h2}>9. Changes to This Policy</h2>
-            <p style={p}>We will notify you by email at least 14 days before any material changes to this Privacy Policy take effect.</p>
-          </section>
-
-          <section>
-            <h2 style={h2}>10. Contact</h2>
-            <p style={p}>Privacy questions or data requests: <a href="mailto:isaacneedsacar@gmail.com" style={{ color: 'var(--green)', textDecoration: 'none', fontWeight: '600' }}>isaacneedsacar@gmail.com</a></p>
-          </section>
-
-        </div>
-
-        <div style={{
-          marginTop: '56px',
-          paddingTop: '32px',
-          borderTop: '1px solid var(--border)',
-          display: 'flex',
-          gap: '24px',
-          fontSize: '14px',
-        }}>
-          <a href="/terms" style={{ color: 'var(--green)', textDecoration: 'none', fontWeight: '600' }}>Terms of Service</a>
-          <a href="/" style={{ color: 'var(--text-soft)', textDecoration: 'none' }}>Back to Eve</a>
-        </div>
-
-      </div>
-    </div>
+    <LegalPage
+      title="Privacy Policy"
+      intro={<>The short version: your writing belongs to you. We keep only what we need to run Eve, we never sell your data or use your writing to train AI, and you can export or delete everything yourself from your <Link href="/profile">Profile</Link>.</>}
+      sections={sections}
+      related={[{ href: '/terms', label: 'Terms of Service' }, { href: '/refunds', label: 'Refunds & Billing' }]}
+    />
   )
-}
-
-const h2 = {
-  fontFamily: 'Playfair Display, serif',
-  fontSize: '18px',
-  fontWeight: '700',
-  color: 'var(--green)',
-  marginBottom: '10px',
-}
-
-const p = {
-  fontSize: '15px',
-  color: 'var(--text-mid)',
-  lineHeight: '1.8',
-}
-
-const ul = {
-  paddingLeft: '20px',
-  display: 'flex',
-  flexDirection: 'column',
-  gap: '8px',
-  marginTop: '10px',
-}
-
-const li = {
-  fontSize: '15px',
-  color: 'var(--text-mid)',
-  lineHeight: '1.7',
 }

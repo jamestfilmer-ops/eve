@@ -1,6 +1,8 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import { usePlan } from '../components/usePlan'
+import { FREE_SLUGS as FREE_SLUG_LIST } from '../../lib/planUtils'
 
 function ChevronIcon({ open }) {
   return (
@@ -26,7 +28,8 @@ function ProgressBar({ read, total }) {
   )
 }
 
-function LessonCard({ item, writtenSlugs, isRead, onRead }) {
+function LessonCard({ item, writtenSlugs, isRead, onRead, plan }) {
+  const locked = plan === 'free' && !FREE_SLUGS.has(item.slug)
   const isWritten = writtenSlugs.includes(item.slug)
 
   if (!isWritten) {
@@ -63,8 +66,8 @@ function LessonCard({ item, writtenSlugs, isRead, onRead }) {
         </div>
         <div style={{ display:'flex', alignItems:'center', gap:'6px', marginBottom:'6px' }}>
           <h3 style={{ fontSize:'13px', fontFamily:'var(--font-display)', color:'var(--text-dark)', lineHeight:'1.4', flex:1, margin:0 }}>{item.title}</h3>
-          {!FREE_SLUGS.has(item.slug) && (
-            <span title="Writer tier" style={{ flexShrink:0, display:'inline-flex', alignItems:'center', justifyContent:'center', width:'18px', height:'18px', borderRadius:'4px', background:'var(--green-pale)', border:'1px solid var(--green-border)' }}>
+          {locked && (
+            <span title="Pro lesson" aria-label="Pro lesson" style={{ flexShrink:0, display:'inline-flex', alignItems:'center', justifyContent:'center', width:'18px', height:'18px', borderRadius:'4px', background:'var(--green-pale)', border:'1px solid var(--green-border)' }}>
               <svg width="9" height="10" viewBox="0 0 9 10" fill="none">
                 <rect x="1" y="4.5" width="7" height="5" rx="1.2" fill="var(--green)"/>
                 <path d="M3 4.5V3.2a1.5 1.5 0 013 0v1.3" stroke="var(--green)" strokeWidth="1.1" strokeLinecap="round" fill="none"/>
@@ -74,7 +77,7 @@ function LessonCard({ item, writtenSlugs, isRead, onRead }) {
         </div>
         <p style={{ fontSize:'12px', color:'var(--text-soft)', lineHeight:'1.55', flex:1, margin:0 }}>{item.preview}</p>
         <p style={{ fontSize:'12px', color:'var(--green)', fontWeight:'600', margin:'10px 0 0' }}>
-          {FREE_SLUGS.has(item.slug) ? 'Read →' : 'Unlock →'}
+          {locked ? 'Unlock with Pro' : 'Read'}
         </p>
       </div>
     </Link>
@@ -121,14 +124,11 @@ function AccordionBody({ isOpen, children }) {
 
 const STORAGE_KEY = 'eve_read_lessons'
 
-const FREE_SLUGS = new Set([
-  'what-is-a-story', 'character-before-plot', 'the-first-page',
-  'how-to-start', 'fear-and-writing', 'finding-your-story', 'vonnegut-craft',
-  'what-a-scene-does', 'want-vs-need', 'the-lie', 'dialogue-subtext',
-  'the-rewrite', 'act-breaks',
-])
+// Single source of truth: lib/planUtils.js (this list had drifted to 13 slugs)
+const FREE_SLUGS = new Set(FREE_SLUG_LIST)
 
 export default function CategoryList({ lessons, writtenSlugs }) {
+  const { plan } = usePlan()
   const [openCats, setOpenCats] = useState(() => {
     const init = {}
     lessons.forEach((cat, i) => { init[i] = i === 0 })
@@ -212,7 +212,7 @@ export default function CategoryList({ lessons, writtenSlugs }) {
               overflow:'hidden',
               transition:'border-color 0.22s ease, box-shadow 0.28s ease',
               boxShadow: isOpen
-                ? '0 4px 20px rgba(45,80,22,0.10), 0 1px 4px rgba(26,20,15,0.06), inset 0 1px 0 rgba(255,255,255,0.9)'
+                ? '0 4px 20px rgba(42,39,96,0.10), 0 1px 4px rgba(27,26,51,0.06), inset 0 1px 0 rgba(255,255,255,0.9)'
                 : 'var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.8)',
             }}>
               {/* Accordion trigger */}
@@ -247,6 +247,7 @@ export default function CategoryList({ lessons, writtenSlugs }) {
                   <div className="card-grid" style={{ marginTop:'16px' }}>
                     {cat.items.map((item, i) => (
                       <LessonCard
+                        plan={plan}
                         key={i}
                         item={item}
                         writtenSlugs={writtenSlugs}

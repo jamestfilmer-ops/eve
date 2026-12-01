@@ -15,7 +15,7 @@ export default function GlobalError({ error, reset }) {
         textAlign: 'center',
       }}>
         <div style={{ maxWidth: '440px' }}>
-          <h1 style={{ fontSize: '24px', color: '#1a140f', marginBottom: '12px' }}>
+          <h1 style={{ fontSize: '24px', color: '#1B1A33', marginBottom: '12px' }}>
             Something went wrong
           </h1>
           <p style={{ fontSize: '15px', color: '#7a7065', lineHeight: '1.7', marginBottom: '28px' }}>

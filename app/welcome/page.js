@@ -98,7 +98,7 @@ function OptionCard({ selected, onClick, children, sub, label, icon }) {
         background: selected ? 'var(--green-pale)' : '#fff',
         cursor: 'pointer', transition: 'all 0.2s var(--ease-out)',
         boxShadow: selected
-          ? '0 2px 10px rgba(45,80,22,0.13), inset 0 1px 0 rgba(255,255,255,0.7)'
+          ? '0 2px 10px rgba(42,39,96,0.13), inset 0 1px 0 rgba(255,255,255,0.7)'
           : 'var(--shadow-xs), inset 0 1px 0 rgba(255,255,255,0.8)',
       }}
     >
@@ -190,13 +190,13 @@ export default function WelcomePage() {
 
         <div style={{
           background: '#fff', border: '1px solid var(--border)', borderRadius: '20px',
-          padding: '36px 40px', boxShadow: '0 4px 28px rgba(26,20,15,0.07)',
+          padding: '36px 40px', boxShadow: '0 4px 28px rgba(27,26,51,0.07)',
         }}>
 
           {/* ── STEP 0: Hello ── */}
           {step === 0 && (
             <>
-              <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'linear-gradient(160deg, #2D5016, var(--green))', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px' }}>
+              <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'linear-gradient(160deg, #2A2760, var(--green))', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '24px' }}>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                   <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
@@ -297,7 +297,7 @@ export default function WelcomePage() {
                       background: g.primary ? 'var(--green-pale)' : '#fff',
                       cursor: 'pointer', transition: 'box-shadow 0.22s var(--ease-out), transform 0.18s var(--ease-out)',
                       boxShadow: g.primary
-                        ? '0 2px 10px rgba(45,80,22,0.13), inset 0 1px 0 rgba(255,255,255,0.7)'
+                        ? '0 2px 10px rgba(42,39,96,0.13), inset 0 1px 0 rgba(255,255,255,0.7)'
                         : 'var(--shadow-xs), inset 0 1px 0 rgba(255,255,255,0.8)',
                     }}
                   >

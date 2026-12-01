@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'World Geography and Location | Eve',
+  title: 'World Geography and Location',
   description: 'Terrain is character. How the physical world shapes the people who live in it — and how to use geography as a storytelling tool.',
 }
 

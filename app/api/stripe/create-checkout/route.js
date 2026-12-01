@@ -65,16 +65,27 @@ export async function POST(req) {
         .eq('id', userId)
     }
 
+    // Send people back to the deployment they came from (preview or production)
+    const origin = req.headers.get('origin') || process.env.NEXT_PUBLIC_SITE_URL
+    const annual = priceKey.endsWith('_annual')
+
     const session = await stripe.checkout.sessions.create({
       customer: customerId,
       mode: 'subscription',
-      payment_method_types: ['card'],
       line_items: [{ price: priceId, quantity: 1 }],
-      success_url: `${process.env.NEXT_PUBLIC_SITE_URL}/dashboard?upgraded=true`,
-      cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL}/pricing`,
+      success_url: `${origin}/pricing?upgraded=1`,
+      cancel_url: `${origin}/pricing?checkout=${annual ? 'annual' : 'monthly'}`,
       allow_promotion_codes: true,
+      client_reference_id: userId,
+      metadata: { supabase_user_id: userId },
       subscription_data: {
         metadata: { supabase_user_id: userId },
+      },
+      // Auto-renewal disclosure shown next to Stripe's pay button
+      custom_text: {
+        submit: {
+          message: `Eve Pro renews automatically every ${annual ? 'year' : 'month'} at this price until you cancel. Cancel anytime from Profile > Manage billing in Eve. See Eve's Terms and Refund Policy.`,
+        },
       },
     })
 

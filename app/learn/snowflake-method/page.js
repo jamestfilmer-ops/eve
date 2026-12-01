@@ -2,7 +2,7 @@ import Link from 'next/link'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: "The Snowflake Method: Novel Outlining from Core Outward | Eve",
+  title: "The Snowflake Method: Novel Outlining from Core Outward",
   description: "Randy Ingermanson's Snowflake Method expands a one-sentence summary into a full novel blueprint across 10 steps. Best for plotters writing complex genre fiction who need structure before drafting.",
 }
 
@@ -38,7 +38,7 @@ export default function Lesson() {
         </div>
       </div>
 
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }} className="fade-up">
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 38px)', fontWeight: '700', color: '#fff', lineHeight: '1.2', marginBottom: '16px' }}>
             The Snowflake Method
@@ -73,7 +73,7 @@ export default function Lesson() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {steps.map((s, i) => (
               <div key={i} style={{ display: 'flex', gap: '0', border: '1px solid var(--border)', borderRadius: '10px', overflow: 'hidden' }}>
-                <div style={{ width: '56px', flexShrink: 0, background: i < 3 ? '#EFF6E7' : i < 6 ? '#FFF7ED' : i < 9 ? '#F0F2FF' : '#EFF6E7', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '12px 4px', gap: '4px' }}>
+                <div style={{ width: '56px', flexShrink: 0, background: i < 3 ? '#EEEBF8' : i < 6 ? '#FFF7ED' : i < 9 ? '#F0F2FF' : '#EEEBF8', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '12px 4px', gap: '4px' }}>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '18px', fontWeight: '700', color: 'var(--green)', lineHeight: '1' }}>{s.num}</span>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '8px', color: 'var(--text-soft)', textAlign: 'center', lineHeight: '1.2' }}>{s.time}</span>
                 </div>

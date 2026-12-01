@@ -3,7 +3,7 @@ import PaywallBlur from '../../components/PaywallBlur'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: 'Writing for Color—How to Indicate Visual Intent Without Directing | Eve',
+  title: 'Writing for Color—How to Indicate Visual Intent Without Directing',
   description: 'How to write visual and emotional color into prose and screenplays without over-directing. Techniques for embedding color meaning through character perception.',
 }
 
@@ -68,7 +68,7 @@ export default function WritingForColorLesson() {
         </div>
       </div>
 
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '740px', margin: '0 auto' }}>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 5vw, 46px)', fontWeight: '700', color: '#fff', lineHeight: '1.15', marginBottom: '20px' }}>
             Writing for Color

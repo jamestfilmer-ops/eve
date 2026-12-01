@@ -3,11 +3,11 @@ import React, { useEffect } from 'react'
 import Link from 'next/link'
 
 const frameworks = [
-  { name: "Save the Cat", author: "Blake Snyder", description: "15 plot beats mapped to page numbers. The most practical Hollywood structure guide ever written. Every major studio film uses it.", best_for: "Screenplays, commercial films", acts: "3 Acts / 15 Beats" },
-  { name: "Hero's Journey", author: "Joseph Campbell", description: "The mythic structure underlying every great story from Homer to Star Wars. 12 stages from the ordinary world through transformation and return.", best_for: "Epic stories, character transformation", acts: "3 Acts / 12 Stages" },
+  { name: "Save the Cat", author: "Blake Snyder", description: "15 plot beats mapped to page numbers. The most practical Hollywood structure guide ever written.", best_for: "Screenplays, commercial films", acts: "3 Acts / 15 Beats" },
+  { name: "Hero's Journey", author: "Joseph Campbell, adapted by Christopher Vogler", description: "The mythic structure underlying every great story from Homer to Star Wars. 12 stages from the ordinary world through transformation and return.", best_for: "Epic stories, character transformation", acts: "3 Acts / 12 Stages" },
   { name: "Story Circle", author: "Dan Harmon", description: "A simplified 8-step loop distilled from Campbell. Beloved by television writers. Simple enough to hold in your head during a session.", best_for: "TV pilots, short stories, episodic work", acts: "1 Circle / 8 Steps" },
   { name: "Sequence Approach", author: "Frank Daniel", description: "Three-act structure broken into 8 sequences of 10-15 pages each, every one with its own tension arc. Fixes the Act 2 sag problem.", best_for: "Complex plots, multi-POV stories", acts: "3 Acts / 8 Sequences" },
-  { name: "Fichtean Curve", author: "J.G. Fichte", description: "Begins in rising action, not setup. Crisis after crisis, each one raising the stakes, until the climax resolves everything at once.", best_for: "Thrillers, short stories, high-tension drama", acts: "Rising action only" },
+  { name: "Fichtean Curve", author: "John Gardner, named for J.G. Fichte", description: "Begins in rising action, not setup. Crisis after crisis, each one raising the stakes, until the climax resolves everything at once.", best_for: "Thrillers, short stories, high-tension drama", acts: "Rising action only" },
   { name: "Kishōtenketsu", author: "East Asian tradition", description: "Four acts: introduction, development, twist, reconciliation. No conflict required. The story turns on surprise and resonance.", best_for: "Literary fiction, non-Western stories", acts: "4 Acts / No conflict" },
   { name: "Seven-Point Story", author: "Dan Wells", description: "Build from the ending backward. The Hook is the mirror opposite of the Resolution. Write your ending first — then find the opening.", best_for: "Novelists, genre fiction, second-act problems", acts: "3 Acts / 7 Beats" },
   { name: "Freytag's Pyramid", author: "Gustav Freytag", description: "The 1863 five-stage arc that every modern framework descended from. Most useful as a diagnostic lens over your draft.", best_for: "Diagnosing existing drafts, classical drama", acts: "5 Stages" },
@@ -45,8 +45,8 @@ function PricingSection() {
             Ten lessons and one project are free, forever.
           </p>
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', background: 'var(--white)', border: '1px solid var(--border)', borderRadius: '40px', padding: '5px 7px' }}>
-            <button onClick={() => setAnnual(false)} style={{ padding: '6px 18px', borderRadius: '30px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '13px', background: !annual ? 'var(--green)' : 'transparent', color: !annual ? '#fff' : 'var(--text-mid)', transition: 'all 0.15s' }}>Monthly</button>
-            <button onClick={() => setAnnual(true)} style={{ padding: '6px 18px', borderRadius: '30px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '13px', background: annual ? 'var(--green)' : 'transparent', color: annual ? '#fff' : 'var(--text-mid)', transition: 'all 0.15s', display: 'flex', alignItems: 'center', gap: '7px' }}>
+            <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)} style={{ minHeight: '44px', padding: '6px 18px', borderRadius: '30px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '13px', background: !annual ? 'var(--green)' : 'transparent', color: !annual ? '#fff' : 'var(--text-mid)', transition: 'all 0.15s' }}>Monthly</button>
+            <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)} style={{ minHeight: '44px', padding: '6px 18px', borderRadius: '30px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '13px', background: annual ? 'var(--green)' : 'transparent', color: annual ? '#fff' : 'var(--text-mid)', transition: 'all 0.15s', display: 'flex', alignItems: 'center', gap: '7px' }}>
               Annual
               <span style={{ fontSize: '10px', fontWeight: '700', background: annual ? 'rgba(255,255,255,0.25)' : 'var(--green-pale)', color: annual ? '#fff' : 'var(--green)', padding: '2px 7px', borderRadius: '10px' }}>Save 50%</span>
             </button>
@@ -61,9 +61,7 @@ function PricingSection() {
               <span style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-soft)', paddingBottom: '6px' }}>forever</span>
             </div>
             <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-mid)', marginBottom: '22px', lineHeight: '1.5' }}>Enough to know if Eve is right for you.</p>
-            <Link href="/auth?signup=true" style={{ textDecoration: 'none', display: 'block', marginBottom: '22px' }}>
-              <button style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1.5px solid var(--border)', background: 'transparent', fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '14px', color: 'var(--text-dark)', cursor: 'pointer' }}>Start free</button>
-            </Link>
+            <Link href="/auth?signup=true" style={{ textDecoration: 'none', display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '46px', marginBottom: '22px', width: '100%', padding: '12px', borderRadius: '8px', border: '1.5px solid var(--border)', background: 'transparent', fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '14px', color: 'var(--text-dark)', cursor: 'pointer' }}>Start free</Link>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '9px', flex: 1 }}>
               {["10 Start Here lessons", "Hero's Journey + Save the Cat", "1 story project", "Characters and Scenes tabs", "Up to 8 scenes, 4 characters", "No credit card required"].map(f => (
                 <div key={f} style={{ display: 'flex', gap: '9px', alignItems: 'flex-start' }}>
@@ -74,20 +72,19 @@ function PricingSection() {
             </div>
           </div>
 
-          <div style={{ background: 'linear-gradient(145deg, #3a6b1e 0%, var(--green) 50%, #2d5016 100%)', border: '1.5px solid var(--green)', borderRadius: '16px', padding: '32px', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: 'var(--shadow-green), inset 0 1px 0 rgba(255,255,255,0.12)' }}>
+          <div style={{ background: 'var(--grad-ink)', border: '1.5px solid var(--green)', borderRadius: '16px', padding: '32px', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: 'var(--shadow-green), inset 0 1px 0 rgba(255,255,255,0.12)' }}>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 50%)', pointerEvents: 'none' }} />
             <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', marginBottom: '8px' }}>Pro</p>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: '6px', marginBottom: '4px' }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '44px', fontWeight: '700', color: '#fff', lineHeight: 1 }}>${annual ? annualMonthly : monthlyPrice}</span>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: '44px', fontWeight: '700', color: '#fff', lineHeight: 1 }}>${(annual ? annualMonthly : monthlyPrice).toFixed(2)}</span>
               <span style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'rgba(255,255,255,0.65)', paddingBottom: '6px' }}>/ month</span>
             </div>
             <p style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'rgba(255,255,255,0.55)', marginBottom: '4px' }}>{annual ? `Billed $${annualTotal}/year` : 'Billed monthly'}</p>
             <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'rgba(255,255,255,0.8)', marginBottom: '22px', lineHeight: '1.5' }}>Every tool unlocked. Every framework. Every lesson in the library.</p>
-            <Link href="/auth?signup=true&plan=pro" style={{ textDecoration: 'none', display: 'block', marginBottom: '22px' }}>
-              <button style={{ width: '100%', padding: '12px', borderRadius: '8px', border: 'none', background: '#fff', fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '14px', color: 'var(--green)', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>Get Pro</button>
-            </Link>
+            <Link href={`/pricing?checkout=${annual ? 'annual' : 'monthly'}`} style={{ textDecoration: 'none', display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '46px', marginBottom: '10px', width: '100%', padding: '12px', borderRadius: '8px', border: 'none', background: '#fff', fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '14px', color: 'var(--green)', cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>Get Pro</Link>
+            <p style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'rgba(255,255,255,0.8)', marginBottom: '22px', lineHeight: '1.5' }}>Renews automatically until you cancel. Cancel anytime from your profile.</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '9px', flex: 1 }}>
-              {["Every lesson — 119 and growing", "All 11 story frameworks", "Unlimited projects", "Plot Holes, Timeline, Themes Map", "Story Map canvas", "Unlimited scenes and characters", "Cancel anytime"].map(f => (
+              {["Every lesson — 119 and growing", "All 17 story frameworks", "Unlimited projects", "Plot Holes, Timeline, Themes Map", "Story Map canvas", "Unlimited scenes and characters", "Cancel anytime"].map(f => (
                 <div key={f} style={{ display: 'flex', gap: '9px', alignItems: 'flex-start' }}>
                   <svg width="15" height="15" viewBox="0 0 15 15" style={{ flexShrink: 0, marginTop: '2px' }}><circle cx="7.5" cy="7.5" r="6.5" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" strokeWidth="1"/><path d="M4.5 7.5l2 2 4-4" stroke="#fff" strokeWidth="1.5" fill="none" strokeLinecap="round"/></svg>
                   <span style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'rgba(255,255,255,0.9)', lineHeight: '1.5' }}>{f}</span>
@@ -139,21 +136,17 @@ export default function Home() {
               A craft library, a story workspace, and a framework tracker — built for writers who want to understand structure, not just copy it.
             </p>
             <div className="fade-up fade-up-delay-3 hero-cta-row" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '28px' }}>
-              <Link href="/start" style={{ textDecoration: 'none' }}>
-                <button className="btn-primary" style={{ fontSize: '15px', padding: '13px 26px' }}>
+              <Link href="/start" className="btn-primary" style={{ textDecoration: 'none', fontSize: '15px', padding: '13px 26px' }}>
                   Start a story
-                </button>
-              </Link>
-              <Link href="/auth?signup=true" style={{ textDecoration: 'none' }}>
-                <button className="btn-ghost" style={{ fontSize: '15px', padding: '13px 22px' }}>
+                </Link>
+              <Link href="/auth?signup=true" className="btn-ghost" style={{ textDecoration: 'none', fontSize: '15px', padding: '13px 22px' }}>
                   Create account — free
-                </button>
-              </Link>
+                </Link>
             </div>
             <div className="fade-up fade-up-delay-4" style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', borderTop: '1px solid var(--border)', paddingTop: '22px' }}>
               {[
                 { n: '119', label: 'craft lessons' },
-                { n: '11', label: 'frameworks' },
+                { n: '17', label: 'frameworks' },
                 { n: '87+', label: 'glossary terms' },
                 { n: '53+', label: 'famous scripts' },
               ].map(s => (
@@ -171,7 +164,7 @@ export default function Home() {
             border: '1px solid var(--border)',
             borderRadius: '18px',
             padding: '24px',
-            boxShadow: '0 14px 56px rgba(26,81,46,0.12), 0 3px 12px rgba(26,20,15,0.06)',
+            boxShadow: '0 14px 56px rgba(42,39,96,0.12), 0 3px 12px rgba(27,26,51,0.06)',
           }}>
             <div style={{ display: 'flex', gap: '4px', marginBottom: '16px', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
               {['Scenes', 'Characters', 'Beat Tracker', 'Plot Holes'].map((t, i) => (
@@ -230,9 +223,7 @@ export default function Home() {
               <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>How Eve works</p>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 34px)', fontWeight: '700', color: 'var(--text-dark)', margin: 0, lineHeight: '1.2' }}>Four principles behind every feature.</h2>
             </div>
-            <Link href="/for-beginners" style={{ textDecoration: 'none' }}>
-              <button className="btn-ghost" style={{ fontSize: '13px', padding: '8px 16px' }}>New to writing? Start here</button>
-            </Link>
+            <Link href="/for-beginners" className="btn-ghost" style={{ textDecoration: 'none', fontSize: '13px', padding: '8px 16px' }}>New to writing? Start here</Link>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '14px' }}>
             {[
@@ -253,7 +244,7 @@ export default function Home() {
       </section>
 
       {/* CONTENT DEPTH */}
-      <section className="section-fade" style={{ background: '#1a4a20', padding: '64px 24px' }}>
+      <section className="section-fade" style={{ background: 'var(--grad-ink)', padding: '64px 24px' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px', flexWrap: 'wrap', gap: '12px' }}>
             <div>
@@ -263,14 +254,12 @@ export default function Home() {
                 <span style={{ color: 'rgba(255,255,255,0.5)' }}>No film school required.</span>
               </h2>
             </div>
-            <Link href="/learn" style={{ textDecoration: 'none' }}>
-              <button style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '8px', padding: '9px 18px', fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}>Browse the library</button>
-            </Link>
+            <Link href="/learn" style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', minHeight: '44px', background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '8px', padding: '9px 18px', fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '13px', cursor: 'pointer' }}>Browse the library</Link>
           </div>
           <div className="library-stats-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '10px' }}>
             {[
               { number: '119', label: 'Craft lessons', sub: 'Structure, character, dialogue, directors', href: '/learn' },
-              { number: '11',   label: 'Frameworks', sub: "Save the Cat, Hero's Journey, and 9 more", href: '/frameworks' },
+              { number: '17',   label: 'Frameworks', sub: "Save the Cat, Hero's Journey, and 15 more", href: '/frameworks' },
               { number: '87+',  label: 'Glossary terms', sub: 'Screenwriting, novels, short fiction', href: '/glossary' },
               { number: '5',    label: 'Learning paths', sub: 'Beginner to advanced, by medium', href: '/learn/tracks' },
               { number: '4',    label: 'Industry guides', sub: 'Hollywood, publishing, short story', href: '/road-to-hollywood' },
@@ -334,9 +323,7 @@ export default function Home() {
               <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Story Frameworks</p>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 3vw, 34px)', fontWeight: '700', margin: 0, lineHeight: '1.2', color: 'var(--text-dark)' }}>Pick a framework. Or don&apos;t.</h2>
             </div>
-            <Link href="/frameworks" style={{ textDecoration: 'none' }}>
-              <button className="btn-ghost" style={{ fontSize: '13px', padding: '8px 16px' }}>See all 11 →</button>
-            </Link>
+            <Link href="/frameworks" className="btn-ghost" style={{ textDecoration: 'none', fontSize: '13px', padding: '8px 16px' }}>See all 17 frameworks</Link>
           </div>
           <div className="hp-framework-grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', marginBottom: '10px' }}>
             {frameworks.slice(0, 4).map((f, i) => (
@@ -384,7 +371,7 @@ export default function Home() {
       <PricingSection />
 
       {/* FINAL CTA */}
-      <section className="section-fade" style={{ background: '#1a4a20', padding: '80px 24px', textAlign: 'center' }}>
+      <section className="section-fade" style={{ background: 'var(--grad-ink)', padding: '80px 24px', textAlign: 'center' }}>
         <div style={{ maxWidth: '500px', margin: '0 auto' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 46px)', fontWeight: '700', color: '#fff', lineHeight: '1.1', marginBottom: '14px', letterSpacing: '-0.02em' }}>
             The story won&apos;t write itself.
@@ -392,11 +379,9 @@ export default function Home() {
           <p style={{ color: 'rgba(244,249,240,0.7)', fontSize: '16px', marginBottom: '28px', lineHeight: '1.7' }}>
             But it will get written if you have somewhere to work it out. Start free — no card, no catch.
           </p>
-          <Link href="/start" style={{ textDecoration: 'none' }}>
-            <button className="btn-primary glow-pulse shine-on-hover" style={{ fontSize: '16px', padding: '14px 34px' }}>
+          <Link href="/start" style={{ display: 'inline-flex', alignItems: 'center', minHeight: '48px', textDecoration: 'none', fontFamily: 'var(--font-ui)', fontWeight: 600, fontSize: '16px', padding: '14px 34px', borderRadius: 'var(--radius-btn)', background: '#fff', color: 'var(--green)' }}>
               Start a story — free
-            </button>
-          </Link>
+            </Link>
         </div>
       </section>
 
@@ -410,7 +395,7 @@ export default function Home() {
               </div>
               <span style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: '600', color: '#fff' }}>Eve</span>
             </div>
-            <p style={{ fontSize: '14px', color: 'rgba(255,255,255,0.4)', lineHeight: '1.8', maxWidth: '240px' }}>
+            <p style={{ fontSize: '14px', color: '#A9A6C4', lineHeight: '1.8', maxWidth: '240px' }}>
               A craft library and story workspace. No AI. No autocomplete. Just the work.
             </p>
           </div>
@@ -441,10 +426,11 @@ export default function Home() {
               { href: '/about',   label: 'About' },
               { href: '/terms',   label: 'Terms of Service' },
               { href: '/privacy', label: 'Privacy Policy' },
+              { href: '/refunds', label: 'Refunds & Billing' },
             ]},
           ].map((col, i) => (
             <div key={i}>
-              <p style={{ fontSize: '11px', fontWeight: '700', letterSpacing: '0.08em', color: 'rgba(255,255,255,0.35)', textTransform: 'uppercase', marginBottom: '14px' }}>{col.heading}</p>
+              <p style={{ fontSize: '12px', fontWeight: '700', letterSpacing: '0.08em', color: '#A9A6C4', textTransform: 'uppercase', marginBottom: '14px' }}>{col.heading}</p>
               {col.links.map((l, j) => (
                 <a key={j} href={l.href} className="footer-link">{l.label}</a>
               ))}
@@ -453,8 +439,8 @@ export default function Home() {
         </div>
 
         <div style={{ maxWidth: '1200px', margin: '0 auto', paddingTop: '20px', borderTop: '1px solid rgba(255,255,255,0.07)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '12px', color: 'rgba(255,255,255,0.28)', flexWrap: 'wrap', gap: '8px' }}>
-          <p>&#169; {new Date().getFullYear()} Eve. All rights reserved.</p>
-          <p>Built for writers. No AI inside.</p>
+          <p style={{ color: '#A9A6C4' }}>&#169; {new Date().getFullYear()} Eve. All rights reserved.</p>
+          <p style={{ color: '#A9A6C4' }}>Built for writers. No AI inside.</p>
         </div>
       </footer>
 

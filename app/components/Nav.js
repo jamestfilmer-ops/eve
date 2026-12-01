@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { supabase } from '../../lib/supabase'
+import { usePlan } from './usePlan'
 
 const learnGroups = [
   {
@@ -41,6 +42,7 @@ export default function Nav() {
   const pathname  = usePathname()
   const router    = useRouter()
   const [user, setUser]           = useState(null)
+  const { label: planBadge } = usePlan()
   const [learnOpen, setLearnOpen] = useState(false)
   const [menuOpen, setMenuOpen]   = useState(false)
   const [scrolled, setScrolled]   = useState(false)
@@ -110,7 +112,7 @@ export default function Nav() {
           background: scrolled ? 'rgba(253,252,249,0.97)' : 'rgba(253,252,249,0.90)',
           backdropFilter:'blur(24px)', WebkitBackdropFilter:'blur(24px)',
           borderBottom:'1px solid var(--border)',
-          boxShadow: scrolled ? '0 1px 4px rgba(26,20,15,0.07),0 6px 20px rgba(26,20,15,0.06)' : 'none',
+          boxShadow: scrolled ? '0 1px 4px rgba(27,26,51,0.07),0 6px 20px rgba(27,26,51,0.06)' : 'none',
           transition:'box-shadow 0.35s ease,background 0.35s ease',
         }}>
         <div style={{ maxWidth:'1200px',margin:'0 auto',padding:'0 24px',height:'52px',display:'flex',alignItems:'center',justifyContent:'space-between' }}>
@@ -162,7 +164,7 @@ export default function Nav() {
                     background:'rgba(253,252,249,0.98)',
                     backdropFilter:'blur(20px)',WebkitBackdropFilter:'blur(20px)',
                     border:'1px solid var(--border)',borderRadius:'12px',
-                    boxShadow:'0 8px 32px rgba(26,20,15,0.13),0 2px 8px rgba(26,20,15,0.07)',
+                    boxShadow:'0 8px 32px rgba(27,26,51,0.13),0 2px 8px rgba(27,26,51,0.07)',
                     padding:'8px',minWidth:'210px',zIndex:200,
                     animation:'dropIn 0.18s var(--ease-out) both',
                   }}
@@ -198,25 +200,28 @@ export default function Nav() {
           <div className="nav-desktop" style={{ display:'flex',alignItems:'center',gap:'10px',flexShrink:0 }}>
             {user ? (
               <>
-                <Link href="/profile" style={{ textDecoration:'none' }}>
-                  <button className="btn-ghost" style={{ fontSize:'13px',padding:'6px 14px',display:'flex',alignItems:'center',gap:'6px' }}>
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                      <circle cx="7" cy="5" r="2.5" stroke="currentColor" strokeWidth="1.4"/>
-                      <path d="M2 12c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
-                    </svg>
-                    Profile
-                  </button>
+                {planBadge && (
+                  <Link href={planBadge === 'Free' ? '/pricing' : '/profile'} title={planBadge === 'Free' ? 'Free plan — see Pro' : `${planBadge} account`}
+                    style={{ fontSize:'12px',fontWeight:600,padding:'3px 9px',borderRadius:'999px',textDecoration:'none',
+                      color: planBadge === 'Free' ? 'var(--text-mid)' : '#fff',
+                      background: planBadge === 'Free' ? 'var(--green-pale)' : 'var(--grad-ink)',
+                      border: planBadge === 'Free' ? '1px solid var(--green-border)' : '1px solid transparent' }}>
+                    {planBadge === 'Free' ? 'Free · Upgrade' : planBadge}
+                  </Link>
+                )}
+                <Link href="/profile" className="btn-ghost" style={{ textDecoration:'none',fontSize:'13px',padding:'6px 14px',display:'flex',alignItems:'center',gap:'6px' }}>
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <circle cx="7" cy="5" r="2.5" stroke="currentColor" strokeWidth="1.4"/>
+                    <path d="M2 12c0-2.76 2.24-5 5-5s5 2.24 5 5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/>
+                  </svg>
+                  Profile
                 </Link>
                 <button onClick={handleSignOut} className="btn-ghost" style={{ fontSize:'13px',padding:'6px 14px' }}>Sign out</button>
               </>
             ) : (
               <>
-                <Link href="/auth" style={{ textDecoration:'none' }}>
-                  <button className="btn-ghost" style={{ fontSize:'13px',padding:'6px 14px' }}>Sign in</button>
-                </Link>
-                <Link href="/auth" style={{ textDecoration:'none' }}>
-                  <button className="btn-primary" style={{ fontSize:'13px',padding:'6px 14px' }}>Get started</button>
-                </Link>
+                <Link href="/auth" className="btn-ghost" style={{ textDecoration:'none',fontSize:'13px',padding:'6px 14px' }}>Sign in</Link>
+                <Link href="/auth?signup=true" className="btn-primary" style={{ textDecoration:'none',fontSize:'13px',padding:'6px 14px' }}>Get started</Link>
               </>
             )}
           </div>
@@ -224,7 +229,7 @@ export default function Nav() {
           <div className="nav-mobile" style={{ display:'flex',alignItems:'center',gap:'8px' }}>
             {user
               ? <button onClick={handleSignOut} className="btn-ghost" style={{ fontSize:'13px',padding:'6px 12px' }}>Sign out</button>
-              : <Link href="/auth" style={{ textDecoration:'none' }}><button className="btn-primary" style={{ fontSize:'13px',padding:'6px 14px' }}>Get started</button></Link>
+              : <Link href="/auth?signup=true" className="btn-primary" style={{ textDecoration:'none',fontSize:'13px',padding:'6px 14px' }}>Get started</Link>
             }
             <button
               onClick={() => setMenuOpen(v=>!v)}
@@ -258,8 +263,8 @@ export default function Nav() {
               </div>
             ) : (
               <div style={{ display:'flex',flexDirection:'column',gap:'10px' }}>
-                <Link href="/auth" style={{ textDecoration:'none' }}><button className="btn-primary" style={{ width:'100%',padding:'12px 20px',fontSize:'15px' }}>Get started — free</button></Link>
-                <Link href="/auth" style={{ textDecoration:'none' }}><button className="btn-ghost" style={{ width:'100%',padding:'12px 20px',fontSize:'15px' }}>Sign in</button></Link>
+                <Link href="/auth?signup=true" className="btn-primary" style={{ textDecoration:'none',width:'100%',padding:'12px 20px',fontSize:'15px',justifyContent:'center' }}>Get started — free</Link>
+                <Link href="/auth" className="btn-ghost" style={{ textDecoration:'none',width:'100%',padding:'12px 20px',fontSize:'15px',justifyContent:'center' }}>Sign in</Link>
               </div>
             )}
           </div>

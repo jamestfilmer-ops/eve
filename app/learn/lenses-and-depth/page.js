@@ -4,7 +4,7 @@ import { UnsplashImage } from '../../components/CraftImage'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: 'Lenses, Depth of Field, and Character | Eve',
+  title: 'Lenses, Depth of Field, and Character',
   description: 'How focal length and depth of field communicate psychological states. Wide lenses, telephoto compression, and shallow focus as tools for character and mood.',
 }
 
@@ -83,7 +83,7 @@ export default function LensesAndDepthLesson() {
         </div>
       </div>
 
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '740px', margin: '0 auto' }}>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 5vw, 46px)', fontWeight: '700', color: '#fff', lineHeight: '1.15', marginBottom: '20px' }}>
             Lenses, Depth of Field, and Character

@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { supabase } from '../../lib/supabase'
 import { useToast } from '../components/Toast'
 import { FRAMEWORK_GUIDED_PROMPTS, UNIVERSAL_PREMISE_QUESTIONS } from '../../lib/storyStarterPrompts'
+import { isLimitError, limitMessage } from '../../lib/planUtils'
 
 // ─── Which beats to feature per framework (5 spine beats) ───────────────────
 const KEY_BEAT_INDICES = {
@@ -154,7 +155,7 @@ export default function StoryStarter() {
         .select()
         .single()
 
-      if (projErr) { setError('Could not create project. Try again.'); setSaving(false); return }
+      if (projErr) { setError(isLimitError(projErr) ? limitMessage(projErr) : 'Could not create project. Try again.'); setSaving(false); return }
 
       // Batch insert filled beat answers
       const beatRows = []

@@ -5,7 +5,7 @@ import { WikiImage } from '../../components/CraftImage'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: 'Cinematography: Shot Types, Angles and Camera Movement | Eve',
+  title: 'Cinematography: Shot Types, Angles and Camera Movement',
   description: 'Shot types, camera angles, camera movement, and what each communicates to the audience. A practical guide to visual storytelling for writers and filmmakers.',
 }
 
@@ -207,7 +207,7 @@ export default function CinematographyLesson() {
       </div>
 
       {/* Hero */}
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '740px', margin: '0 auto' }}>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 5vw, 46px)', fontWeight: '700', color: '#fff', lineHeight: '1.15', marginBottom: '20px' }}>
             Cinematography: Shot Types, Angles, and Movement

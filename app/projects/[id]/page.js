@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '../../../lib/supabase'
 import { useToast } from '../../components/Toast'
-import { PRO_TABS } from '../../../lib/planUtils'
+import { PRO_TABS, getPlan, isLimitError, limitMessage, FREE_LIMITS } from '../../../lib/planUtils'
 import DevelopTab from '../../components/DevelopTab'
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -113,7 +113,7 @@ export default function ProjectPage() {
       supabase.from('scenes').select('*').eq('project_id', id).order('act_number').order('order_index'),
       supabase.from('plot_holes').select('*').eq('project_id', id).order('created_at'),
       supabase.from('themes').select('*').eq('project_id', id).order('created_at'),
-      supabase.from('profiles').select('plan').eq('id', user.id).single(),
+      supabase.from('profiles').select('plan, role, paywall_enforced').eq('id', user.id).single(),
     ])
 
     if (projRes.error || !projRes.data) {
@@ -132,9 +132,7 @@ export default function ProjectPage() {
     setScenes(sceneRes.data || [])
     setPlotHoles(holeRes.data || [])
     setThemes(themeRes.data || [])
-    const plan = profileRes.data?.plan
-    setUserPlan('pro') // ⚠️ TESTING MODE — revert to line below before Stripe launch
-    // setUserPlan(plan && plan !== 'free' ? 'pro' : 'free')
+    setUserPlan(getPlan(profileRes.data))
     setLoading(false)
   }, [id])
 
@@ -393,7 +391,7 @@ function OverviewTab({ project, characters, scenes, plotHoles, onUpdate }) {
                   <span style={{ fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '13px', color: pct === 100 ? 'var(--green)' : 'var(--text-soft)' }}>{pct}%</span>
                 </div>
                 <div style={{ height: '7px', background: 'var(--off-white)', borderRadius: '4px', overflow: 'hidden', marginBottom: nextScene ? '14px' : '0' }}>
-                  <div style={{ height: '100%', width: pct + '%', borderRadius: '4px', background: 'linear-gradient(90deg, #2D5016, var(--green))', transition: 'width 0.4s ease' }} />
+                  <div style={{ height: '100%', width: pct + '%', borderRadius: '4px', background: 'linear-gradient(90deg, #2A2760, var(--green))', transition: 'width 0.4s ease' }} />
                 </div>
                 {nextScene && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
@@ -591,10 +589,11 @@ function CharactersTab({ projectId, characters, setCharacters, toast }) {
   async function addCharacter() {
     if (!form.name.trim()) return
     setSaving(true)
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('characters')
       .insert({ project_id: projectId, name: form.name.trim(), role: form.role.trim() })
       .select().single()
+    if (isLimitError(error)) { toast.error(limitMessage(error)); setSaving(false); return }
     if (data) {
       setCharacters(prev => [...prev, data])
       setForm({ name: '', role: '' })
@@ -861,24 +860,24 @@ function CharacterCard({ character, expanded, onToggle, onUpdate, onDelete }) {
 
 const frameworkBeatStubs = {
   'save-the-cat': [
-    { title: 'Opening Image',     act_number: 1, beat_label: 'Opening Image',    notes: 'The very first image —a snapshot of your protagonist\'s problem before anything changes.' },
+    { title: 'Opening Image',     act_number: 1, beat_label: 'Opening Image',    notes: 'The very first image — a snapshot of your protagonist\'s problem before anything changes.' },
     { title: 'Theme Stated',      act_number: 1, beat_label: 'Theme Stated',     notes: 'Someone says something to your protagonist that they don\'t yet understand. This is your theme.' },
     { title: 'Set-Up',            act_number: 1, beat_label: 'Set-Up',           notes: 'Introduce all the people, flaws, and circumstances that need fixing by the end.' },
     { title: 'Catalyst',          act_number: 1, beat_label: 'Catalyst',         notes: 'The event around page 12 that disrupts the protagonist\'s world. Done TO them, not by them.' },
     { title: 'Debate',            act_number: 1, beat_label: 'Debate',           notes: 'The protagonist hesitates. What is the last question they ask before committing to Act 2?' },
-    { title: 'Break into Two',    act_number: 1, beat_label: 'Break into Two',   notes: 'The protagonist CHOOSES to enter Act 2. This is the most important beat —it must be active.' },
+    { title: 'Break into Two',    act_number: 1, beat_label: 'Break into Two',   notes: 'The protagonist CHOOSES to enter Act 2. This is the most important beat — it must be active.' },
     { title: 'B Story',           act_number: 2, beat_label: 'B Story',          notes: 'The secondary storyline (usually a relationship) that carries the theme.' },
     { title: 'Fun and Games',     act_number: 2, beat_label: 'Fun and Games',    notes: 'The "promise of the premise." The audience gets what they came for.' },
     { title: 'Midpoint',          act_number: 2, beat_label: 'Midpoint',         notes: 'False victory or false defeat. After this, the protagonist becomes fully active.' },
     { title: 'Bad Guys Close In', act_number: 2, beat_label: 'Bad Guys Close In', notes: 'External and internal forces dismantle what the protagonist built in Fun and Games.' },
-    { title: 'All Is Lost',       act_number: 2, beat_label: 'All Is Lost',      notes: 'The lowest point. Something must die here —literal or symbolic.' },
+    { title: 'All Is Lost',       act_number: 2, beat_label: 'All Is Lost',      notes: 'The lowest point. Something must die here — literal or symbolic.' },
     { title: 'Dark Night of the Soul', act_number: 2, beat_label: 'Dark Night',  notes: 'The protagonist sits in the wreckage. The solution must come from within them.' },
-    { title: 'Break into Three',  act_number: 3, beat_label: 'Break into Three', notes: 'The A and B stories merge. The protagonist has a new idea —and it comes from the B story.' },
+    { title: 'Break into Three',  act_number: 3, beat_label: 'Break into Three', notes: 'The A and B stories merge. The protagonist has a new idea — and it comes from the B story.' },
     { title: 'Finale',            act_number: 3, beat_label: 'Finale',           notes: 'Execute the plan using everything learned. Mirror the setup in new, meaningful ways.' },
     { title: 'Final Image',       act_number: 3, beat_label: 'Final Image',      notes: 'The opposite of the Opening Image. Proof that change is real and permanent.' },
   ],
   'heros-journey': [
-    { title: 'Ordinary World',        act_number: 1, beat_label: 'Ordinary World',       notes: 'The hero\'s normal life —establish what they stand to lose.' },
+    { title: 'Ordinary World',        act_number: 1, beat_label: 'Ordinary World',       notes: 'The hero\'s normal life — establish what they stand to lose.' },
     { title: 'Call to Adventure',     act_number: 1, beat_label: 'Call to Adventure',    notes: 'The disruption that presents the challenge ahead.' },
     { title: 'Refusal of the Call',   act_number: 1, beat_label: 'Refusal',              notes: 'The hero hesitates. What fear holds them back?' },
     { title: 'Meeting the Mentor',    act_number: 1, beat_label: 'Mentor',               notes: 'Who gives the hero wisdom or a tool to cross the threshold?' },
@@ -892,37 +891,37 @@ const frameworkBeatStubs = {
     { title: 'Return with the Elixir',act_number: 3, beat_label: 'Return',               notes: 'The hero brings back wisdom, love, or freedom that heals the Ordinary World.' },
   ],
   'story-circle': [
-    { title: 'You —Establish the character',   act_number: 1, beat_label: 'You',    notes: 'Who is the protagonist in their comfort zone?' },
-    { title: 'Need —Establish the want',        act_number: 1, beat_label: 'Need',   notes: 'What does the character need or want that they can\'t scratch in their current world?' },
-    { title: 'Go —Enter an unfamiliar world',   act_number: 1, beat_label: 'Go',     notes: 'What threshold do they cross into something new and unfamiliar?' },
-    { title: 'Search —Road of trials',          act_number: 2, beat_label: 'Search', notes: 'What obstacles does the character face while searching for what they need?' },
-    { title: 'Find —The thing they were seeking', act_number: 2, beat_label: 'Find', notes: 'Do they find it? At what cost or complication?' },
-    { title: 'Take —Pay the price',             act_number: 2, beat_label: 'Take',   notes: 'What must the character sacrifice or lose for what they found?' },
-    { title: 'Return —Back to the familiar',    act_number: 3, beat_label: 'Return', notes: 'How do they return to the familiar world, changed?' },
-    { title: 'Change —Transformation complete', act_number: 3, beat_label: 'Change', notes: 'How has the character fundamentally changed? The circle closes.' },
+    { title: 'You — Establish the character',   act_number: 1, beat_label: 'You',    notes: 'Who is the protagonist in their comfort zone?' },
+    { title: 'Need — Establish the want',        act_number: 1, beat_label: 'Need',   notes: 'What does the character need or want that they can\'t scratch in their current world?' },
+    { title: 'Go — Enter an unfamiliar world',   act_number: 1, beat_label: 'Go',     notes: 'What threshold do they cross into something new and unfamiliar?' },
+    { title: 'Search — Road of trials',          act_number: 2, beat_label: 'Search', notes: 'What obstacles does the character face while searching for what they need?' },
+    { title: 'Find — The thing they were seeking', act_number: 2, beat_label: 'Find', notes: 'Do they find it? At what cost or complication?' },
+    { title: 'Take — Pay the price',             act_number: 2, beat_label: 'Take',   notes: 'What must the character sacrifice or lose for what they found?' },
+    { title: 'Return — Back to the familiar',    act_number: 3, beat_label: 'Return', notes: 'How do they return to the familiar world, changed?' },
+    { title: 'Change — Transformation complete', act_number: 3, beat_label: 'Change', notes: 'How has the character fundamentally changed? The circle closes.' },
   ],
   'sequence-approach': [
-    { title: 'Sequence 1 —Establish & Incite',   act_number: 1, beat_label: 'Sequence 1', notes: 'Establish the world and protagonist. Land the inciting incident (pp. 1–15).' },
-    { title: 'Sequence 2 —Decision & Threshold', act_number: 1, beat_label: 'Sequence 2', notes: 'The protagonist\'s response and the Act 1 decision they cannot unmake (pp. 15–30).' },
-    { title: 'Sequence 3 —New World, Old Methods', act_number: 2, beat_label: 'Sequence 3', notes: 'First attempt. Old tools meet new problems. Ends in setback (pp. 30–45).' },
-    { title: 'Sequence 4 —Progress & Midpoint',  act_number: 2, beat_label: 'Sequence 4', notes: 'Real progress, then the midpoint reversal (pp. 45–60).' },
-    { title: 'Sequence 5 —Reversal & Escalation', act_number: 2, beat_label: 'Sequence 5', notes: 'Midpoint consequences arrive. Resources stripped away (pp. 60–75).' },
-    { title: 'Sequence 6 —All Is Lost & Choice',  act_number: 2, beat_label: 'Sequence 6', notes: 'Lowest point. Something dies. The fundamental choice before Act 3 (pp. 75–90).' },
-    { title: 'Sequence 7 —Climax Begins',         act_number: 3, beat_label: 'Sequence 7', notes: 'Final confrontation begins. Protagonist acts on their Act 2 choice (pp. 90–105).' },
-    { title: 'Sequence 8 —Resolution',            act_number: 3, beat_label: 'Sequence 8', notes: 'Climax resolves. The new state of the world (pp. 105–120).' },
+    { title: 'Sequence 1 — Establish & Incite',   act_number: 1, beat_label: 'Sequence 1', notes: 'Establish the world and protagonist. Land the inciting incident (pp. 1–15).' },
+    { title: 'Sequence 2 — Decision & Threshold', act_number: 1, beat_label: 'Sequence 2', notes: 'The protagonist\'s response and the Act 1 decision they cannot unmake (pp. 15–30).' },
+    { title: 'Sequence 3 — New World, Old Methods', act_number: 2, beat_label: 'Sequence 3', notes: 'First attempt. Old tools meet new problems. Ends in setback (pp. 30–45).' },
+    { title: 'Sequence 4 — Progress & Midpoint',  act_number: 2, beat_label: 'Sequence 4', notes: 'Real progress, then the midpoint reversal (pp. 45–60).' },
+    { title: 'Sequence 5 — Reversal & Escalation', act_number: 2, beat_label: 'Sequence 5', notes: 'Midpoint consequences arrive. Resources stripped away (pp. 60–75).' },
+    { title: 'Sequence 6 — All Is Lost & Choice',  act_number: 2, beat_label: 'Sequence 6', notes: 'Lowest point. Something dies. The fundamental choice before Act 3 (pp. 75–90).' },
+    { title: 'Sequence 7 — Climax Begins',         act_number: 3, beat_label: 'Sequence 7', notes: 'Final confrontation begins. Protagonist acts on their Act 2 choice (pp. 90–105).' },
+    { title: 'Sequence 8 — Resolution',            act_number: 3, beat_label: 'Sequence 8', notes: 'Climax resolves. The new state of the world (pp. 105–120).' },
   ],
   'kishotenketsu': [
-    { title: 'Ki —Introduction',   act_number: 1, beat_label: 'Ki',    notes: 'Establish the world, characters, and situation. No conflict. Pure immersion.' },
+    { title: 'Ki — Introduction',   act_number: 1, beat_label: 'Ki',    notes: 'Establish the world, characters, and situation. No conflict. Pure immersion.' },
     { title: 'Shō —Development',   act_number: 1, beat_label: 'Shō',   notes: 'Introduce a second element that seems unrelated. Develop both threads independently.' },
-    { title: 'Ten —Twist',         act_number: 2, beat_label: 'Ten',   notes: 'The unexpected connection between Ki and Shō. A shift in perception, not a plot twist.' },
-    { title: 'Ketsu —Conclusion',  act_number: 3, beat_label: 'Ketsu', notes: 'Reconcile the elements. Let the meaning land without explaining it.' },
+    { title: 'Ten — Twist',         act_number: 2, beat_label: 'Ten',   notes: 'The unexpected connection between Ki and Shō. A shift in perception, not a plot twist.' },
+    { title: 'Ketsu — Conclusion',  act_number: 3, beat_label: 'Ketsu', notes: 'Reconcile the elements. Let the meaning land without explaining it.' },
   ],
   'fichtean': [
     { title: 'Opening Crisis',         act_number: 1, beat_label: 'Opening Crisis',  notes: 'Drop in mid-action. No setup. The audience will catch up.' },
-    { title: 'Crisis 1 —Escalation',  act_number: 1, beat_label: 'Crisis 1',        notes: 'First crisis after the opening. What does it cost? What backstory does it reveal?' },
-    { title: 'Crisis 2 —Escalation',  act_number: 2, beat_label: 'Crisis 2',        notes: 'Second crisis. Worse than the first. Tighten the spiral.' },
-    { title: 'Crisis 3 —Peak Pressure', act_number: 2, beat_label: 'Crisis 3',      notes: 'Optional. The backstory that unlocks the full weight of the present.' },
-    { title: 'Climax —All Crises Converge', act_number: 3, beat_label: 'Climax',    notes: 'Everything arrives at once. Inevitable in retrospect.' },
+    { title: 'Crisis 1 — Escalation',  act_number: 1, beat_label: 'Crisis 1',        notes: 'First crisis after the opening. What does it cost? What backstory does it reveal?' },
+    { title: 'Crisis 2 — Escalation',  act_number: 2, beat_label: 'Crisis 2',        notes: 'Second crisis. Worse than the first. Tighten the spiral.' },
+    { title: 'Crisis 3 — Peak Pressure', act_number: 2, beat_label: 'Crisis 3',      notes: 'Optional. The backstory that unlocks the full weight of the present.' },
+    { title: 'Climax — All Crises Converge', act_number: 3, beat_label: 'Climax',    notes: 'Everything arrives at once. Inevitable in retrospect.' },
     { title: 'Brief Resolution',       act_number: 3, beat_label: 'Resolution',      notes: 'Keep it short. What matters already happened. One final beat, then close.' },
   ],
   'freeform': [
@@ -1142,7 +1141,7 @@ function BeatTrackerTab({ project, toast, scenes, setScenes }) {
       setAddingTo(null)
       setSceneForm({ title: '', notes: '' })
     } else {
-      toast.error('Could not add scene.')
+      toast.error(isLimitError(error) ? limitMessage(error) : 'Could not add scene.')
       console.error(error)
     }
     setSavingScene(false)
@@ -1423,6 +1422,8 @@ function ScenesTab({ projectId, scenes, setScenes, framework, toast }) {
     if (data) {
       setScenes(prev => [...prev, ...data])
       toast.success(`${data.length} beat stubs added.`)
+    } else if (isLimitError(error)) {
+      toast.error(`Auto-fill adds ${inserts.length} scenes. The free plan includes up to ${FREE_LIMITS.scenes} per project. Upgrade to Pro to auto-fill every beat.`)
     } else {
       toast.error('Could not auto-fill beats.')
       console.error(error)
@@ -1440,10 +1441,11 @@ function ScenesTab({ projectId, scenes, setScenes, framework, toast }) {
   async function addScene() {
     if (!form.title.trim()) return
     setSaving(true)
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('scenes')
       .insert({ project_id: projectId, ...form, title: form.title.trim(), order_index: scenes.length })
       .select().single()
+    if (isLimitError(error)) { toast.error(limitMessage(error)); setSaving(false); return }
     if (data) {
       setScenes(prev => [...prev, data])
       setForm({ title: '', act_number: form.act_number, beat_label: '', notes: '' })
@@ -1548,7 +1550,7 @@ function ScenesTab({ projectId, scenes, setScenes, framework, toast }) {
       {scenes.length === 0 && !adding && (
         <div className="empty-state">
           <h3>No scenes yet</h3>
-          <p>Every story is a sequence of scenes. Add your first —or use <strong>Auto-fill beats</strong> above to pre-populate the {stubs.length} structural beats from your {framework ? framework.replace(/-/g,' ') : ''} framework.</p>
+          <p>Every story is a sequence of scenes. Add your first — or use <strong>Auto-fill beats</strong> above to pre-populate the {stubs.length} structural beats from your {framework ? framework.replace(/-/g,' ') : ''} framework.</p>
         </div>
       )}
 
@@ -2764,7 +2766,7 @@ function FrameworkProgressBar({ framework, scenes, stubs }) {
     acts[act].push(s)
   })
 
-  const actColors = { 1: '#2D5016', 2: 'var(--green)', 3: '#4a8a24' }
+  const actColors = { 1: '#2A2760', 2: 'var(--green)', 3: '#5D57A8' }
 
   return (
     <div style={{
@@ -2794,7 +2796,7 @@ function FrameworkProgressBar({ framework, scenes, stubs }) {
       <div style={{ height: '6px', background: 'var(--border)', borderRadius: '3px', marginBottom: '18px', overflow: 'hidden' }}>
         <div style={{
           height: '100%', width: pct + '%', borderRadius: '3px',
-          background: 'linear-gradient(90deg, #2D5016, var(--green))',
+          background: 'linear-gradient(90deg, #2A2760, var(--green))',
           transition: 'width 0.4s ease',
         }} />
       </div>
@@ -3140,7 +3142,7 @@ function ErrorState({ message }) {
 
 function TimelineTab({ scenes, setScenes, toast, projectId }) {
   const ACT_COLORS = {
-    1: { bg: '#EFF6E7', border: '#6AAF3D', text: '#2D5016', label: 'Act 1' },
+    1: { bg: '#EEEBF8', border: '#6AAF3D', text: '#2A2760', label: 'Act 1' },
     2: { bg: '#FFF7ED', border: '#F59E0B', text: '#92400E', label: 'Act 2' },
     3: { bg: '#EEF2FF', border: '#6366F1', text: '#4338CA', label: 'Act 3' },
   }
@@ -3282,7 +3284,7 @@ function TimelineTab({ scenes, setScenes, toast, projectId }) {
                             overflow: 'hidden',
                             transition: 'border-color 0.22s, box-shadow 0.22s',
                             boxShadow: done
-                              ? '0 1px 4px rgba(45,80,22,0.10), inset 0 1px 0 rgba(255,255,255,0.7)'
+                              ? '0 1px 4px rgba(42,39,96,0.10), inset 0 1px 0 rgba(255,255,255,0.7)'
                               : 'var(--shadow-xs), inset 0 1px 0 rgba(255,255,255,0.8)',
                           }}
                         >
@@ -3469,7 +3471,7 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
   }
 
   const THEME_COLORS = {
-    theme:    { bg: '#2D5016', text: '#e8f4d4', border: '#1A3009', label: 'Theme' },
+    theme:    { bg: '#2A2760', text: '#e8f4d4', border: '#1A3009', label: 'Theme' },
     motif:    { bg: '#7A4C07', text: '#fff7ed', border: '#5a3605', label: 'Motif' },
     question: { bg: '#3730A3', text: '#eef2ff', border: '#2e27a0', label: 'Question' },
     symbol:   { bg: '#0F766E', text: '#f0fdfa', border: '#0c6b64', label: 'Symbol' },
@@ -3625,14 +3627,14 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
                     <rect
                       width="112" height="36" rx="6"
                       fill={isLinked ? '#e8f4d4' : 'white'}
-                      stroke={isLinked ? '#2D5016' : 'var(--border)'}
+                      stroke={isLinked ? '#2A2760' : 'var(--border)'}
                       strokeWidth={isLinked ? '2' : '1.5'}
                     />
                     {selectedTheme && !isLinked && (
-                      <rect width="112" height="36" rx="6" fill="rgba(45,80,22,0.04)" />
+                      <rect width="112" height="36" rx="6" fill="rgba(42,39,96,0.04)" />
                     )}
                     <text x="56" y="23" textAnchor="middle"
-                      style={{ fontSize: '11px', fill: isLinked ? '#2D5016' : 'var(--text-dark)', fontFamily: 'var(--font-sans)', fontWeight: isLinked ? '600' : '400', pointerEvents: 'none' }}
+                      style={{ fontSize: '11px', fill: isLinked ? '#2A2760' : 'var(--text-dark)', fontFamily: 'var(--font-sans)', fontWeight: isLinked ? '600' : '400', pointerEvents: 'none' }}
                     >
                       {scene.title.length > 14 ? scene.title.slice(0, 13) + '…' : scene.title}
                     </text>
@@ -3792,12 +3794,12 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
 const SM_NODE = {
   scene:     { w: 148, h: 48, rx: 8,  bg: '#0D9488', stroke: '#0F766E', fg: '#fff' },
   character: { w: 136, h: 44, rx: 22, bg: '#7C3AED', stroke: '#6D28D9', fg: '#fff' },
-  theme:     { w: 128, h: 40, rx: 6,  bg: '#2D5016', stroke: '#1A3009', fg: '#fff' },
-  subplot:   { w: 136, h: 44, rx: 6,  bg: '#C3D9A8', stroke: '#7A4C07', fg: '#fff' },
+  theme:     { w: 128, h: 40, rx: 6,  bg: '#2A2760', stroke: '#1A3009', fg: '#fff' },
+  subplot:   { w: 136, h: 44, rx: 6,  bg: '#D3CDEE', stroke: '#7A4C07', fg: '#fff' },
 }
 
 const ACT_ZONE = {
-  1: { fill: 'rgba(239,246,231,0.7)', stroke: '#C3D9A8' },
+  1: { fill: 'rgba(239,246,231,0.7)', stroke: '#D3CDEE' },
   2: { fill: 'rgba(254,243,226,0.7)', stroke: '#F5C57A' },
   3: { fill: 'rgba(238,242,255,0.7)', stroke: '#C7D2FE' },
 }
@@ -4006,6 +4008,7 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
         const { data, error } = await supabase.from('scenes')
           .insert({ project_id: projectId, title: addForm.title || 'New Scene', act_number: Number(addForm.act) || 1, order_index: scenes.length })
           .select().single()
+        if (isLimitError(error)) toast.error(limitMessage(error))
         if (!error && data) {
           setScenes(prev => [...prev, data])
           const key = `scene-${data.id}`
@@ -4017,6 +4020,7 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
         const { data, error } = await supabase.from('characters')
           .insert({ project_id: projectId, name: addForm.name || 'New Character', role: addForm.role || '' })
           .select().single()
+        if (isLimitError(error)) toast.error(limitMessage(error))
         if (!error && data) {
           setCharacters(prev => [...prev, data])
           const key = `char-${data.id}`
@@ -4202,7 +4206,7 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
                   <polygon points="0 0, 9 3.5, 0 7" fill="var(--green)" />
                 </marker>
                 <marker id="sm-arrow-amber" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
-                  <polygon points="0 0, 9 3.5, 0 7" fill="#C3D9A8" />
+                  <polygon points="0 0, 9 3.5, 0 7" fill="#D3CDEE" />
                 </marker>
               </defs>
 
@@ -4232,7 +4236,7 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
                 const isSel     = selected === `edge-${edge.id}`
                 const isActBrk  = edge.type === 'act-break'
                 const isCustom  = edge.type === 'custom'
-                const color     = isSel ? 'var(--green)' : isActBrk ? '#C3D9A8' : '#94A3B8'
+                const color     = isSel ? 'var(--green)' : isActBrk ? '#D3CDEE' : '#94A3B8'
                 const markerId  = isSel ? 'sm-arrow-green' : isActBrk ? 'sm-arrow-amber' : 'sm-arrow'
                 const d         = smPath(fc, tc)
                 return (
@@ -4337,8 +4341,8 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
             {[
               { color: '#0D9488', label: 'Scene' },
               { color: '#7C3AED', label: 'Character' },
-              { color: '#2D5016', label: 'Theme' },
-              { color: '#C3D9A8', label: 'Subplot' },
+              { color: '#2A2760', label: 'Theme' },
+              { color: '#D3CDEE', label: 'Subplot' },
             ].map(({ color, label }) => (
               <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
                 <div style={{ width: '10px', height: '10px', borderRadius: '2px', background: color, flexShrink: 0 }} />

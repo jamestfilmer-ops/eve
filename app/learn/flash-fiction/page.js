@@ -3,7 +3,7 @@ import PaywallBlur from '../../components/PaywallBlur'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
-  title: 'Flash Fiction—Writing Stories Under 1000 Words | Eve',
+  title: 'Flash Fiction—Writing Stories Under 1000 Words',
   description: 'How flash fiction works. The single moment, the compression, the ending that carries everything. Writing and publishing stories under 1000 words.',
 }
 
@@ -28,7 +28,7 @@ export default function LessonFlashFiction() {
       </div>
 
       {/* Hero */}
-      <section style={{ background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', padding: '44px 24px 40px' }}>
+      <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '760px', margin: '0 auto' }} className="fade-up">
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 38px)', fontWeight: '700', color: '#fff', lineHeight: '1.2', marginBottom: '16px' }}>
             Flash Fiction: Stories Under 1,000 Words

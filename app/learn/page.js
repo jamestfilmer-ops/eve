@@ -2,7 +2,7 @@ import CategoryList from './CategoryList'
 import { LESSONS as lessons, WRITTEN_SLUGS as writtenSlugs } from '@/lib/lessons'
 
 export const metadata = {
-  title: "Free Screenwriting & Story Craft Lessons —Structure, Character, Dialogue",
+  title: "Free Screenwriting & Story Craft Lessons — Structure, Character, Dialogue",
   description: "Free craft lessons for screenwriters, novelists, and short story writers. Structure, character arc, dialogue, theme, scene work, frameworks, and short fiction publication.",
   keywords: "free screenwriting lessons, how to write a screenplay, story structure lessons, character arc, dialogue writing, how to write a novel, point of view fiction, adaptation screenwriting, save the cat beats, hero journey steps, screenwriting course free, film school alternative online",
   openGraph: {
@@ -25,7 +25,7 @@ export default function LearnPage() {
 
       {/* Hero */}
       <section style={{
-        background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)',
+        background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)',
         padding: '44px 24px 40px',
       }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>

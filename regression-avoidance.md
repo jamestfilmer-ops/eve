@@ -138,3 +138,15 @@ Every session must end with:
 ---
 
 End of Regression Avoidance Protocol.
+
+## Added Dec 1, 2026 (audit fixes + paywall branch)
+- **Fonts are self-hosted** in `/public/fonts` with `@font-face` in `app/globals.css`. Do NOT go back to a Google Fonts `@import`: Tailwind 4's build strips it and the site silently falls back to Georgia/system-ui.
+- **`lessons` vs `lessonBooks`** in `app/learn/[slug]/page.js`: book lists go in `lessonBooks`. Putting an array under a lesson slug inside `lessons` overrides the real lesson (duplicate key) and 500s the page. Verify with:
+  `node -e` script in PAYWALL.md history, or check every `lessons[slug].body` is an array.
+- **Canonical:** root layout uses `alternates.canonical: './'` so each page self-canonicalizes. Never hard-code the homepage URL there again.
+- **Em dash spacing:** write ` — ` with spaces. A past find/replace stripped the space after em dashes in ~730 places.
+- **Titles:** page titles must not end in " | Eve"; the layout template adds it.
+- **Plan logic lives in `lib/planUtils.js` and the SQL trigger.** Don't hard-code `'pro'` for testing; use `profiles.role = 'admin'` or `paywall_enforced = false`.
+- **Never let the client write `plan`, `role`, `paywall_enforced` or `stripe_*`.** The `protect_profile_billing_fields` trigger reverts it; keep it.
+- **Account deletion cancels Stripe first.** Keep that order in `/api/delete-account`.
+- **Links styled as buttons:** use `<Link className="btn-primary">`, never `<Link><button>`.

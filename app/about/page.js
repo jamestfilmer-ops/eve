@@ -1,10 +1,10 @@
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'About Eve —The Story Behind the Tool',
+  title: 'About Eve — The Story Behind the Tool',
   description: 'Eve is a screenwriting craft platform built for writers who believe structure serves the work. No AI. No shortcuts. Just the fundamentals that professionals have used for decades.',
   openGraph: {
-    title: 'About Eve —The Story Behind the Tool',
+    title: 'About Eve — The Story Behind the Tool',
     description: 'Eve is a screenwriting craft platform built for writers who believe structure serves the work. No AI. No shortcuts.',
     url: 'https://eve-screenwriting.vercel.app/about',
   },
@@ -13,14 +13,14 @@ export const metadata = {
 const tracks = [
   {
     level: 'New to screenwriting',
-    color: '#2D5016',
-    bg: '#EFF6E7',
-    border: '#C3D9A8',
+    color: '#2A2760',
+    bg: '#EEEBF8',
+    border: '#D3CDEE',
     headline: 'Start with the fundamentals',
     description: 'Every professional writer learned the same foundations. Three things before anything else.',
     steps: [
-      { label: 'What a scene actually does', href: '/learn/what-a-scene-does', note: '6 min —the most important thing to understand first' },
-      { label: 'Want vs. Need', href: '/learn/want-vs-need', note: '7 min —the engine of every character worth watching' },
+      { label: 'What a scene actually does', href: '/learn/what-a-scene-does', note: '6 min — the most important thing to understand first' },
+      { label: 'Want vs. Need', href: '/learn/want-vs-need', note: '7 min — the engine of every character worth watching' },
       { label: 'Save the Cat framework', href: '/learn/save-the-cat', note: 'The most beginner-friendly structure in the craft' },
     ],
     cta: 'Start the beginner track',
@@ -28,29 +28,29 @@ const tracks = [
   },
   {
     level: 'Writing but stuck',
-    color: '#C3D9A8',
+    color: '#D3CDEE',
     bg: '#FEF3E2',
     border: '#F5C57A',
     headline: 'Diagnose what is not working',
     description: 'Most stuck writers have the same three problems. These lessons identify them.',
     steps: [
-      { label: 'The midpoint is the spine', href: '/learn/midpoint', note: '6 min —why your Act 2 feels like it is going nowhere' },
-      { label: 'The ghost', href: '/learn/ghost', note: '6 min —why your protagonist feels thin' },
-      { label: 'Subtext', href: '/learn/subtext', note: '6 min —why your dialogue feels on-the-nose' },
+      { label: 'The midpoint is the spine', href: '/learn/midpoint', note: '6 min — why your Act 2 feels like it is going nowhere' },
+      { label: 'The ghost', href: '/learn/ghost', note: '6 min — why your protagonist feels thin' },
+      { label: 'Subtext', href: '/learn/subtext', note: '6 min — why your dialogue feels on-the-nose' },
     ],
     cta: 'Read the intermediate lessons',
     ctaHref: '/learn/tracks',
   },
   {
     level: 'Experienced writer',
-    color: '#1A140F',
+    color: '#1B1A33',
     bg: '#F7F5F0',
     border: '#E8E2D9',
     headline: 'The academic voice',
     description: 'Every lesson has an Academic mode. Aristotle, McKee, Brecht, Bordwell. The theoretical underpinning of what you already do by instinct.',
     steps: [
-      { label: 'Theme —Aristotle vs. Brecht on thematic transparency', href: '/learn/theme', note: 'Toggle Academic mode on any lesson page' },
-      { label: 'Act breaks —Syd Field\'s plot point formalized', href: '/learn/act-breaks', note: 'With full source citations' },
+      { label: 'Theme — Aristotle vs. Brecht on thematic transparency', href: '/learn/theme', note: 'Toggle Academic mode on any lesson page' },
+      { label: 'Act breaks — Syd Field\'s plot point formalized', href: '/learn/act-breaks', note: 'With full source citations' },
       { label: 'The Fichtean Curve', href: '/learn/fichtean-curve', note: 'For writers who feel constrained by Save the Cat' },
     ],
     cta: 'Explore advanced lessons',
@@ -61,7 +61,7 @@ const tracks = [
 const values = [
   {
     title: 'No AI. Ever.',
-    body: 'Every word in the Craft Library was written by a human. Every lesson takes a position. AI-generated craft advice is average by design —it reflects the statistical center of every mediocre screenplay ever written. Eve does not do that.',
+    body: 'Every word in the Craft Library was written by a human. Every lesson takes a position. AI-generated craft advice is average by design — it reflects the statistical center of every mediocre screenplay ever written. Eve does not do that.',
   },
   {
     title: 'Structure serves the work.',
@@ -103,7 +103,7 @@ export default function AboutPage() {
             Eve is a craft library and story workspace. Screenplays, novels, short fiction — all of it. The lessons are free. The tools are worth paying for. No AI anywhere.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/learn" style={{ display: 'inline-block', background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', color: '#fff', fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '14px', padding: '12px 28px', borderRadius: '8px', textDecoration: 'none' }}>Browse the Craft Library</Link>
+            <Link href="/learn" style={{ display: 'inline-block', background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', color: '#fff', fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '14px', padding: '12px 28px', borderRadius: '8px', textDecoration: 'none' }}>Browse the Craft Library</Link>
             <Link href="/auth" style={{ display: 'inline-block', background: 'transparent', color: 'rgba(255,255,255,0.7)', fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '14px', padding: '12px 28px', borderRadius: '8px', textDecoration: 'none', border: '1px solid rgba(255,255,255,0.2)' }}>Create free account</Link>
           </div>
         </div>

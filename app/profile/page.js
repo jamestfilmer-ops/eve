@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { supabase } from '../../lib/supabase'
 import { useRouter } from 'next/navigation'
 import { useToast } from '../components/Toast'
+import { planLabel } from '../../lib/planUtils'
 
 export default function ProfilePage() {
   const router = useRouter()
@@ -114,7 +115,7 @@ export default function ProfilePage() {
           <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
             <div style={{
               width: '64px', height: '64px', borderRadius: '50%',
-              background: 'linear-gradient(160deg, #2D5016 0%, var(--green) 55%, #4a8a24 100%)', display: 'flex', alignItems: 'center',
+              background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', display: 'flex', alignItems: 'center',
               justifyContent: 'center', fontFamily: 'var(--font-display)',
               fontSize: '26px', fontWeight: '700', color: '#fff', flexShrink: 0,
             }}>
@@ -187,11 +188,13 @@ export default function ProfilePage() {
         <h3 style={{ fontSize: '16px', marginBottom: '12px' }}>Plan</h3>
         <div className="card" style={{ padding: '18px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
-            <p style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-dark)', marginBottom: '2px', textTransform: 'capitalize' }}>
-              {profile?.plan || 'Free'}
+            <p style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-dark)', marginBottom: '2px' }}>
+              {planLabel(profile) || 'Free'}{profile?.paywall_enforced === false && profile?.role !== 'admin' ? ' (early access: everything unlocked)' : ''}
             </p>
-            <p style={{ fontSize: '12px', color: 'var(--text-soft)' }}>
-              {profile?.plan && profile.plan !== 'free' ? 'Active subscription' : 'Upgrade for unlimited projects and all frameworks'}
+            <p style={{ fontSize: '13px', color: 'var(--text-soft)' }}>
+              {profile?.plan && profile.plan !== 'free'
+                ? `${profile?.stripe_subscription_status === 'past_due' ? 'Payment failed, Stripe is retrying. ' : 'Active subscription. '}${profile?.plan_expires_at ? (profile?.stripe_subscription_status === 'canceled' ? 'Ends ' : 'Renews ') + new Date(profile.plan_expires_at).toLocaleDateString() + '.' : ''}`
+                : 'Upgrade for unlimited projects and all frameworks'}
             </p>
           </div>
           {profile?.plan && profile.plan !== 'free' ? (
@@ -215,13 +218,38 @@ export default function ProfilePage() {
               Manage billing
             </button>
           ) : (
-            <a href="/pricing" style={{ textDecoration: 'none' }}>
-              <button className="btn-primary" style={{ fontSize: '13px', padding: '6px 14px', flexShrink: 0 }}>
-                Upgrade
-              </button>
+            <a href="/pricing" className="btn-primary" style={{ fontSize: '13px', padding: '6px 14px', flexShrink: 0 }}>
+              Upgrade
             </a>
           )}
         </div>
+      </div>
+
+      {/* Your data */}
+      <div className="fade-up fade-up-delay-2" style={{ marginBottom: '28px' }}>
+        <h3 style={{ fontSize: '16px', marginBottom: '8px' }}>Your data</h3>
+        <p style={{ fontSize: '14px', color: 'var(--text-mid)', marginBottom: '12px', lineHeight: 1.6 }}>
+          Download everything you have written in Eve as a JSON file: projects, scenes, characters, notes and ideas.
+        </p>
+        <button
+          type="button"
+          className="btn-ghost"
+          style={{ fontSize: '14px', minHeight: '44px', padding: '8px 16px' }}
+          onClick={async () => {
+            const { data: { session } } = await supabase.auth.getSession()
+            const res = await fetch('/api/export-data', { headers: { Authorization: `Bearer ${session?.access_token}` } })
+            if (!res.ok) { toast.error('Export failed. Try again.'); return }
+            const blob = await res.blob()
+            const url = URL.createObjectURL(blob)
+            const a = document.createElement('a')
+            a.href = url
+            a.download = `eve-export-${new Date().toISOString().slice(0, 10)}.json`
+            a.click()
+            URL.revokeObjectURL(url)
+          }}
+        >
+          Export my data
+        </button>
       </div>
 
       {/* Quick links */}
@@ -232,7 +260,7 @@ export default function ProfilePage() {
             { label: 'Idea Bank', description: 'Your captured fragments, one-liners, and half-formed scenes.', href: '/ideas' },
             { label: 'Active Projects', description: 'Pick up where you left off.', href: '/dashboard' },
             { label: 'Craft Library', description: 'Short lessons on structure, character, dialogue, and theme.', href: '/learn' },
-            { label: 'Learning Paths', description: 'Beginner to advanced —know where you are, know where to go.', href: '/learn/tracks' },
+            { label: 'Learning Paths', description: 'Beginner to advanced — know where you are, know where to go.', href: '/learn/tracks' },
             { label: 'Session Mode', description: 'Work through your story beat by beat.', href: '/session' },
           ].map((item, i) => (
             <Link key={i} href={item.href} style={{ textDecoration: 'none' }}>

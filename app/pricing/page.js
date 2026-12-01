@@ -1,11 +1,14 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useState, useEffect, Suspense } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+import { usePlan, startCheckout } from '../components/usePlan'
+import { supabase } from '../../lib/supabase'
 // Nav is rendered by root layout — do not import here
 
 const COMPARISON = [
   { feature: 'Craft lessons',         free: '10 Start Here lessons',  pro: 'All lessons (119+)'       },
-  { feature: 'Story frameworks',      free: "Hero's Journey + Save the Cat", pro: 'All 11 frameworks'  },
+  { feature: 'Story frameworks',      free: "Hero's Journey + Save the Cat", pro: 'All 17 frameworks'  },
   { feature: 'Active projects',       free: '1',                       pro: 'Unlimited'                },
   { feature: 'Characters per project',free: 'Up to 4',                 pro: 'Unlimited'                },
   { feature: 'Scenes per project',    free: 'Up to 8',                 pro: 'Unlimited'                },
@@ -22,7 +25,37 @@ const COMPARISON = [
 ]
 
 export default function PricingPage() {
-  const [annual, setAnnual] = useState(true)
+  return (
+    <Suspense>
+      <Pricing />
+    </Suspense>
+  )
+}
+
+function Pricing() {
+  const params = useSearchParams()
+  const [annual, setAnnual] = useState(params.get('checkout') !== 'monthly')
+  const { status, plan, profile } = usePlan()
+  const [busy, setBusy] = useState(false)
+  const [checkoutError, setCheckoutError] = useState(null)
+  const upgraded = params.get('upgraded') === '1'
+  const isPaidPro = !!profile && profile.plan && profile.plan !== 'free'
+
+  async function handleGetPro() {
+    setBusy(true); setCheckoutError(null)
+    const err = await startCheckout(annual ? 'annual' : 'monthly')
+    if (err) { setCheckoutError(err); setBusy(false) }
+  }
+
+  async function openPortal() {
+    setBusy(true); setCheckoutError(null)
+    const { data: { session } } = await supabase.auth.getSession()
+    const res = await fetch('/api/stripe/portal', { method: 'POST', headers: { Authorization: `Bearer ${session?.access_token || ''}` } })
+    const json = await res.json().catch(() => ({}))
+    if (json.url) { window.location.href = json.url; return }
+    setCheckoutError(json.error || 'Billing portal is not available right now.')
+    setBusy(false)
+  }
   const monthlyPrice = 4.99
   const annualMonthly = 2.50
   const annualTotal = 30
@@ -38,11 +71,16 @@ export default function PricingPage() {
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: '18px', color: 'var(--text-mid)', lineHeight: '1.7', maxWidth: '480px', margin: '0 auto 36px' }}>
             Ten lessons and a full project workspace are free, forever. Pro unlocks everything.
           </p>
+          {upgraded && (
+            <p role="status" style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', color: 'var(--green)', background: 'var(--green-pale)', border: '1px solid var(--green-border)', borderRadius: '10px', padding: '12px 16px', margin: '0 auto 24px', maxWidth: '480px' }}>
+              Payment received. Pro unlocks as soon as Stripe confirms it, usually within a few seconds. A receipt is on its way to your email.
+            </p>
+          )}
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', background: 'var(--white)', border: '1px solid var(--border)', borderRadius: '40px', padding: '6px 8px' }}>
-            <button onClick={() => setAnnual(false)} style={{ padding: '7px 20px', borderRadius: '30px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontWeight: '600', fontSize: '13px', background: !annual ? 'var(--green)' : 'transparent', color: !annual ? '#fff' : 'var(--text-mid)', transition: 'all 0.15s' }}>
+            <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)} style={{ minHeight: '44px', padding: '7px 20px', borderRadius: '30px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontWeight: '600', fontSize: '13px', background: !annual ? 'var(--green)' : 'transparent', color: !annual ? '#fff' : 'var(--text-mid)', transition: 'all 0.15s' }}>
               Monthly
             </button>
-            <button onClick={() => setAnnual(true)} style={{ padding: '7px 20px', borderRadius: '30px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontWeight: '600', fontSize: '13px', background: annual ? 'var(--green)' : 'transparent', color: annual ? '#fff' : 'var(--text-mid)', transition: 'all 0.15s', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)} style={{ minHeight: '44px', padding: '7px 20px', borderRadius: '30px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontWeight: '600', fontSize: '13px', background: annual ? 'var(--green)' : 'transparent', color: annual ? '#fff' : 'var(--text-mid)', transition: 'all 0.15s', display: 'flex', alignItems: 'center', gap: '8px' }}>
               Annual
               <span style={{ fontSize: '11px', fontWeight: '700', background: annual ? 'rgba(255,255,255,0.25)' : 'var(--green-pale)', color: annual ? '#fff' : 'var(--green)', padding: '2px 8px', borderRadius: '10px' }}>Save 50%</span>
             </button>
@@ -58,9 +96,7 @@ export default function PricingPage() {
               <span style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-soft)', paddingBottom: '6px' }}>forever</span>
             </div>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-mid)', marginBottom: '28px', lineHeight: '1.5' }}>Enough to know if Eve is right for you.</p>
-            <Link href="/auth?signup=true" style={{ textDecoration: 'none', display: 'block', marginBottom: '28px' }}>
-              <button style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1.5px solid var(--border)', background: 'transparent', fontFamily: 'var(--font-sans)', fontWeight: '700', fontSize: '14px', color: 'var(--text-dark)', cursor: 'pointer' }}>Start free</button>
-            </Link>
+            <Link href="/auth?signup=true" style={{ textDecoration: 'none', display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '46px', marginBottom: '28px', width: '100%', padding: '12px', borderRadius: '8px', border: '1.5px solid var(--border)', background: 'transparent', fontFamily: 'var(--font-sans)', fontWeight: '700', fontSize: '14px', color: 'var(--text-dark)', cursor: 'pointer' }}>Start free</Link>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {['10 Start Here lessons', "Hero's Journey + Save the Cat", '1 story project', 'Characters and Scenes tabs', 'Up to 8 scenes, 4 characters', 'No credit card required'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
@@ -71,20 +107,33 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <div className="surface-dark" style={{ background: 'linear-gradient(145deg, #3a6b1e 0%, var(--green) 50%, #2d5016 100%)', border: '1.5px solid var(--green)', borderRadius: '16px', padding: '32px', position: 'relative', overflow: 'hidden', boxShadow: 'var(--shadow-green), inset 0 1px 0 rgba(255,255,255,0.12)' }}>
+          <div className="surface-dark" style={{ background: 'var(--grad-ink)', border: '1.5px solid var(--green)', borderRadius: '16px', padding: '32px', position: 'relative', overflow: 'hidden', boxShadow: 'var(--shadow-green), inset 0 1px 0 rgba(255,255,255,0.12)' }}>
             <div style={{ position: 'absolute', top: '16px', right: '16px', background: 'rgba(255,255,255,0.2)', color: '#fff', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '20px' }}>Most popular</div>
             <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', marginBottom: '8px' }}>Pro</p>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: '6px', marginBottom: '6px' }}>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '44px', fontWeight: '700', color: '#fff', lineHeight: 1 }}>${annual ? annualMonthly : monthlyPrice}</span>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: '44px', fontWeight: '700', color: '#fff', lineHeight: 1 }}>${(annual ? annualMonthly : monthlyPrice).toFixed(2)}</span>
               <span style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(255,255,255,0.65)', paddingBottom: '6px' }}>/ month</span>
             </div>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(255,255,255,0.6)', marginBottom: '4px' }}>{annual ? `Billed $${annualTotal}/year` : 'Billed monthly'}</p>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(255,255,255,0.8)', marginBottom: '28px', lineHeight: '1.5' }}>Everything unlocked. No limits, no friction.</p>
-            <Link href="/auth?signup=true&plan=pro" style={{ textDecoration: 'none', display: 'block', marginBottom: '28px' }}>
-              <button style={{ width: '100%', padding: '13px', borderRadius: '8px', border: 'none', background: '#fff', fontFamily: 'var(--font-sans)', fontWeight: '700', fontSize: '14px', color: 'var(--green)', cursor: 'pointer' }}>Get Pro</button>
-            </Link>
+            {isPaidPro ? (
+              <button type="button" onClick={openPortal} disabled={busy} style={{ width: '100%', padding: '13px', borderRadius: '8px', border: 'none', background: '#fff', fontFamily: 'var(--font-sans)', fontWeight: '700', fontSize: '14px', color: 'var(--green)', cursor: 'pointer' , minHeight: '46px', marginBottom: '12px' }}>{busy ? 'Opening…' : 'Manage billing'}</button>
+            ) : (
+              <button type="button" onClick={handleGetPro} disabled={busy || status === 'loading'} style={{ width: '100%', padding: '13px', borderRadius: '8px', border: 'none', background: '#fff', fontFamily: 'var(--font-sans)', fontWeight: '700', fontSize: '14px', color: 'var(--green)', cursor: 'pointer' , minHeight: '46px', marginBottom: '12px' }}>
+                {busy ? 'Opening checkout…' : status === 'guest' ? 'Create account and get Pro' : 'Get Pro'}
+              </button>
+            )}
+            {checkoutError && <p role="alert" style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: '#fff', background: 'rgba(160,30,30,0.55)', borderRadius: '6px', padding: '8px 10px', marginBottom: '12px' }}>{checkoutError}</p>}
+            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '12px', color: 'rgba(255,255,255,0.85)', lineHeight: '1.6', marginBottom: '28px' }}>
+              {annual
+                ? `Eve Pro is $${annualTotal} per year, charged when you subscribe and automatically every year until you cancel.`
+                : `Eve Pro is $${monthlyPrice.toFixed(2)} per month, charged when you subscribe and automatically every month until you cancel.`}
+              {' '}Cancel anytime from Profile → Manage billing. By subscribing you agree to the{' '}
+              <Link href="/terms" style={{ color: '#fff' }}>Terms</Link>, <Link href="/refunds" style={{ color: '#fff' }}>Refund Policy</Link> and{' '}
+              <Link href="/privacy" style={{ color: '#fff' }}>Privacy Policy</Link>. Payments are processed by Stripe.
+            </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {['Every lesson — 119 and growing', 'All 11 story frameworks', 'Unlimited projects', 'Plot Holes, Timeline, Themes Map', 'Story Map canvas', 'Unlimited scenes and characters', 'Cancel anytime'].map(f => (
+              {['Every lesson — 119 and growing', 'All 17 story frameworks', 'Unlimited projects', 'Plot Holes, Timeline, Themes Map', 'Story Map canvas', 'Unlimited scenes and characters', 'Cancel anytime'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
                   <svg width="16" height="16" viewBox="0 0 16 16" style={{ flexShrink: 0, marginTop: '2px' }}><circle cx="8" cy="8" r="7" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" strokeWidth="1"/><path d="M5 8l2 2 4-4" stroke="#fff" strokeWidth="1.5" fill="none" strokeLinecap="round"/></svg>
                   <span style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(255,255,255,0.9)', lineHeight: '1.5' }}>{f}</span>
@@ -128,9 +177,7 @@ export default function PricingPage() {
                 Eve does not write for you, suggest dialogue, or complete your sentences. Free or Pro, the story is yours. Your work is never used to train anything.
               </p>
             </div>
-            <Link href="/auth?signup=true" style={{ textDecoration: 'none', alignSelf: 'center' }}>
-              <button style={{ background: 'var(--green)', color: '#fff', fontFamily: 'var(--font-sans)', fontWeight: '700', fontSize: '14px', padding: '12px 28px', borderRadius: '8px', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}>Start free</button>
-            </Link>
+            <Link href="/auth?signup=true" style={{ textDecoration: 'none', alignSelf: 'center', display: 'inline-flex', alignItems: 'center', minHeight: '44px', background: 'var(--green)', color: '#fff', fontFamily: 'var(--font-sans)', fontWeight: '700', fontSize: '14px', padding: '12px 28px', borderRadius: '8px', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}>Start free</Link>
           </div>
         </div>
 
