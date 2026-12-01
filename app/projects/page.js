@@ -80,7 +80,7 @@ export default function ProjectsPage() {
 
   if (!user && !loading) return (
     <div style={{ maxWidth: '600px', margin: '0 auto', padding: '80px 24px', textAlign: 'center' }}>
-      <p style={{ fontFamily: 'Playfair Display, serif', fontSize: '22px', color: 'var(--text-mid)', marginBottom: '12px' }}>Sign in to see your projects.</p>
+      <p style={{ fontFamily: 'var(--font-display)', fontSize: '22px', color: 'var(--text-mid)', marginBottom: '12px' }}>Sign in to see your projects.</p>
       <p style={{ fontSize: '14px', color: 'var(--text-soft)', marginBottom: '24px' }}>Your work is saved to your account and accessible from any device.</p>
       <Link href="/auth"><button className="btn-primary">Sign in</button></Link>
     </div>
@@ -147,7 +147,7 @@ export default function ProjectsPage() {
       {/* Empty state */}
       {!loading && projects.length === 0 && (
         <div style={{ textAlign: 'center', padding: '80px 24px' }}>
-          <p style={{ fontFamily: 'Playfair Display, serif', fontSize: '24px', color: 'var(--text-mid)', marginBottom: '10px' }}>No projects yet.</p>
+          <p style={{ fontFamily: 'var(--font-display)', fontSize: '24px', color: 'var(--text-mid)', marginBottom: '10px' }}>No projects yet.</p>
           <p style={{ fontSize: '14px', color: 'var(--text-soft)', marginBottom: '8px' }}>No projects yet.</p>
           <p style={{ fontSize: '13px', color: 'var(--text-soft)', marginBottom: '28px' }}>Create one, pick a framework, and start building your story.</p>
           <Link href="/projects/new" style={{ textDecoration: 'none' }}>

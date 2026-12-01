@@ -79,7 +79,7 @@ export default function ResetPassword() {
             <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L11.5 7H16L12 10.5L13.5 16L9 13L4.5 16L6 10.5L2 7H6.5L9 2Z" fill="white"/></svg>
             </div>
-            <span style={{ fontFamily: 'Playfair Display, serif', fontSize: '24px', fontWeight: '700', color: 'var(--green)' }}>Eve</span>
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: '700', color: 'var(--green)' }}>Eve</span>
           </Link>
           <p style={{ color: 'var(--text-soft)', fontSize: '14px', marginTop: '8px' }}>
             Set a new password

@@ -47,7 +47,8 @@
 
   /* Aliases — referenced in pricing, paywall, and other pages */
   --white:        #FFFFFF;
-  --font-sans:    'DM Sans', system-ui, sans-serif;  /* alias for --font-ui */
+  --font-sans:    'DM Sans', system-ui, sans-serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;  /* used by ~95 inline styles; was undefined */  /* alias for --font-ui */
 
   /* Layered shadow system */
   --shadow-xs:    0 1px 2px rgba(27,26,51,0.07);

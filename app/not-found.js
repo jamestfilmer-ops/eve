@@ -14,7 +14,7 @@ export default function NotFound() {
     }}>
       <div style={{ maxWidth: '480px' }}>
         <p style={{
-          fontFamily: 'Playfair Display, serif', fontSize: '100px', fontWeight: '700',
+          fontFamily: 'var(--font-display)', fontSize: '100px', fontWeight: '700',
           color: 'var(--green-pale)', lineHeight: '1', marginBottom: '8px',
           letterSpacing: '-4px',
         }}>404</p>

@@ -39,7 +39,7 @@ export default function ConsentBanner() {
         color: 'rgba(255,255,255,0.85)',
         lineHeight: '1.6',
         margin: 0,
-        fontFamily: 'Source Sans 3, sans-serif',
+        fontFamily: 'var(--font-ui)',
       }}>
         Eve uses essential cookies to keep you signed in.
         By continuing, you agree to our{' '}
@@ -62,7 +62,7 @@ export default function ConsentBanner() {
           padding: '8px 18px',
           fontSize: '13px',
           fontWeight: '700',
-          fontFamily: 'Source Sans 3, sans-serif',
+          fontFamily: 'var(--font-ui)',
           cursor: 'pointer',
           whiteSpace: 'nowrap',
           flexShrink: 0,

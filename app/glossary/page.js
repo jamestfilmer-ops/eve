@@ -512,7 +512,7 @@ export default function GlossaryPage() {
             fontSize: '13px', fontWeight: '600', color: 'var(--green)',
             padding: '4px 10px', borderRadius: '5px',
             background: 'var(--green-pale)', border: '1px solid var(--green-border)',
-            textDecoration: 'none', fontFamily: 'Source Sans 3, sans-serif',
+            textDecoration: 'none', fontFamily: 'var(--font-ui)',
           }}>{l}</a>
         ))}
       </div>

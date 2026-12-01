@@ -2121,7 +2121,7 @@ function renderBody(body) {
   if (!Array.isArray(body)) return null
   return body.map((block, i) => {
     if (block.type === 'p') return (
-      <p key={i} style={{ fontSize: '16px', color: 'var(--text-dark)', lineHeight: '1.85', marginBottom: '22px', fontFamily: 'Source Sans 3, sans-serif' }}>{block.text}</p>
+      <p key={i} style={{ fontSize: '16px', color: 'var(--text-dark)', lineHeight: '1.85', marginBottom: '22px', fontFamily: 'var(--font-ui)' }}>{block.text}</p>
     )
     if (block.type === 'h3') return (
       <h3 key={i} style={{ fontSize: '19px', fontFamily: 'var(--font-display)', color: 'var(--text-dark)', marginTop: '36px', marginBottom: '14px' }}>{block.text}</h3>
@@ -2136,7 +2136,7 @@ function renderBody(body) {
         {block.items.map((item, j) => (
           <li key={j} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--green-light)', flexShrink: 0, marginTop: '10px' }} />
-            <span style={{ fontSize: '15px', color: 'var(--text-dark)', lineHeight: '1.75', fontFamily: 'Source Sans 3, sans-serif' }}>{item}</span>
+            <span style={{ fontSize: '15px', color: 'var(--text-dark)', lineHeight: '1.75', fontFamily: 'var(--font-ui)' }}>{item}</span>
           </li>
         ))}
       </ul>
