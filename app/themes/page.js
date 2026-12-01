@@ -2,7 +2,7 @@
 export const dynamic = 'force-dynamic'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { supabase } from '../../lib/supabase'
+import { supabase, getSessionUser } from '../../lib/supabase'
 
 const THEME_PRINCIPLES = [
   {
@@ -69,7 +69,7 @@ export default function ThemesPage() {
 
   useEffect(() => {
     async function load() {
-      const { data: { user } } = await supabase.auth.getUser()
+      const { data: { user } } = await getSessionUser()
       setUser(user)
       if (!user) { setLoading(false); return }
       const { data: projects } = await supabase.from('projects').select('id, title').eq('user_id', user.id)
@@ -99,7 +99,7 @@ export default function ThemesPage() {
       <div style={{ background: 'var(--green)', padding: '56px 24px 48px' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto' }}>
           <div style={{ display: 'flex', gap: '8px', marginBottom: '18px' }}>
-            <span style={{ background: 'rgba(255,255,255,0.15)', color: '#fff', fontSize: '11px', padding: '3px 10px', borderRadius: '20px', fontFamily: 'var(--font-ui)', fontWeight: '600', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Craft</span>
+            <span style={{ background: 'rgba(255,255,255,0.15)', color: '#fff', fontSize: '12px', padding: '3px 10px', borderRadius: '20px', fontFamily: 'var(--font-ui)', fontWeight: '600', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Craft</span>
           </div>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 5vw, 44px)', color: '#fff', fontWeight: '700', lineHeight: '1.1', marginBottom: '14px' }}>Theme</h1>
           <p style={{ color: 'rgba(255,255,255,0.85)', fontSize: '17px', lineHeight: '1.65', fontFamily: 'var(--font-body)', maxWidth: '580px', marginBottom: '28px' }}>
@@ -164,7 +164,7 @@ export default function ThemesPage() {
                     { k: "The story's argument", v: ex.argument },
                   ].map(row => (
                     <div key={row.k} style={{ borderLeft: '3px solid var(--green)', paddingLeft: '14px' }}>
-                      <div style={{ fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '11px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>{row.k}</div>
+                      <div style={{ fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '12px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>{row.k}</div>
                       <div style={{ fontSize: '14px', color: 'var(--text)', fontFamily: 'var(--font-body)', lineHeight: '1.6' }}>{row.v}</div>
                     </div>
                   ))}
@@ -230,14 +230,14 @@ export default function ThemesPage() {
                         <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '10px', padding: '14px 18px', display: 'flex', alignItems: 'flex-start', gap: '12px', transition: 'border-color 0.15s' }}
                           onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--green)'}
                           onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border)'}>
-                          <span style={{ fontSize: '11px', fontFamily: 'var(--font-ui)', fontWeight: '700', padding: '2px 8px', borderRadius: '20px', background: tc.bg, color: tc.color, border: '1px solid ' + tc.border, flexShrink: 0, textTransform: 'capitalize' }}>
+                          <span style={{ fontSize: '12px', fontFamily: 'var(--font-ui)', fontWeight: '700', padding: '2px 8px', borderRadius: '20px', background: tc.bg, color: tc.color, border: '1px solid ' + tc.border, flexShrink: 0, textTransform: 'capitalize' }}>
                             {t.type || 'theme'}
                           </span>
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '14px', color: 'var(--text)', marginBottom: t.notes ? '3px' : '0' }}>{t.label}</div>
                             {t.notes && <div style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-body)', lineHeight: '1.5' }}>{t.notes}</div>}
                           </div>
-                          <span style={{ fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-ui)', flexShrink: 0, whiteSpace: 'nowrap' }}>{t.projectTitle}</span>
+                          <span style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-ui)', flexShrink: 0, whiteSpace: 'nowrap' }}>{t.projectTitle}</span>
                         </div>
                       </Link>
                     )

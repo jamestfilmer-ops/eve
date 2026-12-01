@@ -19,9 +19,9 @@ export default function LessonFlashFiction() {
             All lessons
           </a>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F5F0FF', color: '#7C3AED' }}>Short Story</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)' }}>5 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Beginner</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F5F0FF', color: '#7C3AED' }}>Short Story</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>5 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Beginner</span>
                       <LessonProgress slug="flash-fiction" />
           </div>
         </div>
@@ -124,11 +124,11 @@ export default function LessonFlashFiction() {
 
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', marginTop: '48px', paddingTop: '24px', borderTop: '1px solid var(--border)' }} className="lesson-nav-grid">
           <Link href="/learn/short-story-craft" style={{ flex: 1, display: 'block', padding: '16px 20px', background: 'var(--off-white)', border: '1px solid var(--border)', borderRadius: '10px', textDecoration: 'none' }}>
-            <div style={{ fontSize: '11px', color: 'var(--text-soft)', marginBottom: '6px', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Previous</div>
+            <div style={{ fontSize: '12px', color: 'var(--text-soft)', marginBottom: '6px', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Previous</div>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: '15px', color: 'var(--text-dark)', fontWeight: '600' }}>Writing short stories</div>
           </Link>
           <Link href="/learn/short-story-markets" style={{ flex: 1, display: 'block', padding: '16px 20px', background: 'var(--off-white)', border: '1px solid var(--border)', borderRadius: '10px', textDecoration: 'none', textAlign: 'right' }}>
-            <div style={{ fontSize: '11px', color: 'var(--text-soft)', marginBottom: '6px', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Next</div>
+            <div style={{ fontSize: '12px', color: 'var(--text-soft)', marginBottom: '6px', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Next</div>
             <div style={{ fontFamily: 'var(--font-display)', fontSize: '15px', color: 'var(--text-dark)', fontWeight: '600' }}>Short story markets</div>
           </Link>
         </div>

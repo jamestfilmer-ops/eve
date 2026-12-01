@@ -70,7 +70,7 @@ export default function ResourcesPage() {
                     <h3 style={{ fontSize: '17px', fontFamily: 'var(--font-display)', marginBottom: '3px' }}>{book.title}</h3>
                     <p style={{ fontSize: '13px', color: 'var(--text-soft)' }}>{book.author} &middot; {book.year}</p>
                   </div>
-                  <span className="badge" style={{ fontSize: '10px', flexShrink: 0 }}>{book.level}</span>
+                  <span className="badge" style={{ fontSize: '12px', flexShrink: 0 }}>{book.level}</span>
                 </div>
                 <p style={{ fontSize: '14px', color: 'var(--text-mid)', lineHeight: '1.7', marginBottom: '12px' }}>{book.description}</p>
                 <p style={{ fontSize: '13px', fontWeight: '600', color: 'var(--green)', fontStyle: 'italic' }}>{book.verdict}</p>

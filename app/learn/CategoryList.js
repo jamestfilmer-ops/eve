@@ -36,10 +36,10 @@ function LessonCard({ item, writtenSlugs, isRead, onRead, plan }) {
     return (
       <div style={{ background:'#fff', border:'1px solid var(--border)', borderRadius:'12px', padding:'16px 18px', opacity:0.45, height:'100%', display:'flex', flexDirection:'column', gap:0 }}>
         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'8px' }}>
-          <span style={{ fontSize:'11px', color:'var(--text-soft)', fontFamily:'var(--font-mono)' }}>{item.time}</span>
+          <span style={{ fontSize: '12px', color:'var(--text-soft)', fontFamily:'var(--font-mono)' }}>{item.time}</span>
         </div>
         <h3 style={{ fontSize:'13px', fontFamily:'var(--font-display)', color:'var(--text-mid)', lineHeight:'1.4', marginBottom:'6px', flex:0 }}>{item.title}</h3>
-        <span style={{ fontSize:'11px', color:'var(--text-soft)', fontFamily:'var(--font-mono)', marginTop:'auto' }}>Coming soon</span>
+        <span style={{ fontSize: '12px', color:'var(--text-soft)', fontFamily:'var(--font-mono)', marginTop:'auto' }}>Coming soon</span>
       </div>
     )
   }
@@ -58,11 +58,11 @@ function LessonCard({ item, writtenSlugs, isRead, onRead, plan }) {
                 <path d="M4 6.5l1.8 1.8L9 4.5" stroke="var(--green)" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             )}
-            <span style={{ fontSize:'11px', color: isRead ? 'var(--green)' : 'var(--text-soft)', fontFamily:'var(--font-mono)', fontWeight: isRead ? '600' : '400' }}>
+            <span style={{ fontSize: '12px', color: isRead ? 'var(--green)' : 'var(--text-soft)', fontFamily:'var(--font-mono)', fontWeight: isRead ? '600' : '400' }}>
               {isRead ? 'Read' : item.time}
             </span>
           </div>
-          {!isRead && <span style={{ fontSize:'11px', color:'var(--text-soft)', fontFamily:'var(--font-mono)' }}>{item.time}</span>}
+          {!isRead && <span style={{ fontSize: '12px', color:'var(--text-soft)', fontFamily:'var(--font-mono)' }}>{item.time}</span>}
         </div>
         <div style={{ display:'flex', alignItems:'center', gap:'6px', marginBottom:'6px' }}>
           <h3 style={{ fontSize:'13px', fontFamily:'var(--font-display)', color:'var(--text-dark)', lineHeight:'1.4', flex:1, margin:0 }}>{item.title}</h3>
@@ -179,7 +179,7 @@ export default function CategoryList({ lessons, writtenSlugs }) {
               <div style={{ height:'100%', borderRadius:'3px', background:'var(--green)', width:`${overallPct}%`, transition:'width 0.5s var(--ease-out)' }}/>
             </div>
           </div>
-          <span style={{ fontFamily:'var(--font-mono)', fontSize:'11px', color:'var(--green)', fontWeight:'700' }}>{overallPct}%</span>
+          <span style={{ fontFamily:'var(--font-mono)', fontSize: '12px', color:'var(--green)', fontWeight:'700' }}>{overallPct}%</span>
         </div>
       )}
 
@@ -231,10 +231,10 @@ export default function CategoryList({ lessons, writtenSlugs }) {
                 </span>
                 <div style={{ display:'flex', alignItems:'center', gap:'10px', flexShrink:0 }}>
                   <ProgressBar read={readInCat} total={writtenInCat} />
-                  <span style={{ fontFamily:'var(--font-mono)', fontSize:'10px', color:'var(--text-soft)', whiteSpace:'nowrap', lineHeight:1 }}>
+                  <span style={{ fontFamily:'var(--font-mono)', fontSize: '12px', color:'var(--text-soft)', whiteSpace:'nowrap', lineHeight:1 }}>
                     {writtenInCat}/{cat.items.length}
                   </span>
-                  <span style={{ fontFamily:'var(--font-mono)', fontSize:'10px', fontWeight:'600', letterSpacing:'0.06em', textTransform:'uppercase', padding:'2px 8px', borderRadius:'4px', background:isOpen?'var(--green)':'var(--off-white)', color:isOpen?'#fff':'var(--text-soft)', border:'1px solid', borderColor:isOpen?'var(--green)':'var(--border)', transition:'all 0.18s ease', whiteSpace:'nowrap', lineHeight:1 }}>
+                  <span style={{ fontFamily:'var(--font-mono)', fontSize: '12px', fontWeight:'600', letterSpacing:'0.06em', textTransform:'uppercase', padding:'2px 8px', borderRadius:'4px', background:isOpen?'var(--green)':'var(--off-white)', color:isOpen?'#fff':'var(--text-soft)', border:'1px solid', borderColor:isOpen?'var(--green)':'var(--border)', transition:'all 0.18s ease', whiteSpace:'nowrap', lineHeight:1 }}>
                     {cat.badge}
                   </span>
                 </div>

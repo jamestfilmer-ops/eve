@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { supabase } from '../../lib/supabase'
+import { supabase, getSessionUser } from '../../lib/supabase'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,7 +25,7 @@ export default function ProjectsPage() {
   const [user, setUser] = useState(null)
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => {
+    getSessionUser().then(({ data: { user } }) => {
       setUser(user)
       if (user) loadProjects(user.id)
       else setLoading(false)
@@ -174,7 +174,7 @@ export default function ProjectsPage() {
                         <h2 style={{ fontSize: '19px' }}>{p.title || 'Untitled project'}</h2>
                         {p.status && (
                           <span style={{
-                            fontSize: '11px', fontWeight: '600', letterSpacing: '0.04em', textTransform: 'uppercase',
+                            fontSize: '12px', fontWeight: '600', letterSpacing: '0.04em', textTransform: 'uppercase',
                             padding: '2px 8px', borderRadius: '4px',
                             background: sc.bg, color: sc.color, border: `1px solid ${sc.border}`,
                             fontFamily: 'DM Sans, sans-serif',

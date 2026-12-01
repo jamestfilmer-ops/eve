@@ -199,8 +199,8 @@ export default function CinematographyLesson() {
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <span className="badge">Visual</span>
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)' }}>14 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Beginner</span>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)' }}>14 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Beginner</span>
                       <LessonProgress slug="cinematography" />
           </div>
         </div>
@@ -224,7 +224,7 @@ export default function CinematographyLesson() {
         {/* Shot types */}
         <section style={{ marginBottom: '64px' }}>
           <div style={{ paddingBottom: '16px', borderBottom: '2px solid var(--green)', marginBottom: '28px' }}>
-            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Part 1</p>
+            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Part 1</p>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: '700', color: 'var(--text-dark)', margin: '0 0 8px' }}>
               Shot Types and Scale
             </h2>
@@ -240,7 +240,7 @@ export default function CinematographyLesson() {
               <div key={shot.name} style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '12px', padding: '22px 26px' }}>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', marginBottom: '12px', flexWrap: 'wrap' }}>
                   <div style={{ flexShrink: 0, width: '32px', height: '32px', borderRadius: '6px', background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '1px' }}>
-                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
+                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
                   </div>
                   <div>
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '17px', fontWeight: '700', color: 'var(--text-dark)', margin: '0 0 3px' }}>{shot.name}</h3>
@@ -252,17 +252,17 @@ export default function CinematographyLesson() {
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '14px' }}>
                   <div style={{ background: 'var(--green-pale)', border: '1px solid var(--green-border)', borderRadius: '8px', padding: '12px 14px' }}>
-                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '6px' }}>Emotional effect</p>
+                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '6px' }}>Emotional effect</p>
                     <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-dark)', margin: 0, lineHeight: '1.65' }}>{shot.emotionalEffect}</p>
                   </div>
                   <div style={{ background: 'var(--off-white)', border: '1px solid var(--border)', borderRadius: '8px', padding: '12px 14px' }}>
-                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '6px' }}>When to use it</p>
+                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '6px' }}>When to use it</p>
                     <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-dark)', margin: 0, lineHeight: '1.65' }}>{shot.whenToUse}</p>
                   </div>
                 </div>
 
                 <div>
-                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Examples</p>
+                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Examples</p>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
                     {shot.examples.map((ex) => (
                       <div key={ex.film} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
@@ -280,7 +280,7 @@ export default function CinematographyLesson() {
         {/* Camera angles */}
         <section style={{ marginBottom: '64px' }}>
           <div style={{ paddingBottom: '16px', borderBottom: '2px solid var(--green)', marginBottom: '28px' }}>
-            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Part 2</p>
+            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Part 2</p>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: '700', color: 'var(--text-dark)', margin: '0 0 8px' }}>
               Camera Angles and Power
             </h2>
@@ -296,7 +296,7 @@ export default function CinematographyLesson() {
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-soft)', margin: '0 0 10px', fontStyle: 'italic', lineHeight: '1.5' }}>{angle.description}</p>
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-dark)', margin: '0 0 10px', lineHeight: '1.7' }}>{angle.effect}</p>
                 <div style={{ background: 'var(--off-white)', borderRadius: '6px', padding: '10px 12px' }}>
-                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '5px' }}>Examples</p>
+                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '5px' }}>Examples</p>
                   <p style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-mid)', margin: 0, lineHeight: '1.65' }}>{angle.examples}</p>
                 </div>
               </div>
@@ -307,7 +307,7 @@ export default function CinematographyLesson() {
         {/* Camera movement */}
         <section style={{ marginBottom: '52px' }}>
           <div style={{ paddingBottom: '16px', borderBottom: '2px solid var(--green)', marginBottom: '28px' }}>
-            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Part 3</p>
+            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Part 3</p>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: '700', color: 'var(--text-dark)', margin: '0 0 8px' }}>
               Camera Movement and Emotional Meaning
             </h2>
@@ -321,14 +321,14 @@ export default function CinematographyLesson() {
               <div key={move.name} style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '10px', padding: '20px 22px' }}>
                 <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
                   <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '50%', background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '2px' }}>
-                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
+                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
                   </div>
                   <div style={{ flex: 1 }}>
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: '700', color: 'var(--text-dark)', margin: '0 0 4px' }}>{move.name}</h3>
                     <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-soft)', margin: '0 0 8px', fontStyle: 'italic' }}>{move.description}</p>
                     <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-dark)', margin: '0 0 10px', lineHeight: '1.75' }}>{move.effect}</p>
                     <div style={{ background: 'var(--off-white)', borderRadius: '6px', padding: '10px 12px' }}>
-                      <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '5px' }}>Key examples</p>
+                      <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '5px' }}>Key examples</p>
                       <p style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-mid)', margin: 0, lineHeight: '1.65' }}>{move.examples}</p>
                     </div>
                   </div>
@@ -352,7 +352,7 @@ export default function CinematographyLesson() {
             ].map((point, i) => (
               <div key={i} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
                 <div style={{ flexShrink: 0, width: '22px', height: '22px', borderRadius: '50%', background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '1px' }}>
-                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
+                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
                 </div>
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-dark)', lineHeight: '1.75', margin: 0 }}>{point}</p>
               </div>

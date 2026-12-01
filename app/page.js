@@ -37,7 +37,7 @@ function PricingSection() {
     <section id="pricing" style={{ background: 'var(--off-white)', padding: '80px 24px' }}>
       <div style={{ maxWidth: '860px', margin: '0 auto' }}>
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '14px' }}>Pricing</p>
+          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '14px' }}>Pricing</p>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(28px, 4vw, 42px)', fontWeight: '700', color: 'var(--text-dark)', lineHeight: '1.15', marginBottom: '14px' }}>
             Free to start. Pro when you&apos;re ready.
           </h2>
@@ -48,14 +48,14 @@ function PricingSection() {
             <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)} style={{ minHeight: '44px', padding: '6px 18px', borderRadius: '30px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '13px', background: !annual ? 'var(--green)' : 'transparent', color: !annual ? '#fff' : 'var(--text-mid)', transition: 'all 0.15s' }}>Monthly</button>
             <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)} style={{ minHeight: '44px', padding: '6px 18px', borderRadius: '30px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-ui)', fontWeight: '600', fontSize: '13px', background: annual ? 'var(--green)' : 'transparent', color: annual ? '#fff' : 'var(--text-mid)', transition: 'all 0.15s', display: 'flex', alignItems: 'center', gap: '7px' }}>
               Annual
-              <span style={{ fontSize: '10px', fontWeight: '700', background: annual ? 'rgba(255,255,255,0.25)' : 'var(--green-pale)', color: annual ? '#fff' : 'var(--green)', padding: '2px 7px', borderRadius: '10px' }}>Save 50%</span>
+              <span style={{ fontSize: '12px', fontWeight: '700', background: annual ? 'rgba(255,255,255,0.25)' : 'var(--green-pale)', color: annual ? '#fff' : 'var(--green)', padding: '2px 7px', borderRadius: '10px' }}>Save 50%</span>
             </button>
           </div>
         </div>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px', marginBottom: '24px' }}>
           <div style={{ background: 'var(--white)', border: '1.5px solid var(--border)', borderRadius: '16px', padding: '32px', display: 'flex', flexDirection: 'column', boxShadow: 'var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.9)', transition: 'box-shadow 0.28s var(--ease-out), border-color 0.22s ease' }}>
-            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Free</p>
+            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Free</p>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: '6px', marginBottom: '6px' }}>
               <span style={{ fontFamily: 'var(--font-display)', fontSize: '44px', fontWeight: '700', color: 'var(--text-dark)', lineHeight: 1 }}>$0</span>
               <span style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-soft)', paddingBottom: '6px' }}>forever</span>
@@ -74,7 +74,7 @@ function PricingSection() {
 
           <div style={{ background: 'var(--grad-ink)', border: '1.5px solid var(--green)', borderRadius: '16px', padding: '32px', position: 'relative', overflow: 'hidden', display: 'flex', flexDirection: 'column', boxShadow: 'var(--shadow-green), inset 0 1px 0 rgba(255,255,255,0.12)' }}>
             <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 50%)', pointerEvents: 'none' }} />
-            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', marginBottom: '8px' }}>Pro</p>
+            <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', marginBottom: '8px' }}>Pro</p>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: '6px', marginBottom: '4px' }}>
               <span style={{ fontFamily: 'var(--font-display)', fontSize: '44px', fontWeight: '700', color: '#fff', lineHeight: 1 }}>${(annual ? annualMonthly : monthlyPrice).toFixed(2)}</span>
               <span style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'rgba(255,255,255,0.65)', paddingBottom: '6px' }}>/ month</span>
@@ -143,7 +143,7 @@ export default function Home() {
                   Create account — free
                 </Link>
             </div>
-            <div className="fade-up fade-up-delay-4" style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', borderTop: '1px solid var(--border)', paddingTop: '22px' }}>
+            <div className="fade-up fade-up-delay-4 hero-stats" style={{ display: 'flex', gap: '24px', flexWrap: 'wrap', borderTop: '1px solid var(--border)', paddingTop: '22px' }}>
               {[
                 { n: '119', label: 'craft lessons' },
                 { n: '17', label: 'frameworks' },
@@ -152,7 +152,7 @@ export default function Home() {
               ].map(s => (
                 <div key={s.n} style={{ display: 'flex', flexDirection: 'column' }}>
                   <span style={{ fontFamily: 'var(--font-display)', fontWeight: '700', fontSize: '20px', color: 'var(--green)', lineHeight: 1 }}>{s.n}</span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)', letterSpacing: '0.04em', marginTop: '3px' }}>{s.label}</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.04em', marginTop: '3px' }}>{s.label}</span>
                 </div>
               ))}
             </div>
@@ -169,7 +169,7 @@ export default function Home() {
             <div style={{ display: 'flex', gap: '4px', marginBottom: '16px', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
               {['Scenes', 'Characters', 'Beat Tracker', 'Plot Holes'].map((t, i) => (
                 <span key={t} style={{
-                  fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600',
+                  fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600',
                   padding: '3px 9px', borderRadius: '5px',
                   background: i === 2 ? 'var(--green-pale)' : 'transparent',
                   color: i === 2 ? 'var(--green)' : 'var(--text-soft)',
@@ -179,13 +179,13 @@ export default function Home() {
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
               <div>
-                <p style={{ fontSize: '10px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '2px' }}>Story Project</p>
+                <p style={{ fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '2px' }}>Story Project</p>
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '17px', color: 'var(--text-dark)', margin: 0 }}>The Long Road Home</h3>
               </div>
               <span className="badge">Act 2 of 3</span>
             </div>
             <div style={{ marginBottom: '14px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: 'var(--text-soft)', marginBottom: '5px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--text-soft)', marginBottom: '5px' }}>
                 <span>Save the Cat — 42% complete</span><span>42%</span>
               </div>
               <div style={{ height: '4px', background: 'var(--green-pale)', borderRadius: '2px' }}>
@@ -220,7 +220,7 @@ export default function Home() {
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px', flexWrap: 'wrap', gap: '12px' }}>
             <div>
-              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>How Eve works</p>
+              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>How Eve works</p>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 34px)', fontWeight: '700', color: 'var(--text-dark)', margin: 0, lineHeight: '1.2' }}>Four principles behind every feature.</h2>
             </div>
             <Link href="/for-beginners" className="btn-ghost" style={{ textDecoration: 'none', fontSize: '13px', padding: '8px 16px' }}>New to writing? Start here</Link>
@@ -233,7 +233,7 @@ export default function Home() {
               { n: '04', title: "Pick up without losing the thread", body: "Real writing happens in twenty-minute gaps. Eve keeps your scenes, characters, and structure exactly where you left them." },
             ].map((p, i) => (
               <div key={i} className="card card-lift" style={{ padding: '26px', display: 'flex', flexDirection: 'column' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)', letterSpacing: '0.08em', marginBottom: '12px' }}>{p.n}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.08em', marginBottom: '12px' }}>{p.n}</span>
                 <div style={{ width: '20px', height: '3px', background: 'linear-gradient(90deg, var(--green-light), var(--green))', borderRadius: '2px', marginBottom: '12px', flexShrink: 0 }} />
                 <p style={{ fontFamily: 'var(--font-display)', fontWeight: '700', fontSize: '15px', color: 'var(--green)', marginBottom: '8px', lineHeight: '1.3' }}>{p.title}</p>
                 <p style={{ fontSize: '13px', color: 'var(--text-mid)', lineHeight: '1.75', margin: 0 }}>{p.body}</p>
@@ -248,7 +248,7 @@ export default function Home() {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px', flexWrap: 'wrap', gap: '12px' }}>
             <div>
-              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: '8px' }}>The craft library</p>
+              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.45)', marginBottom: '8px' }}>The craft library</p>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3.5vw, 40px)', fontWeight: '700', color: '#fff', lineHeight: '1.15', margin: 0, letterSpacing: '-0.01em' }}>
                 A complete craft education.<br />
                 <span style={{ color: 'rgba(255,255,255,0.5)' }}>No film school required.</span>
@@ -267,8 +267,8 @@ export default function Home() {
             ].map((s, i) => (
               <a key={i} href={s.href} className="card-dark" style={{ textDecoration: 'none', display: 'block', padding: '20px 16px', borderRadius: '10px', background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.1)' }}>
                 <div className="reveal" style={{ fontFamily: 'var(--font-display)', fontSize: '26px', fontWeight: '700', color: '#fff', lineHeight: '1', marginBottom: '5px' }}>{s.number}</div>
-                <div style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', fontWeight: '600', color: 'rgba(255,255,255,0.9)', marginBottom: '3px' }}>{s.label}</div>
-                <div style={{ fontFamily: 'var(--font-ui)', fontSize: '10px', color: 'rgba(255,255,255,0.4)', lineHeight: '1.5' }}>{s.sub}</div>
+                <div style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', fontWeight: '600', color: 'rgba(255,255,255,0.9)', marginBottom: '3px' }}>{s.label}</div>
+                <div style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'rgba(255,255,255,0.4)', lineHeight: '1.5' }}>{s.sub}</div>
               </a>
             ))}
           </div>
@@ -293,7 +293,7 @@ export default function Home() {
               <p style={{ fontFamily: 'var(--font-display)', fontSize: '15px', fontStyle: 'italic', color: 'var(--text-mid)', lineHeight: '1.65', marginBottom: '8px' }}>
                 &ldquo;The discipline of the writer is to learn to be still and listen to what his subject has to tell him.&rdquo;
               </p>
-              <cite style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)', letterSpacing: '0.08em', textTransform: 'uppercase', fontStyle: 'normal' }}>Rachel Carson</cite>
+              <cite style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.08em', textTransform: 'uppercase', fontStyle: 'normal' }}>Rachel Carson</cite>
             </blockquote>
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
@@ -308,7 +308,7 @@ export default function Home() {
                   <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </div>
                 <p style={{ fontFamily: 'var(--font-display)', fontSize: '12px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '4px', lineHeight: '1.4' }}>{item.label}</p>
-                <p style={{ fontSize: '11px', color: 'var(--text-mid)', lineHeight: '1.6', margin: 0 }}>{item.desc}</p>
+                <p style={{ fontSize: '12px', color: 'var(--text-mid)', lineHeight: '1.6', margin: 0 }}>{item.desc}</p>
               </div>
             ))}
           </div>
@@ -320,21 +320,21 @@ export default function Home() {
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '28px', flexWrap: 'wrap', gap: '12px' }}>
             <div>
-              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Story Frameworks</p>
+              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Story Frameworks</p>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(20px, 3vw, 34px)', fontWeight: '700', margin: 0, lineHeight: '1.2', color: 'var(--text-dark)' }}>Pick a framework. Or don&apos;t.</h2>
             </div>
             <Link href="/frameworks" className="btn-ghost" style={{ textDecoration: 'none', fontSize: '13px', padding: '8px 16px' }}>See all 17 frameworks</Link>
           </div>
-          <div className="hp-framework-grid-4" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', marginBottom: '10px' }}>
+          <div className="hp-framework-grid-4 hp-fw-swipe" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', marginBottom: '10px' }}>
             {frameworks.slice(0, 4).map((f, i) => (
               <div key={i} className="card card-lift shine-on-hover" style={{ padding: '20px', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px', gap: '6px' }}>
                   <h3 style={{ fontSize: '14px', fontFamily: 'var(--font-display)', lineHeight: '1.3', color: 'var(--text-dark)', margin: 0 }}>{f.name}</h3>
-                  <span className="badge" style={{ fontSize: '9px', whiteSpace: 'nowrap', flexShrink: 0, padding: '2px 6px' }}>{f.acts}</span>
+                  <span className="badge" style={{ fontSize: '12px', whiteSpace: 'nowrap', flexShrink: 0, padding: '2px 6px' }}>{f.acts}</span>
                 </div>
-                <p style={{ fontSize: '10px', color: 'var(--text-soft)', marginBottom: '8px' }}>by {f.author}</p>
+                <p style={{ fontSize: '12px', color: 'var(--text-soft)', marginBottom: '8px' }}>by {f.author}</p>
                 <p style={{ fontSize: '12px', color: 'var(--text-mid)', lineHeight: '1.65', marginBottom: '10px', flex: 1 }}>{f.description}</p>
-                <p style={{ fontSize: '10px', color: 'var(--green)', fontWeight: '600', margin: 0 }}>{f.best_for}</p>
+                <p style={{ fontSize: '12px', color: 'var(--green)', fontWeight: '600', margin: 0 }}>{f.best_for}</p>
               </div>
             ))}
           </div>
@@ -343,11 +343,11 @@ export default function Home() {
               <div key={i} className="card card-lift shine-on-hover" style={{ padding: '20px', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px', gap: '6px' }}>
                   <h3 style={{ fontSize: '14px', fontFamily: 'var(--font-display)', lineHeight: '1.3', color: 'var(--text-dark)', margin: 0 }}>{f.name}</h3>
-                  <span className="badge" style={{ fontSize: '9px', whiteSpace: 'nowrap', flexShrink: 0, padding: '2px 6px' }}>{f.acts}</span>
+                  <span className="badge" style={{ fontSize: '12px', whiteSpace: 'nowrap', flexShrink: 0, padding: '2px 6px' }}>{f.acts}</span>
                 </div>
-                <p style={{ fontSize: '10px', color: 'var(--text-soft)', marginBottom: '8px' }}>by {f.author}</p>
+                <p style={{ fontSize: '12px', color: 'var(--text-soft)', marginBottom: '8px' }}>by {f.author}</p>
                 <p style={{ fontSize: '12px', color: 'var(--text-mid)', lineHeight: '1.65', marginBottom: '10px', flex: 1 }}>{f.description}</p>
-                <p style={{ fontSize: '10px', color: 'var(--green)', fontWeight: '600', margin: 0 }}>{f.best_for}</p>
+                <p style={{ fontSize: '12px', color: 'var(--green)', fontWeight: '600', margin: 0 }}>{f.best_for}</p>
               </div>
             ))}
           </div>
@@ -356,11 +356,11 @@ export default function Home() {
               <div key={i} className="card card-lift shine-on-hover" style={{ padding: '20px', display: 'flex', flexDirection: 'column' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '6px', gap: '6px' }}>
                   <h3 style={{ fontSize: '14px', fontFamily: 'var(--font-display)', lineHeight: '1.3', color: 'var(--text-dark)', margin: 0 }}>{f.name}</h3>
-                  <span className="badge" style={{ fontSize: '9px', whiteSpace: 'nowrap', flexShrink: 0, padding: '2px 6px' }}>{f.acts}</span>
+                  <span className="badge" style={{ fontSize: '12px', whiteSpace: 'nowrap', flexShrink: 0, padding: '2px 6px' }}>{f.acts}</span>
                 </div>
-                <p style={{ fontSize: '10px', color: 'var(--text-soft)', marginBottom: '8px' }}>by {f.author}</p>
+                <p style={{ fontSize: '12px', color: 'var(--text-soft)', marginBottom: '8px' }}>by {f.author}</p>
                 <p style={{ fontSize: '12px', color: 'var(--text-mid)', lineHeight: '1.65', marginBottom: '10px', flex: 1 }}>{f.description}</p>
-                <p style={{ fontSize: '10px', color: 'var(--green)', fontWeight: '600', margin: 0 }}>{f.best_for}</p>
+                <p style={{ fontSize: '12px', color: 'var(--green)', fontWeight: '600', margin: 0 }}>{f.best_for}</p>
               </div>
             ))}
           </div>

@@ -1,6 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
-import { supabase } from '../../lib/supabase'
+import { supabase, getSessionUser } from '../../lib/supabase'
 import { useRouter } from 'next/navigation'
 import { useToast } from '../components/Toast'
 import { SkeletonPage } from '../components/Skeleton'
@@ -199,7 +199,7 @@ export default function IdeasPage() {
   const [saving,    setSaving]    = useState(false)
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => {
+    getSessionUser().then(({ data: { user } }) => {
       setUser(user)
       if (user) loadIdeas(user.id)
       else setLoading(false)
@@ -380,7 +380,7 @@ export default function IdeasPage() {
               </button>
             </div>
             <div style={{ borderTop: '1px solid var(--border)', paddingTop: '28px', marginTop: '8px' }}>
-              <p style={{ fontSize: '11px', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px', textAlign: 'center' }}>
+              <p style={{ fontSize: '12px', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px', textAlign: 'center' }}>
                 Need a spark? React to one of these.
               </p>
               <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '14px' }}>
@@ -424,7 +424,7 @@ export default function IdeasPage() {
                         textAlign: 'left', padding: '14px 16px', cursor: 'pointer', width: '100%',
                       }}
                     >
-                      <span style={{ fontSize: '11px', fontWeight: '600', padding: '2px 7px', borderRadius: '20px', background: col.bg, color: col.color, fontFamily: 'var(--font-ui)', display: 'inline-block', marginBottom: '8px' }}>{spark.type}</span>
+                      <span style={{ fontSize: '12px', fontWeight: '600', padding: '2px 7px', borderRadius: '20px', background: col.bg, color: col.color, fontFamily: 'var(--font-ui)', display: 'inline-block', marginBottom: '8px' }}>{spark.type}</span>
                       <p style={{ fontSize: '13px', color: 'var(--text-dark)', lineHeight: '1.55', margin: 0, fontStyle: 'italic' }}>{spark.spark}</p>
                     </button>
                   )
@@ -451,11 +451,11 @@ export default function IdeasPage() {
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px' }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: '11px', fontWeight: '600', padding: '2px 8px', borderRadius: '4px', background: c.bg, color: c.color, border: `1px solid ${c.border}`, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                    <span style={{ fontSize: '12px', fontWeight: '600', padding: '2px 8px', borderRadius: '4px', background: c.bg, color: c.color, border: `1px solid ${c.border}`, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
                       {idea.type}
                     </span>
-                    {idea.pinned && <span style={{ fontSize: '11px', color: 'var(--green)', fontWeight: '600', letterSpacing: '0.04em', textTransform: 'uppercase' }}>Pinned</span>}
-                    <span style={{ fontSize: '11px', color: 'var(--text-soft)', marginLeft: 'auto' }}>{timeAgo(idea.created_at)}</span>
+                    {idea.pinned && <span style={{ fontSize: '12px', color: 'var(--green)', fontWeight: '600', letterSpacing: '0.04em', textTransform: 'uppercase' }}>Pinned</span>}
+                    <span style={{ fontSize: '12px', color: 'var(--text-soft)', marginLeft: 'auto' }}>{timeAgo(idea.created_at)}</span>
                   </div>
                   <p style={{
                     fontSize: '15px', color: 'var(--text-dark)', lineHeight: '1.7',

@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { supabase } from '../../lib/supabase'
+import { supabase, getSessionUser } from '../../lib/supabase'
 import { usePlan } from './usePlan'
 
 const learnGroups = [
@@ -51,7 +51,7 @@ export default function Nav() {
   const closeTimer   = useRef(null)
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => setUser(user))
+    getSessionUser().then(({ data: { user } }) => setUser(user))
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, session) => {
       setUser(session?.user ?? null)
     })
@@ -171,7 +171,7 @@ export default function Nav() {
                 >
                   {learnGroups.map((group, gi) => (
                     <div key={gi} style={{ marginBottom: gi < learnGroups.length-1 ? '6px' : '0' }}>
-                      <div style={{ padding:'7px 13px 4px',fontSize:'10px',fontFamily:'JetBrains Mono,monospace',letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--text-soft)',fontWeight:'600' }}>{group.heading}</div>
+                      <div style={{ padding:'7px 13px 4px',fontSize: '12px',fontFamily:'JetBrains Mono,monospace',letterSpacing:'0.1em',textTransform:'uppercase',color:'var(--text-soft)',fontWeight:'600' }}>{group.heading}</div>
                       {group.links.map(l => (
                         <Link key={l.href} href={l.href} role="menuitem" style={{ textDecoration:'none',display:'block' }}>
                           <div style={{ padding:'8px 13px',borderRadius:'7px',fontSize:'13.5px',
@@ -235,7 +235,7 @@ export default function Nav() {
               onClick={() => setMenuOpen(v=>!v)}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              style={{ background:menuOpen?'var(--green-pale)':'transparent',border:'1px solid var(--border)',borderRadius:'9px',width:'38px',height:'38px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'5px',cursor:'pointer',padding:0,transition:'background 0.2s' }}
+              style={{ background:menuOpen?'var(--green-pale)':'transparent',border:'1px solid var(--border)',borderRadius:'9px',width:'44px',height:'44px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'5px',cursor:'pointer',padding:0,transition:'background 0.2s' }}
             >
               <span style={{ display:'block',width:'16px',height:'2px',background:menuOpen?'var(--green)':'var(--text-mid)',borderRadius:'1px',transition:'transform 0.25s,opacity 0.25s',transform:menuOpen?'translateY(7px) rotate(45deg)':'none' }}/>
               <span style={{ display:'block',width:'16px',height:'2px',background:menuOpen?'var(--green)':'var(--text-mid)',borderRadius:'1px',transition:'opacity 0.25s',opacity:menuOpen?0:1 }}/>
@@ -248,7 +248,7 @@ export default function Nav() {
       {menuOpen && (
         <div className="nav-mobile" style={{ position:'fixed',top:'53px',left:0,right:0,bottom:0,background:'rgba(253,252,249,0.99)',backdropFilter:'blur(20px)',WebkitBackdropFilter:'blur(20px)',zIndex:99,overflowY:'auto',padding:'16px 20px 48px',display:'flex',flexDirection:'column',gap:'4px' }}>
           <div style={{ marginBottom:'8px',paddingBottom:'12px',borderBottom:'1px solid var(--border)' }}>
-            <p style={{ fontSize:'11px',fontFamily:'var(--font-mono)',letterSpacing:'0.07em',textTransform:'uppercase',color:'var(--text-soft)',marginBottom:'8px',paddingLeft:'14px' }}>Learn</p>
+            <p style={{ fontSize: '12px',fontFamily:'var(--font-mono)',letterSpacing:'0.07em',textTransform:'uppercase',color:'var(--text-soft)',marginBottom:'8px',paddingLeft:'14px' }}>Learn</p>
             {learnLinks.map(l => <MobileNavLink key={l.href} href={l.href} active={pathname===l.href}>{l.label}</MobileNavLink>)}
           </div>
           <MobileNavLink href="/dashboard" active={isActive('/dashboard')}>Projects</MobileNavLink>

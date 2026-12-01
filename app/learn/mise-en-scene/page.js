@@ -80,8 +80,8 @@ export default function MiseEnSceneLesson() {
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <span className="badge">Visual</span>
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)' }}>15 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Advanced</span>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)' }}>15 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Advanced</span>
                       <LessonProgress slug="mise-en-scene" />
           </div>
         </div>
@@ -110,11 +110,11 @@ export default function MiseEnSceneLesson() {
               <div key={el.name} style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '10px', padding: '22px 24px' }}>
                 <div style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: '8px' }}>
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '17px', fontWeight: '700', color: 'var(--text-dark)', margin: 0, flex: 1 }}>{el.name}</h3>
-                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', color: 'var(--green)', background: 'var(--green-pale)', border: '1px solid var(--green-border)', padding: '2px 8px', borderRadius: '4px', flexShrink: 0 }}>{el.role}</span>
+                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--green)', background: 'var(--green-pale)', border: '1px solid var(--green-border)', padding: '2px 8px', borderRadius: '4px', flexShrink: 0 }}>{el.role}</span>
                 </div>
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', lineHeight: '1.8', color: 'var(--text-dark)', margin: '0 0 10px' }}>{el.detail}</p>
                 <div style={{ background: 'var(--off-white)', borderRadius: '6px', padding: '10px 12px' }}>
-                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Examples</p>
+                  <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Examples</p>
                   <p style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-mid)', margin: 0, lineHeight: '1.6' }}>{el.examples}</p>
                 </div>
               </div>

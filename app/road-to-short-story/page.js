@@ -183,7 +183,7 @@ export default function RoadToShortStory() {
       {/* Hero */}
       <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '56px 48px 48px', textAlign: 'left' }}>
         <div style={{ maxWidth: '800px' }}>
-          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: '20px' }}>
+          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.55)', marginBottom: '20px' }}>
             Short Fiction
           </p>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(32px, 6vw, 54px)', fontWeight: '700', color: '#fff', lineHeight: '1.12', marginBottom: '24px' }}>
@@ -245,7 +245,7 @@ export default function RoadToShortStory() {
 
                 {stage.resources.length > 0 && (
                   <div style={{ marginTop: '24px', padding: '20px 24px', background: '#fff', border: '1px solid var(--border)', borderRadius: '10px', boxShadow: 'var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.8)' }}>
-                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '12px' }}>
+                    <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '12px' }}>
                       Further reading
                     </p>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>

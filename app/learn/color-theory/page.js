@@ -248,8 +248,8 @@ export default function ColorTheoryLesson() {
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <span className="badge">Visual</span>
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)' }}>12 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Intermediate</span>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)' }}>12 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Intermediate</span>
                       <LessonProgress slug="color-theory" />
           </div>
         </div>
@@ -321,18 +321,18 @@ export default function ColorTheoryLesson() {
             {/* Associations grid */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '20px' }}>
               <div style={{ background: color.light, border: `1px solid ${color.border}`, borderRadius: '8px', padding: '14px 16px' }}>
-                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '6px' }}>Primary associations</p>
+                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '6px' }}>Primary associations</p>
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-dark)', margin: 0, lineHeight: '1.6' }}>{color.primary}</p>
               </div>
               <div style={{ background: color.light, border: `1px solid ${color.border}`, borderRadius: '8px', padding: '14px 16px' }}>
-                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '6px' }}>Secondary / subversive</p>
+                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '6px' }}>Secondary / subversive</p>
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-dark)', margin: 0, lineHeight: '1.6' }}>{color.secondary}</p>
               </div>
             </div>
 
             {/* How it works */}
             <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '10px', padding: '20px 22px', marginBottom: '16px' }}>
-              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '10px' }}>How it works</p>
+              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '10px' }}>How it works</p>
               <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', lineHeight: '1.8', color: 'var(--text-dark)', margin: 0 }}>{color.howItWorks}</p>
             </div>
 
@@ -349,7 +349,7 @@ export default function ColorTheoryLesson() {
 
             {/* Film examples */}
             <div style={{ marginBottom: '16px' }}>
-              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '10px' }}>Key examples</p>
+              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '10px' }}>Key examples</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 {color.examples.map((ex) => (
                   <div key={ex.work} style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '8px', padding: '14px 18px' }}>
@@ -365,7 +365,7 @@ export default function ColorTheoryLesson() {
 
             {/* Writer's note */}
             <div style={{ background: color.light, border: `1px solid ${color.border}`, borderRadius: '8px', padding: '14px 18px' }}>
-              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>For writers: how to use this in prose</p>
+              <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>For writers: how to use this in prose</p>
               <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', lineHeight: '1.7', color: 'var(--text-dark)', margin: 0, fontStyle: 'italic' }}>{color.writersNote}</p>
             </div>
           </section>
@@ -381,7 +381,7 @@ export default function ColorTheoryLesson() {
               <div key={i} style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '10px', padding: '20px 22px' }}>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
                   <div style={{ flexShrink: 0, width: '26px', height: '26px', borderRadius: '50%', background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '1px' }}>
-                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
+                    <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
                   </div>
                   <div>
                     <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: '700', color: 'var(--text-dark)', margin: '0 0 8px' }}>{item.title}</h3>

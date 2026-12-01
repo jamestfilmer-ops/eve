@@ -80,8 +80,8 @@ export default function ColorContrastLesson() {
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <span className="badge">Visual</span>
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)' }}>9 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Intermediate</span>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)' }}>9 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Intermediate</span>
                       <LessonProgress slug="color-contrast" />
           </div>
         </div>
@@ -117,7 +117,7 @@ export default function ColorContrastLesson() {
               )}
 
               <div>
-                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Examples</p>
+                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Examples</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
                   {type.examples.map((ex) => (
                     <div key={ex.film} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', background: 'var(--off-white)', borderRadius: '6px', padding: '10px 12px' }}>

@@ -35,9 +35,9 @@ export default function Lesson() {
             All lessons
           </Link>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F0F2FF', color: '#3D52C4' }}>Framework</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)' }}>6 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Beginner</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F0F2FF', color: '#3D52C4' }}>Framework</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>6 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Beginner</span>
                       <LessonProgress slug="freytags-pyramid" />
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function Lesson() {
 
         {/* Visual pyramid */}
         <div className="reveal" style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '12px', padding: '28px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '20px' }}>The arc</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '20px' }}>The arc</p>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: '3px', height: '100px', marginBottom: '10px' }}>
             {[
               { h: 28, color: '#D3CDEE' },
@@ -82,7 +82,7 @@ export default function Lesson() {
           </div>
           <div style={{ display: 'flex', gap: '3px' }}>
             {['Exposition', 'Rising Action', 'Climax', 'Falling Action', 'Denouement'].map((l, i) => (
-              <div key={i} style={{ flex: 1, fontSize: '10px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', textAlign: 'center', lineHeight: '1.3' }}>{l}</div>
+              <div key={i} style={{ flex: 1, fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', textAlign: 'center', lineHeight: '1.3' }}>{l}</div>
             ))}
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function Lesson() {
               <div key={i} style={{ display: 'flex', gap: '0', borderRadius: i === 0 ? '8px 8px 0 0' : i === stages.length - 1 ? '0 0 8px 8px' : '0', overflow: 'hidden', border: '1px solid var(--border)', marginBottom: i < stages.length - 1 ? '-1px' : '0' }}>
                 <div style={{ width: '120px', flexShrink: 0, background: s.color, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '16px 8px', gap: '4px' }}>
                   <span style={{ fontFamily: 'var(--font-display)', fontSize: '13px', fontWeight: '700', color: s.textColor, textAlign: 'center', lineHeight: '1.2' }}>{s.name}</span>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', color: s.textColor, opacity: 0.7 }}>{s.pct}</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: s.textColor, opacity: 0.7 }}>{s.pct}</span>
                 </div>
                 <div style={{ padding: '16px 20px', flex: 1 }}>
                   <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', lineHeight: '1.7', color: 'var(--text-dark)', margin: '0 0 8px' }}>{s.desc}</p>
@@ -117,14 +117,14 @@ export default function Lesson() {
         </div>
 
         <div className="reveal" style={{ background: 'var(--green-pale)', border: '1px solid var(--green-border)', borderLeft: '3px solid var(--green)', borderRadius: '10px', padding: '18px 22px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '8px', fontWeight: '600' }}>Use it as a diagnostic</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '8px', fontWeight: '600' }}>Use it as a diagnostic</p>
           <p style={{ fontFamily: 'var(--font-ui)', fontSize: '15px', lineHeight: '1.75', color: 'var(--text-dark)', margin: 0, fontWeight: '500' }}>
             Draw the pyramid for your story. Mark your inciting incident, your highest tension moment, and your resolution. If the highest tension falls in the wrong place — too early, too late, or never clearly present — you have found your structural problem.
           </p>
         </div>
 
         <div className="reveal" style={{ background: 'var(--green)', borderRadius: '12px', padding: '24px 28px', marginTop: '8px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', marginBottom: '10px' }}>Try this</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)', marginBottom: '10px' }}>Try this</p>
           <p style={{ fontFamily: 'var(--font-ui)', fontSize: '15px', lineHeight: '1.75', color: '#fff', margin: 0, fontWeight: '500' }}>
             Take a film you know well and identify each of the five stages. Time them roughly. Then ask: is the climax at or near the midpoint? Is there real falling action, or does the film jump straight to resolution? What the film does with each stage reveals what it is prioritizing.
           </p>

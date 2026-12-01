@@ -117,8 +117,8 @@ export default function LightingAndStoryLesson() {
           </div>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <span className="badge">Visual</span>
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)' }}>13 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Intermediate</span>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)' }}>13 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Intermediate</span>
                       <LessonProgress slug="lighting-and-story" />
           </div>
         </div>
@@ -156,7 +156,7 @@ export default function LightingAndStoryLesson() {
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '19px', fontWeight: '700', color: 'var(--text-dark)', margin: 0, flex: 1 }}>
                   {concept.name}
                 </h2>
-                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', color: 'var(--green)', background: 'var(--green-pale)', border: '1px solid var(--green-border)', padding: '2px 8px', borderRadius: '4px', flexShrink: 0 }}>
+                <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--green)', background: 'var(--green-pale)', border: '1px solid var(--green-border)', padding: '2px 8px', borderRadius: '4px', flexShrink: 0 }}>
                   {concept.category}
                 </span>
               </div>
@@ -182,7 +182,7 @@ export default function LightingAndStoryLesson() {
               )}
 
               <div>
-                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Examples</p>
+                <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Examples</p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '7px' }}>
                   {concept.examples.map((ex) => (
                     <div key={ex.film} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', background: 'var(--off-white)', borderRadius: '6px', padding: '10px 12px' }}>

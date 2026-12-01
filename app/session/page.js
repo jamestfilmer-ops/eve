@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic'
 import { useState, useEffect, Suspense } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { supabase } from '../../lib/supabase'
+import { supabase, getSessionUser } from '../../lib/supabase'
 import { useToast } from '../components/Toast'
 
 // ─── Beat checklists ──────────────────────────────────────────────────────────
@@ -209,8 +209,8 @@ function DailyPrompt() {
     <div style={{ border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden', marginBottom: '32px' }}>
       <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'var(--off-white)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)' }}>Writing Prompt</span>
-          <span style={{ fontSize: '11px', fontWeight: '600', padding: '2px 8px', borderRadius: '20px', background: colors.bg, color: colors.color, border: '1px solid ' + colors.border, fontFamily: 'var(--font-ui)' }}>{prompt.category}</span>
+          <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)' }}>Writing Prompt</span>
+          <span style={{ fontSize: '12px', fontWeight: '600', padding: '2px 8px', borderRadius: '20px', background: colors.bg, color: colors.color, border: '1px solid ' + colors.border, fontFamily: 'var(--font-ui)' }}>{prompt.category}</span>
         </div>
         <button
           onClick={() => setPromptIdx(i => (i + 1) % writingPrompts.length)}
@@ -259,7 +259,7 @@ function SessionInner() {
 
   // ── Load user + projects ──────────────────────────────────────────────────
   useEffect(() => {
-    supabase.auth.getUser().then(async ({ data: { user } }) => {
+    getSessionUser().then(async ({ data: { user } }) => {
       if (!user) { setLoading(false); return }
       setUser(user)
 
@@ -392,7 +392,7 @@ function SessionInner() {
             </div>
           ) : (
             <div>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>
                 Choose a project
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -515,7 +515,7 @@ function SessionInner() {
                 }}>
                   {isDone
                     ? <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5L9 3" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                    : <span style={{ fontSize: '11px', color: 'var(--text-soft)', fontWeight: '600', fontFamily: 'var(--font-mono)' }}>{i + 1}</span>
+                    : <span style={{ fontSize: '12px', color: 'var(--text-soft)', fontWeight: '600', fontFamily: 'var(--font-mono)' }}>{i + 1}</span>
                   }
                 </div>
                 <div style={{ flex: 1 }}>

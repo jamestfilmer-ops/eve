@@ -81,9 +81,9 @@ export default function LessonShortStoryMarkets() {
             All lessons
           </a>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F5F0FF', color: '#7C3AED' }}>Short Story</span>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)' }}>6 min</span>
-            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>Intermediate</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px', background: '#F5F0FF', color: '#7C3AED' }}>Short Story</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>6 min</span>
+            <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>Intermediate</span>
                       <LessonProgress slug="short-story-markets" />
           </div>
         </div>
@@ -130,8 +130,8 @@ export default function LessonShortStoryMarkets() {
                       {m.name} &rarr;
                     </a>
                     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: tier.color, background: 'rgba(255,255,255,0.6)', padding: '2px 8px', borderRadius: '4px', border: '1px solid ' + tier.border }}>{m.pays}</span>
-                      <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', background: 'var(--off-white)', padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--border)' }}>{m.length}</span>
+                      <span style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: tier.color, background: 'rgba(255,255,255,0.6)', padding: '2px 8px', borderRadius: '4px', border: '1px solid ' + tier.border }}>{m.pays}</span>
+                      <span style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', background: 'var(--off-white)', padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--border)' }}>{m.length}</span>
                     </div>
                   </div>
                   <div style={{ padding: '12px 16px' }}>
@@ -150,7 +150,7 @@ export default function LessonShortStoryMarkets() {
           {tips.map((tip, i) => (
             <div key={i} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
               <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: 'var(--green-pale)', border: '1px solid var(--green-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '700', color: 'var(--green)' }}>{i + 1}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: 'var(--green)' }}>{i + 1}</span>
               </div>
               <p style={{ fontSize: '14px', color: 'var(--text-mid)', lineHeight: '1.7', margin: 0, fontFamily: 'var(--font-ui)' }}>{tip}</p>
             </div>
@@ -158,7 +158,7 @@ export default function LessonShortStoryMarkets() {
         </div>
 
         <div style={{ background: 'var(--off-white)', border: '1px solid var(--border)', borderRadius: '10px', padding: '16px 20px', marginBottom: '28px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Tools for tracking submissions</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Tools for tracking submissions</p>
           {[
             { name: 'Submittable', url: 'https://www.submittable.com/', note: 'The standard platform. Most journals use it for submission management.' },
             { name: 'Duotrope', url: 'https://duotrope.com/', note: 'Paid service ($5/mo) with response time data and acceptance rates across thousands of markets.' },

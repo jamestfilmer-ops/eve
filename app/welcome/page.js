@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { supabase } from '../../lib/supabase'
+import { supabase, getSessionUser } from '../../lib/supabase'
 
 const MEDIA = [
   {
@@ -132,7 +132,7 @@ export default function WelcomePage() {
   const [animating, setAnimating] = useState(false)
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => {
+    getSessionUser().then(({ data: { user } }) => {
       if (!user) { router.push('/auth'); return }
       const n = user.user_metadata?.full_name || user.email?.split('@')[0] || ''
       setName(n)
@@ -147,7 +147,7 @@ export default function WelcomePage() {
   async function saveAndGo(href) {
     // Save preferences to profile
     try {
-      const { data: { user } } = await supabase.auth.getUser()
+      const { data: { user } } = await getSessionUser()
       if (user) {
         await supabase.from('profiles').upsert({
           id: user.id,
@@ -216,7 +216,7 @@ export default function WelcomePage() {
           {/* ── STEP 1: Medium ── */}
           {step === 1 && (
             <>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '14px' }}>Question 1 of 2</p>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '14px' }}>Question 1 of 2</p>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(18px, 3vw, 24px)', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '6px' }}>
                 What are you working on?
               </h2>
@@ -245,7 +245,7 @@ export default function WelcomePage() {
           {/* ── STEP 2: Stage ── */}
           {step === 2 && (
             <>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '14px' }}>Question 2 of 2</p>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '14px' }}>Question 2 of 2</p>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(18px, 3vw, 24px)', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '6px' }}>
                 Where are you in the process?
               </h2>
@@ -276,7 +276,7 @@ export default function WelcomePage() {
               <div style={{ marginBottom: '20px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
                   <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: 'var(--green)' }} />
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>You&apos;re all set</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>You&apos;re all set</span>
                 </div>
                 <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(18px, 3vw, 24px)', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '6px' }}>
                   Where do you want to start?

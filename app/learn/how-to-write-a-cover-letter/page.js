@@ -17,7 +17,7 @@ export default function LessonCoverLetter() {
             All lessons
           </Link>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', background: 'var(--green-pale)', color: 'var(--green)', border: '1px solid var(--green-border)', padding: '3px 8px', borderRadius: '4px' }}>Short Fiction</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', background: 'var(--green-pale)', color: 'var(--green)', border: '1px solid var(--green-border)', padding: '3px 8px', borderRadius: '4px' }}>Short Fiction</span>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>5 min</span>
             <LessonProgress slug="how-to-write-a-cover-letter" />
           </div>
@@ -43,7 +43,7 @@ export default function LessonCoverLetter() {
         </p>
 
         <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '12px', padding: '28px', marginBottom: '36px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '16px' }}>The standard cover letter — four sentences</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '16px' }}>The standard cover letter — four sentences</p>
           <p style={{ fontSize: '15px', lineHeight: '1.9', color: 'var(--text-dark)', margin: 0 }}>
             Dear [Editor&apos;s name],<br /><br />
             I am submitting my short story &ldquo;[Title]&rdquo; ([word count] words) for your consideration.<br /><br />
@@ -100,7 +100,7 @@ export default function LessonCoverLetter() {
         </p>
 
         <div style={{ background: 'var(--green-pale)', border: '1px solid var(--green-border)', borderRadius: '12px', padding: '20px 24px', marginTop: '36px', marginBottom: '36px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '12px' }}>The rule</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '12px' }}>The rule</p>
           <p style={{ fontSize: '15px', lineHeight: '1.8', color: 'var(--text-dark)', margin: 0 }}>
             A cover letter that does not distract from the story is a good cover letter. The goal is to give the editor the minimum necessary information and then get out of the way. Your job in the cover letter is to not give them a reason to stop reading before they reach the story.
           </p>

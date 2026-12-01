@@ -82,7 +82,7 @@ function Pricing() {
             </button>
             <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)} style={{ minHeight: '44px', padding: '7px 20px', borderRadius: '30px', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontWeight: '600', fontSize: '13px', background: annual ? 'var(--green)' : 'transparent', color: annual ? '#fff' : 'var(--text-mid)', transition: 'all 0.15s', display: 'flex', alignItems: 'center', gap: '8px' }}>
               Annual
-              <span style={{ fontSize: '11px', fontWeight: '700', background: annual ? 'rgba(255,255,255,0.25)' : 'var(--green-pale)', color: annual ? '#fff' : 'var(--green)', padding: '2px 8px', borderRadius: '10px' }}>Save 50%</span>
+              <span style={{ fontSize: '12px', fontWeight: '700', background: annual ? 'rgba(255,255,255,0.25)' : 'var(--green-pale)', color: annual ? '#fff' : 'var(--green)', padding: '2px 8px', borderRadius: '10px' }}>Save 50%</span>
             </button>
           </div>
         </div>
@@ -90,7 +90,7 @@ function Pricing() {
         <div style={{ maxWidth: '820px', margin: '0 auto', padding: '0 24px', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px' }}>
 
           <div style={{ background: 'var(--white)', border: '1.5px solid var(--border)', borderRadius: '16px', padding: '32px', boxShadow: 'var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.9)', transition: 'box-shadow 0.28s var(--ease-out), border-color 0.22s ease' }}>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Free</p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Free</p>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: '6px', marginBottom: '6px' }}>
               <span style={{ fontFamily: 'var(--font-display)', fontSize: '44px', fontWeight: '700', color: 'var(--text-dark)', lineHeight: 1 }}>$0</span>
               <span style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-soft)', paddingBottom: '6px' }}>forever</span>
@@ -108,8 +108,8 @@ function Pricing() {
           </div>
 
           <div className="surface-dark" style={{ background: 'var(--grad-ink)', border: '1.5px solid var(--green)', borderRadius: '16px', padding: '32px', position: 'relative', overflow: 'hidden', boxShadow: 'var(--shadow-green), inset 0 1px 0 rgba(255,255,255,0.12)' }}>
-            <div style={{ position: 'absolute', top: '16px', right: '16px', background: 'rgba(255,255,255,0.2)', color: '#fff', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '20px' }}>Most popular</div>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', marginBottom: '8px' }}>Pro</p>
+            <div style={{ position: 'absolute', top: '16px', right: '16px', background: 'rgba(255,255,255,0.2)', color: '#fff', fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '20px' }}>Most popular</div>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.65)', marginBottom: '8px' }}>Pro</p>
             <div style={{ display: 'flex', alignItems: 'flex-end', gap: '6px', marginBottom: '6px' }}>
               <span style={{ fontFamily: 'var(--font-display)', fontSize: '44px', fontWeight: '700', color: '#fff', lineHeight: 1 }}>${(annual ? annualMonthly : monthlyPrice).toFixed(2)}</span>
               <span style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(255,255,255,0.65)', paddingBottom: '6px' }}>/ month</span>
@@ -146,13 +146,13 @@ function Pricing() {
         <div style={{ maxWidth: '820px', margin: '64px auto 0', padding: '0 24px' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '24px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '24px', textAlign: 'center' }}>Full comparison</h2>
           <div style={{ background: 'var(--white)', border: '1px solid var(--border)', borderRadius: '12px', overflow: 'hidden', boxShadow: 'var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.9)' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 120px 120px', borderBottom: '2px solid var(--border)' }}>
+            <div className="cmp-row" style={{ display: 'grid', gridTemplateColumns: '1fr 120px 120px', borderBottom: '2px solid var(--border)' }}>
               <div style={{ padding: '14px 20px' }} />
-              <div style={{ padding: '14px 20px', textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)' }}>Free</div>
-              <div style={{ padding: '14px 20px', textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)', fontWeight: '700' }}>Pro</div>
+              <div style={{ padding: '14px 20px', textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)' }}>Free</div>
+              <div style={{ padding: '14px 20px', textAlign: 'center', fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)', fontWeight: '700' }}>Pro</div>
             </div>
             {COMPARISON.map((row, i) => (
-              <div key={row.feature} style={{ display: 'grid', gridTemplateColumns: '1fr 120px 120px', borderBottom: i < COMPARISON.length - 1 ? '1px solid var(--border)' : 'none', background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
+              <div key={row.feature} className="cmp-row" style={{ display: 'grid', gridTemplateColumns: '1fr 120px 120px', borderBottom: i < COMPARISON.length - 1 ? '1px solid var(--border)' : 'none', background: i % 2 === 0 ? 'transparent' : 'rgba(0,0,0,0.015)' }}>
                 <div style={{ padding: '13px 20px', fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-dark)' }}>{row.feature}</div>
                 <div style={{ padding: '13px 20px', textAlign: 'center' }}>
                   {row.free === true ? <svg width="16" height="16" viewBox="0 0 16 16" style={{ margin: '0 auto', display: 'block' }}><path d="M3 8l3.5 3.5L13 5" stroke="var(--green)" strokeWidth="2" fill="none" strokeLinecap="round"/></svg>
@@ -188,7 +188,7 @@ function Pricing() {
             { q: 'Can I cancel Pro anytime?', a: 'Yes. Cancel from your profile page and you keep Pro access until the end of your billing period.' },
             { q: 'What happens to my projects if I cancel?', a: 'Your projects stay in your account. On the free plan you can still view them but will need to upgrade to access the Pro workspace tabs.' },
             { q: 'Will prices go up?', a: 'Possibly. If they do, existing subscribers keep their current rate.' },
-            { q: 'Is there a student discount?', a: 'Not yet — but at $5 per month on annual billing, it is already priced with students in mind.' },
+            { q: 'Is there a student discount?', a: 'Not yet — but at $2.50 a month on annual billing ($30 a year), it is already priced with students in mind.' },
           ].map((item, i) => (
             <div key={i} style={{ borderTop: '1px solid var(--border)', padding: '20px 0' }}>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', fontWeight: '600', color: 'var(--text-dark)', marginBottom: '6px' }}>{item.q}</p>

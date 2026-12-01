@@ -44,7 +44,7 @@ export function UnsplashImage({ id, alt, credit, creditUrl, caption, aspectRatio
               href={creditUrl || 'https://unsplash.com'}
               target="_blank"
               rel="noopener noreferrer"
-              style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', color: 'var(--text-soft)', textDecoration: 'none', whiteSpace: 'nowrap' }}
+              style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)', textDecoration: 'none', whiteSpace: 'nowrap' }}
             >
               Photo: {credit} / Unsplash
             </a>
@@ -88,7 +88,7 @@ export function WikiImage({ src, alt, caption, credit, aspectRatio = '4/3' }) {
             </span>
           )}
           {credit && (
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', color: 'var(--text-soft)', whiteSpace: 'nowrap' }}>
+            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)', whiteSpace: 'nowrap' }}>
               Public domain / Wikimedia Commons
             </span>
           )}

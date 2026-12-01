@@ -172,7 +172,7 @@ function StatusBadge({ status }) {
     return (
       <span style={{
         fontFamily: 'JetBrains Mono, monospace',
-        fontSize: '10px',
+        fontSize: '12px',
         letterSpacing: '0.08em',
         textTransform: 'uppercase',
         color: 'var(--green)',
@@ -186,7 +186,7 @@ function StatusBadge({ status }) {
   return (
     <span style={{
       fontFamily: 'JetBrains Mono, monospace',
-      fontSize: '10px',
+      fontSize: '12px',
       letterSpacing: '0.08em',
       textTransform: 'uppercase',
       color: 'var(--text-soft)',
@@ -231,7 +231,7 @@ function LessonCard({ lesson, section }) {
         {lesson.preview}
       </p>
       <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-        <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', color: 'var(--text-soft)' }}>{lesson.time}</span>
+        <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--text-soft)' }}>{lesson.time}</span>
         <span style={{ color: 'var(--border)' }}>|</span>
         <span style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>{lesson.level}</span>
         {isLive && (
@@ -257,7 +257,7 @@ export default function VisualCraftPage() {
       {/* Hero */}
       <section style={{ background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', padding: '44px 24px 40px' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)', marginBottom: '16px' }}>
+          <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)', marginBottom: '16px' }}>
             Visual Craft
           </p>
           <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(30px, 5vw, 52px)', fontWeight: '700', color: '#fff', lineHeight: '1.12', marginBottom: '20px', maxWidth: '700px' }}>
@@ -286,7 +286,7 @@ export default function VisualCraftPage() {
             { label: 'Master Filmmakers', count: featuredFilmmakers.length + ' profiles', desc: 'The cinematographers and directors who defined visual storytelling' },
           ].map((item) => (
             <div key={item.label}>
-              <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '4px' }}>{item.count}</div>
+              <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--green)', marginBottom: '4px' }}>{item.count}</div>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '4px' }}>{item.label}</div>
               <div style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-mid)' }}>{item.desc}</div>
             </div>
@@ -300,7 +300,7 @@ export default function VisualCraftPage() {
         <section style={{ marginBottom: '64px' }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px', marginBottom: '8px', paddingBottom: '16px', borderBottom: '2px solid var(--green)' }}>
             <div>
-              <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Course 1</div>
+              <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Course 1</div>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: '700', color: 'var(--text-dark)', margin: 0 }}>
                 Color Theory in Storytelling
               </h2>
@@ -323,7 +323,7 @@ export default function VisualCraftPage() {
         <section style={{ marginBottom: '64px' }}>
           <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px', marginBottom: '8px', paddingBottom: '16px', borderBottom: '2px solid var(--green)' }}>
             <div>
-              <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Course 2</div>
+              <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Course 2</div>
               <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: '700', color: 'var(--text-dark)', margin: 0 }}>
                 Cinematography: The Grammar of Film
               </h2>
@@ -345,7 +345,7 @@ export default function VisualCraftPage() {
         {/* Featured Filmmakers */}
         <section style={{ marginBottom: '64px' }}>
           <div style={{ paddingBottom: '16px', borderBottom: '2px solid var(--green)', marginBottom: '24px' }}>
-            <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Reference</div>
+            <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Reference</div>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 30px)', fontWeight: '700', color: 'var(--text-dark)', margin: 0 }}>
               Visual Masters to Study
             </h2>
@@ -360,7 +360,7 @@ export default function VisualCraftPage() {
                   <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '16px', fontWeight: '700', color: 'var(--text-dark)', margin: 0 }}>
                     {person.name}
                   </h3>
-                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', color: 'var(--green)', background: 'var(--green-pale)', border: '1px solid var(--green-border)', padding: '2px 8px', borderRadius: '4px' }}>
+                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', color: 'var(--green)', background: 'var(--green-pale)', border: '1px solid var(--green-border)', padding: '2px 8px', borderRadius: '4px' }}>
                     {person.role}
                   </span>
                 </div>
@@ -389,7 +389,7 @@ export default function VisualCraftPage() {
             ].map((point, i) => (
               <div key={i} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
                 <div style={{ flexShrink: 0, width: '22px', height: '22px', borderRadius: '50%', background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center', marginTop: '1px' }}>
-                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '11px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
+                  <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '12px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
                 </div>
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-dark)', lineHeight: '1.75', margin: 0 }}>{point}</p>
               </div>

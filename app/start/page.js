@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { supabase } from '../../lib/supabase'
+import { supabase, getSessionUser } from '../../lib/supabase'
 import { useToast } from '../components/Toast'
 import { FRAMEWORK_GUIDED_PROMPTS, UNIVERSAL_PREMISE_QUESTIONS } from '../../lib/storyStarterPrompts'
 import { usePlan } from '../components/usePlan'
@@ -71,10 +71,10 @@ function StepBar({ step }) {
               }}>
                 {done
                   ? <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6l3 3 5-5" stroke="#fff" strokeWidth="2" fill="none" strokeLinecap="round"/></svg>
-                  : <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '700', color: active ? '#fff' : 'var(--text-soft)' }}>{i + 1}</span>
+                  : <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: active ? '#fff' : 'var(--text-soft)' }}>{i + 1}</span>
                 }
               </div>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', letterSpacing: '0.06em', textTransform: 'uppercase', color: active ? 'var(--green)' : done ? 'var(--text-mid)' : 'var(--text-soft)', whiteSpace: 'nowrap' }}>{label}</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.06em', textTransform: 'uppercase', color: active ? 'var(--green)' : done ? 'var(--text-mid)' : 'var(--text-soft)', whiteSpace: 'nowrap' }}>{label}</span>
             </div>
             {i < STEP_LABELS.length - 1 && (
               <div style={{ flex: 1, height: '2px', background: done ? 'var(--green)' : 'var(--border)', margin: '0 4px', marginBottom: '22px', transition: 'background 0.3s ease' }} />
@@ -139,7 +139,7 @@ export default function StoryStarter() {
   const [beatAnswers, setBeatAnswers] = useState({})
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => setUser(data?.user || null))
+    getSessionUser().then(({ data }) => setUser(data?.user || null))
   }, [])
 
   const fw = FRAMEWORK_GUIDED_PROMPTS[framework] || null
@@ -237,7 +237,7 @@ export default function StoryStarter() {
   const renderSeed = () => (
     <div>
       <div style={{ marginBottom: '8px' }}>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>Step 1 of 5</span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>Step 1 of 5</span>
       </div>
       <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 32px)', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '8px', lineHeight: '1.2' }}>
         What&apos;s the seed?
@@ -277,7 +277,7 @@ export default function StoryStarter() {
   const renderFramework = () => (
     <div>
       <div style={{ marginBottom: '8px' }}>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>Step 2 of 5</span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>Step 2 of 5</span>
       </div>
       <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 32px)', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '8px', lineHeight: '1.2' }}>
         Pick a framework
@@ -300,8 +300,8 @@ export default function StoryStarter() {
             }}
           >
             <div style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', fontWeight: '700', color: framework === f.id ? 'var(--green)' : 'var(--text-dark)', marginBottom: '3px' }}>{f.label}</div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)', marginBottom: '4px' }}>{f.acts}</div>
-            <div style={{ fontFamily: 'var(--font-ui)', fontSize: '11px', color: 'var(--text-soft)' }}>{f.best}</div>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', marginBottom: '4px' }}>{f.acts}</div>
+            <div style={{ fontFamily: 'var(--font-ui)', fontSize: '12px', color: 'var(--text-soft)' }}>{f.best}</div>
           </button>
         ))}
       </div>
@@ -323,7 +323,7 @@ export default function StoryStarter() {
     return (
       <div>
         <div style={{ marginBottom: '8px' }}>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>Step 3 of 5</span>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>Step 3 of 5</span>
         </div>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 32px)', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '8px', lineHeight: '1.2' }}>
           Dig into the premise
@@ -351,7 +351,7 @@ export default function StoryStarter() {
   const renderBeats = () => (
     <div>
       <div style={{ marginBottom: '8px' }}>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>Step 4 of 5</span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>Step 4 of 5</span>
       </div>
       <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 32px)', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '8px', lineHeight: '1.2' }}>
         Map the key beats
@@ -367,9 +367,9 @@ export default function StoryStarter() {
         <div key={b.beat} style={{ marginBottom: '28px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
             <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: 'var(--green)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: '#fff' }}>{i + 1}</span>
             </div>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)' }}>
               Act {b.act} · {b.beat}
             </span>
           </div>
@@ -395,7 +395,7 @@ export default function StoryStarter() {
     return (
       <div>
         <div style={{ marginBottom: '8px' }}>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>Step 5 of 5</span>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--green)' }}>Step 5 of 5</span>
         </div>
         <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 3vw, 32px)', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '8px', lineHeight: '1.2' }}>
           Ready to build
@@ -407,7 +407,7 @@ export default function StoryStarter() {
         {/* Summary card */}
         <div style={{ background: '#fff', border: '1.5px solid var(--border)', borderRadius: '12px', overflow: 'hidden', marginBottom: '28px', boxShadow: 'var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.9)' }}>
           <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--border)', background: 'var(--off-white)' }}>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Your story</p>
+            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>Your story</p>
             <p style={{ fontFamily: 'var(--font-display)', fontSize: '20px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '6px' }}>{title}</p>
             <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-mid)', lineHeight: '1.6', fontStyle: 'italic' }}>{oneLiner}</p>
           </div>
@@ -418,7 +418,7 @@ export default function StoryStarter() {
               { label: 'Beats you mapped', value: `${answeredBeats} of 5` },
             ].map(({ label, value }) => (
               <div key={label}>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>{label}</p>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '4px' }}>{label}</p>
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', fontWeight: '700', color: 'var(--text-dark)' }}>{value}</p>
               </div>
             ))}

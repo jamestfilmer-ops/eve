@@ -69,7 +69,7 @@ export default function LessonGenreFictionMarkets() {
             All lessons
           </Link>
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', background: 'var(--green-pale)', color: 'var(--green)', border: '1px solid var(--green-border)', padding: '3px 8px', borderRadius: '4px' }}>Short Fiction</span>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '600', letterSpacing: '0.08em', textTransform: 'uppercase', background: 'var(--green-pale)', color: 'var(--green)', border: '1px solid var(--green-border)', padding: '3px 8px', borderRadius: '4px' }}>Short Fiction</span>
             <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>8 min</span>
             <LessonProgress slug="genre-fiction-markets" />
           </div>
@@ -110,8 +110,8 @@ export default function LessonGenreFictionMarkets() {
                       {m.name} &rarr;
                     </a>
                     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: tier.color, background: 'rgba(255,255,255,0.6)', padding: '2px 8px', borderRadius: '4px', border: '1px solid ' + tier.border }}>{m.pays}</span>
-                      <span style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', background: 'var(--off-white)', padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--border)' }}>{m.length}</span>
+                      <span style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: tier.color, background: 'rgba(255,255,255,0.6)', padding: '2px 8px', borderRadius: '4px', border: '1px solid ' + tier.border }}>{m.pays}</span>
+                      <span style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', background: 'var(--off-white)', padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--border)' }}>{m.length}</span>
                     </div>
                   </div>
                   <div style={{ padding: '12px 16px' }}>
@@ -130,7 +130,7 @@ export default function LessonGenreFictionMarkets() {
           {tips.map((tip, i) => (
             <div key={i} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
               <div style={{ width: '22px', height: '22px', borderRadius: '50%', background: 'var(--green-pale)', border: '1px solid var(--green-border)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '700', color: 'var(--green)' }}>{i + 1}</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: 'var(--green)' }}>{i + 1}</span>
               </div>
               <p style={{ fontSize: '14px', color: 'var(--text-mid)', lineHeight: '1.7', margin: 0, fontFamily: 'var(--font-ui)' }}>{tip}</p>
             </div>
@@ -138,7 +138,7 @@ export default function LessonGenreFictionMarkets() {
         </div>
 
         <div style={{ background: 'var(--off-white)', border: '1px solid var(--border)', borderRadius: '10px', padding: '16px 20px', marginBottom: '28px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Tools and resources</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '8px' }}>Tools and resources</p>
           {[
             { name: 'The Submission Grinder', url: 'https://thegrinder.diabolicalplots.com/', note: 'Free. Tracks response times and acceptance rates for genre markets specifically. Better than Duotrope for SF/F/H.' },
             { name: 'SFWA Pro Markets List', url: 'https://www.sfwa.org/nebula-awards/nebula-awards-information/qualifying-pro-markets/', note: 'The official list of qualifying professional markets. Updated regularly.' },

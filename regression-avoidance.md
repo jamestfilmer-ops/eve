@@ -151,3 +151,10 @@ End of Regression Avoidance Protocol.
 - **Account deletion cancels Stripe first.** Keep that order in `/api/delete-account`.
 - **Links styled as buttons:** use `<Link className="btn-primary">`, never `<Link><button>`.
 - **Never call `supabase.auth.*` or a Supabase query inside an `onAuthStateChange` callback.** It deadlocks supabase-js: every later auth call on the page hangs (Dec 1, 2026: Projects/Ideas/Profile stuck on skeletons, Sign out dead). Use the `session` argument and wrap any query in `setTimeout(() => ..., 0)`.
+
+## Added Dec 1, 2026 (speed + mobile + email templates)
+- **Client pages read the user with `getSessionUser()` from `lib/supabase.js`, not `supabase.auth.getUser()`.** `getSession` reads the stored session with no network call; `getUser` makes a round trip to Supabase every time. Nav plus each page used to make two of those before any data loaded. API routes still verify with `getUser(token)`: never trust the client session on the server.
+- **No per-visit database pings.** The old `SupabaseWakeup` in `Providers.js` queried the DB on every visit to keep the free project awake. The cron keep-alive does that job; don't put it back in the page.
+- **Minimum font size is 12px.** Nothing at 9, 10 or 11px, inline or in CSS. A 375px audit found 75 to 255 elements under 12px per page before this.
+- **Mobile rules live in the "Mobile polish (Dec 2026)" block at the end of `app/globals.css`.** Classes it depends on: `hero-stats`, `hp-fw-swipe`, `cmp-row` (pricing comparison), `consent-bar`, `footer-grid`, `footer-link`. Renaming one breaks the phone layout silently. Tap targets are 44px (buttons) or 40px (chips) minimum.
+- **Supabase email templates are in `supabase/email-templates/`.** They are pasted into the Supabase Dashboard by hand; editing the files does nothing until someone pastes them again. Keep the `{{ .Tag }}` placeholders intact, and only use `{{ .OldEmail }}`, `{{ .Phone }}` and `{{ .OldPhone }}` in the security notification they belong to.

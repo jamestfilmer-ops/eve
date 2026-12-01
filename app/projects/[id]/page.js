@@ -3,7 +3,7 @@ export const dynamic = 'force-dynamic'
 import React, { useState, useEffect, useCallback, useRef } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { supabase } from '../../../lib/supabase'
+import { supabase, getSessionUser } from '../../../lib/supabase'
 import { useToast } from '../../components/Toast'
 import { PRO_TABS, getPlan, isLimitError, limitMessage, FREE_LIMITS } from '../../../lib/planUtils'
 import DevelopTab from '../../components/DevelopTab'
@@ -104,7 +104,7 @@ export default function ProjectPage() {
 
   // ── Load project + all related data ──────────────────────────────────────
   const load = useCallback(async () => {
-    const { data: { user } } = await supabase.auth.getUser()
+    const { data: { user } } = await getSessionUser()
     if (!user) { setError('Sign in to view this project.'); setLoading(false); return }
 
     const [projRes, charRes, sceneRes, holeRes, themeRes, profileRes] = await Promise.all([
@@ -174,7 +174,7 @@ export default function ProjectPage() {
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '6px', flexWrap: 'wrap' }}>
               <h1 style={{ fontSize: '30px' }}>{project.title}</h1>
               <span style={{
-                fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '500',
+                fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '500',
                 letterSpacing: '0.06em', textTransform: 'uppercase', padding: '3px 10px',
                 borderRadius: '4px', background: ss.bg, color: ss.color, border: `1px solid ${ss.border}`,
               }}>{sLabel}</span>
@@ -230,7 +230,7 @@ export default function ProjectPage() {
               )}
               {t === 'Plot Holes' && !locked && plotHoles.filter(h => h.status === 'open').length > 0 && (
                 <span style={{
-                  marginLeft: '6px', fontSize: '10px', fontFamily: 'var(--font-mono)',
+                  marginLeft: '6px', fontSize: '12px', fontFamily: 'var(--font-mono)',
                   background: 'var(--amber-pale)', color: 'var(--amber)',
                   border: '1px solid var(--amber-border)', padding: '1px 6px', borderRadius: '10px',
                 }}>
@@ -301,7 +301,7 @@ function ProTabGate({ tabName }) {
           <path d="M6 8V5.5a3 3 0 016 0V8" stroke="var(--green)" strokeWidth="1.5" fill="none"/>
         </svg>
       </div>
-      <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '10px' }}>
+      <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '10px' }}>
         Pro feature
       </p>
       <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '10px' }}>
@@ -379,7 +379,7 @@ function OverviewTab({ project, characters, scenes, plotHoles, onUpdate }) {
               ].map((s, i) => (
                 <div key={i} className="card-static" style={{ padding: '18px 20px' }}>
                   <p style={{ fontSize: '28px', fontFamily: 'var(--font-display)', color: s.warn ? 'var(--amber)' : 'var(--green)', fontWeight: '700', marginBottom: '4px' }}>{s.value}</p>
-                  <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>{s.label}</p>
+                  <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>{s.label}</p>
                 </div>
               ))}
             </div>
@@ -387,7 +387,7 @@ function OverviewTab({ project, characters, scenes, plotHoles, onUpdate }) {
             {total > 0 && (
               <div className="card-static" style={{ gridColumn: '1 / -1', padding: '18px 22px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Draft progress</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Draft progress</span>
                   <span style={{ fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '13px', color: pct === 100 ? 'var(--green)' : 'var(--text-soft)' }}>{pct}%</span>
                 </div>
                 <div style={{ height: '7px', background: 'var(--off-white)', borderRadius: '4px', overflow: 'hidden', marginBottom: nextScene ? '14px' : '0' }}>
@@ -397,7 +397,7 @@ function OverviewTab({ project, characters, scenes, plotHoles, onUpdate }) {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <span style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-ui)' }}>Next up:</span>
                     {nextScene.beat_label && (
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', padding: '2px 7px', borderRadius: '4px', background: 'var(--green-pale)', color: 'var(--green)', border: '1px solid var(--green-border)' }}>{nextScene.beat_label}</span>
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', padding: '2px 7px', borderRadius: '4px', background: 'var(--green-pale)', color: 'var(--green)', border: '1px solid var(--green-border)' }}>{nextScene.beat_label}</span>
                     )}
                     <span style={{ fontSize: '13px', fontWeight: '500', color: 'var(--text)', fontFamily: 'var(--font-body)' }}>{nextScene.title}</span>
                   </div>
@@ -415,7 +415,7 @@ function OverviewTab({ project, characters, scenes, plotHoles, onUpdate }) {
 
       {/* Recent characters */}
       <div className="card-static" style={{ padding: '22px' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>Characters</p>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>Characters</p>
         {characters.length === 0
           ? <p style={{ fontSize: '13px', color: 'var(--text-soft)' }}>No characters yet.</p>
           : characters.slice(0, 4).map(c => (
@@ -430,7 +430,7 @@ function OverviewTab({ project, characters, scenes, plotHoles, onUpdate }) {
 
       {/* Recent plot holes */}
       <div className="card-static" style={{ padding: '22px' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>Open Plot Holes</p>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '14px' }}>Open Plot Holes</p>
         {openHoles === 0
           ? <p style={{ fontSize: '13px', color: 'var(--text-soft)' }}>None open. Clean draft.</p>
           : plotHoles.filter(h => h.status === 'open').slice(0, 4).map(h => (
@@ -443,7 +443,7 @@ function OverviewTab({ project, characters, scenes, plotHoles, onUpdate }) {
       {/* Export */}
       <div className="card-static" style={{ padding: '22px', gridColumn: '1 / -1', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '4px' }}>Export</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '4px' }}>Export</p>
           <p style={{ fontSize: '14px', color: 'var(--text-mid)' }}>Download your outline, scenes, and characters as a formatted PDF.</p>
         </div>
         <button
@@ -478,7 +478,7 @@ function LoglineEditor({ project, onUpdate }) {
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
-        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Logline</p>
+        <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Logline</p>
         {!editing && (
           <button onClick={() => setEditing(true)} style={{ background: 'none', border: 'none', fontSize: '12px', color: 'var(--green)', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '2px' }}>
             {val ? 'Edit' : 'Add logline'}
@@ -632,7 +632,7 @@ function CharactersTab({ projectId, characters, setCharacters, toast }) {
 
       {adding && (
         <div className="card-static" style={{ padding: '22px', marginBottom: '20px', borderColor: 'var(--green-border)' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '16px' }}>New Character</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '16px' }}>New Character</p>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '12px' }}>
             <div>
               <label style={labelStyle}>Name *</label>
@@ -734,11 +734,11 @@ function CharacterCard({ character, expanded, onToggle, onUpdate, onDelete }) {
           <div style={{ minWidth: 0 }}>
             <p style={{ fontWeight: '600', fontSize: '15px', marginBottom: '3px' }}>{character.name}</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '5px', alignItems: 'center' }}>
-              {character.role && <span style={{ fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-ui)' }}>{character.role}</span>}
-              {age        && <span style={{ fontSize: '11px', background: '#F3F4F6', color: '#374151', borderRadius: '4px', padding: '1px 6px', fontFamily: 'var(--font-ui)' }}>{age}</span>}
-              {ethnicity  && <span style={{ fontSize: '11px', background: '#F3F4F6', color: '#374151', borderRadius: '4px', padding: '1px 6px', fontFamily: 'var(--font-ui)' }}>{ethnicity}</span>}
-              {faith      && <span style={{ fontSize: '11px', background: 'var(--green-pale)', color: 'var(--green)', borderRadius: '4px', padding: '1px 6px', fontFamily: 'var(--font-ui)' }}>{faith}</span>}
-              {occupation && <span style={{ fontSize: '11px', background: '#F3F4F6', color: '#374151', borderRadius: '4px', padding: '1px 6px', fontFamily: 'var(--font-ui)' }}>{occupation}</span>}
+              {character.role && <span style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-ui)' }}>{character.role}</span>}
+              {age        && <span style={{ fontSize: '12px', background: '#F3F4F6', color: '#374151', borderRadius: '4px', padding: '1px 6px', fontFamily: 'var(--font-ui)' }}>{age}</span>}
+              {ethnicity  && <span style={{ fontSize: '12px', background: '#F3F4F6', color: '#374151', borderRadius: '4px', padding: '1px 6px', fontFamily: 'var(--font-ui)' }}>{ethnicity}</span>}
+              {faith      && <span style={{ fontSize: '12px', background: 'var(--green-pale)', color: 'var(--green)', borderRadius: '4px', padding: '1px 6px', fontFamily: 'var(--font-ui)' }}>{faith}</span>}
+              {occupation && <span style={{ fontSize: '12px', background: '#F3F4F6', color: '#374151', borderRadius: '4px', padding: '1px 6px', fontFamily: 'var(--font-ui)' }}>{occupation}</span>}
             </div>
           </div>
         </div>
@@ -778,7 +778,7 @@ function CharacterCard({ character, expanded, onToggle, onUpdate, onDelete }) {
                     transition: 'all 0.15s',
                   }}>
                   {s.label}
-                  {sectionFilled > 0 && !isActive && <span style={{ marginLeft: '5px', fontSize: '10px', color: 'var(--green)', fontWeight: '700' }}>·</span>}
+                  {sectionFilled > 0 && !isActive && <span style={{ marginLeft: '5px', fontSize: '12px', color: 'var(--green)', fontWeight: '700' }}>·</span>}
                 </button>
               )
             })}
@@ -829,7 +829,7 @@ function CharacterCard({ character, expanded, onToggle, onUpdate, onDelete }) {
                   const val = dGet(character, f.key)
                   return (
                     <div key={f.key}>
-                      <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>{f.label}</p>
+                      <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>{f.label}</p>
                       <p style={{ fontSize: '13px', color: val ? 'var(--text-mid)' : 'var(--text-soft)', fontStyle: val ? 'normal' : 'italic', lineHeight: '1.5' }}>{val || '—'}</p>
                     </div>
                   )
@@ -838,7 +838,7 @@ function CharacterCard({ character, expanded, onToggle, onUpdate, onDelete }) {
                   const val = dGet(character, f.key)
                   return (
                     <div key={f.key} style={{ gridColumn: '1 / -1' }}>
-                      <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>{f.label}</p>
+                      <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>{f.label}</p>
                       <p style={{ fontSize: '13px', color: val ? 'var(--text-mid)' : 'var(--text-soft)', fontStyle: val ? 'normal' : 'italic', lineHeight: '1.6' }}>{val || '—'}</p>
                     </div>
                   )
@@ -1228,7 +1228,7 @@ function BeatTrackerTab({ project, toast, scenes, setScenes }) {
                       border: `2px solid ${isDone ? 'var(--green)' : 'var(--border)'}`,
                       color: isDone ? '#fff' : 'var(--text-soft)',
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      fontSize: '11px', fontFamily: 'var(--font-mono)', fontWeight: '700',
+                      fontSize: '12px', fontFamily: 'var(--font-mono)', fontWeight: '700',
                       transition: 'all 0.2s ease',
                     }}>
                       {isDone
@@ -1241,11 +1241,11 @@ function BeatTrackerTab({ project, toast, scenes, setScenes }) {
                         <p style={{ fontSize: '14px', fontWeight: '700', color: 'var(--text-dark)', fontFamily: 'var(--font-ui)', lineHeight: '1.3' }}>{beat}</p>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           {val.length > 0 && (
-                            <span style={{ fontSize: '10px', color: isSaved ? 'var(--green)' : 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
+                            <span style={{ fontSize: '12px', color: isSaved ? 'var(--green)' : 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
                               {isSaved ? 'Saved' : 'Saving…'}
                             </span>
                           )}
-                          <span style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-soft)', background: 'var(--off-white)', padding: '2px 7px', borderRadius: '4px', border: '1px solid var(--border)' }}>
+                          <span style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--text-soft)', background: 'var(--off-white)', padding: '2px 7px', borderRadius: '4px', border: '1px solid var(--border)' }}>
                             Act {actNumber}
                           </span>
                         </div>
@@ -1293,7 +1293,7 @@ function BeatTrackerTab({ project, toast, scenes, setScenes }) {
                         </svg>
                         <span style={{ fontSize: '13px', color: 'var(--text-dark)', fontFamily: 'var(--font-ui)', flex: 1 }}>{sc.title}</span>
                         <span style={{
-                          fontSize: '10px', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em',
+                          fontSize: '12px', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em',
                           color: sc.status === 'complete' ? 'var(--green)' : 'var(--text-soft)',
                           background: sc.status === 'complete' ? 'var(--green-pale)' : 'var(--border)',
                           padding: '2px 6px', borderRadius: '4px',
@@ -1515,7 +1515,7 @@ function ScenesTab({ projectId, scenes, setScenes, framework, toast }) {
       {/* Add form */}
       {adding && (
         <div className="card-static" style={{ padding: '22px', marginBottom: '20px', borderColor: 'var(--green-border)' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '16px' }}>New Scene</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '16px' }}>New Scene</p>
           <div className="form-3col" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '14px', marginBottom: '14px' }}>
             <div>
               <label style={labelStyle}>Scene title *</label>
@@ -1562,7 +1562,7 @@ function ScenesTab({ projectId, scenes, setScenes, framework, toast }) {
       {/* Scenes grouped by act */}
       {Object.entries(byAct).sort(([a],[b]) => a - b).map(([act, actScenes]) => (
         <div key={act} style={{ marginBottom: '28px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '10px' }}>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '10px' }}>
             Act {act} · {actScenes.length} scene{actScenes.length !== 1 ? 's' : ''}
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -1613,14 +1613,14 @@ function SceneRow({ scene, framework, onUpdate, onDelete }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', flex: 1 }} onClick={() => setExpanded(!expanded)}>
           {scene.beat_label && (
             <span style={{
-              fontFamily: 'var(--font-mono)', fontSize: '10px', padding: '2px 7px',
+              fontFamily: 'var(--font-mono)', fontSize: '12px', padding: '2px 7px',
               borderRadius: '4px', background: 'var(--green-pale)', color: 'var(--green)',
               border: '1px solid var(--green-border)', flexShrink: 0,
             }}>{scene.beat_label}</span>
           )}
           <p style={{ fontSize: '14px', fontWeight: '500' }}>{scene.title}</p>
           {wordCount > 0 && (
-            <span style={{ fontSize: '10px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)', flexShrink: 0 }}>
+            <span style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)', flexShrink: 0 }}>
               {wordCount}w
             </span>
           )}
@@ -1681,7 +1681,7 @@ function SceneRow({ scene, framework, onUpdate, onDelete }) {
                   ...(hasGuidance ? [{ key: 'guide', label: 'Beat Guide' }] : []),
                 ].map(t => (
                   <button key={t.key} onClick={() => setSubTab(t.key)} style={{
-                    padding: '4px 12px', borderRadius: '14px', fontSize: '11px', cursor: 'pointer',
+                    padding: '4px 12px', borderRadius: '14px', fontSize: '12px', cursor: 'pointer',
                     fontFamily: 'var(--font-ui)', fontWeight: subTab === t.key ? '700' : '500',
                     background: subTab === t.key ? 'var(--green)' : '#F9FAFB',
                     color: subTab === t.key ? '#fff' : 'var(--text-soft)',
@@ -1689,8 +1689,8 @@ function SceneRow({ scene, framework, onUpdate, onDelete }) {
                   }}>{t.label}</button>
                 ))}
                 <div style={{ marginLeft: 'auto', display: 'flex', gap: '8px', alignItems: 'center' }}>
-                  <button className="btn-ghost" onClick={() => setEditing(true)} style={{ fontSize: '11px', padding: '4px 10px' }}>Edit details</button>
-                  <button onClick={onDelete} style={{ background: 'none', border: 'none', fontSize: '11px', color: '#991B1B', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Delete</button>
+                  <button className="btn-ghost" onClick={() => setEditing(true)} style={{ fontSize: '12px', padding: '4px 10px' }}>Edit details</button>
+                  <button onClick={onDelete} style={{ background: 'none', border: 'none', fontSize: '12px', color: '#991B1B', cursor: 'pointer', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Delete</button>
                 </div>
               </div>
 
@@ -1720,10 +1720,10 @@ function SceneRow({ scene, framework, onUpdate, onDelete }) {
                     }}
                   />
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '6px' }}>
-                    <span style={{ fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
                       {wordCount > 0 ? `${wordCount} words` : 'Start writing'}
                     </span>
-                    <span style={{ fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-ui)' }}>
+                    <span style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-ui)' }}>
                       {draftSaving ? 'Saving...' : wordCount > 0 ? 'Saved' : ''}
                     </span>
                   </div>
@@ -2805,7 +2805,7 @@ function FrameworkProgressBar({ framework, scenes, stubs }) {
       {Object.entries(acts).sort(([a],[b]) => a - b).map(([act, actStubs]) => (
         <div key={act} style={{ marginBottom: '14px' }}>
           <div style={{
-            fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)',
+            fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)',
             textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px',
           }}>
             Act {act}
@@ -2821,7 +2821,7 @@ function FrameworkProgressBar({ framework, scenes, stubs }) {
                   title={isDone ? stub.beat_label + ' — complete' : isPresent ? stub.beat_label + ' — in progress' : stub.beat_label + ' — not started'}
                   style={{
                     display: 'flex', alignItems: 'center', gap: '5px',
-                    padding: '4px 10px', borderRadius: '20px', fontSize: '11px',
+                    padding: '4px 10px', borderRadius: '20px', fontSize: '12px',
                     fontFamily: 'var(--font-ui)', fontWeight: '600',
                     background: isDone ? color : isPresent ? 'var(--green-pale)' : '#F9FAFB',
                     color: isDone ? '#fff' : isPresent ? 'var(--green)' : 'var(--text-soft)',
@@ -2881,14 +2881,14 @@ function BeatGuidancePanel({ framework, beatLabel }) {
     }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
         <span style={{
-          fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: '700',
+          fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700',
           color: 'var(--green)', textTransform: 'uppercase', letterSpacing: '0.07em',
         }}>
           Beat Guide
         </span>
         {guidance.page && (
           <span style={{
-            fontSize: '10px', fontFamily: 'var(--font-ui)', color: 'var(--text-soft)',
+            fontSize: '12px', fontFamily: 'var(--font-ui)', color: 'var(--text-soft)',
             background: '#fff', border: '1px solid var(--border)', borderRadius: '4px',
             padding: '1px 6px',
           }}>{guidance.page}</span>
@@ -2897,7 +2897,7 @@ function BeatGuidancePanel({ framework, beatLabel }) {
 
       <div style={{ display: 'grid', gap: '12px' }}>
         <div>
-          <p style={{ fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '11px', color: 'var(--green)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '5px' }}>
+          <p style={{ fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '12px', color: 'var(--green)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '5px' }}>
             What this beat must accomplish
           </p>
           <p style={{ fontSize: '13px', color: 'var(--text)', fontFamily: 'var(--font-body)', lineHeight: '1.65' }}>
@@ -2906,7 +2906,7 @@ function BeatGuidancePanel({ framework, beatLabel }) {
         </div>
 
         <div style={{ borderTop: '1px solid var(--green-border)', paddingTop: '12px' }}>
-          <p style={{ fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '11px', color: '#92400E', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '5px' }}>
+          <p style={{ fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '12px', color: '#92400E', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '5px' }}>
             Most common mistake
           </p>
           <p style={{ fontSize: '13px', color: 'var(--text)', fontFamily: 'var(--font-body)', lineHeight: '1.65' }}>
@@ -2915,7 +2915,7 @@ function BeatGuidancePanel({ framework, beatLabel }) {
         </div>
 
         <div style={{ borderTop: '1px solid var(--green-border)', paddingTop: '12px' }}>
-          <p style={{ fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '11px', color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '5px' }}>
+          <p style={{ fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '12px', color: '#1D4ED8', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '5px' }}>
             Ask yourself
           </p>
           <p style={{ fontSize: '13px', color: 'var(--text)', fontFamily: 'var(--font-body)', lineHeight: '1.65', fontStyle: 'italic' }}>
@@ -2982,7 +2982,7 @@ function PlotHolesTab({ projectId, plotHoles, setPlotHoles, toast }) {
       {/* Add form */}
       {adding && (
         <div className="card-static" style={{ padding: '22px', marginBottom: '20px', borderColor: 'var(--amber-border)' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '16px' }}>Flag a Plot Hole</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '16px' }}>Flag a Plot Hole</p>
           <div style={{ marginBottom: '14px' }}>
             <label style={labelStyle}>Describe the hole *</label>
             <textarea
@@ -3029,7 +3029,7 @@ function PlotHolesTab({ projectId, plotHoles, setPlotHoles, toast }) {
       {/* Open holes */}
       {open.length > 0 && (
         <div style={{ marginBottom: '28px' }}>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '10px' }}>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '10px' }}>
             Open · {open.length}
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -3041,7 +3041,7 @@ function PlotHolesTab({ projectId, plotHoles, setPlotHoles, toast }) {
       {/* Resolved holes */}
       {resolved.length > 0 && (
         <div>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '10px' }}>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '10px' }}>
             Resolved · {resolved.length}
           </p>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', opacity: 0.65 }}>
@@ -3085,10 +3085,10 @@ function HoleRow({ hole, onToggle, onDelete }) {
             {hole.description}
           </p>
           <div style={{ display: 'flex', gap: '8px', marginTop: '6px', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', padding: '1px 6px', borderRadius: '3px', background: sc.bg, color: sc.color, border: `1px solid ${sc.border}`, textTransform: 'capitalize' }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', padding: '1px 6px', borderRadius: '3px', background: sc.bg, color: sc.color, border: `1px solid ${sc.border}`, textTransform: 'capitalize' }}>
               {hole.severity}
             </span>
-            <span style={{ fontSize: '11px', color: 'var(--text-soft)' }}>{timeAgo(hole.created_at)}</span>
+            <span style={{ fontSize: '12px', color: 'var(--text-soft)' }}>{timeAgo(hole.created_at)}</span>
           </div>
         </div>
       </div>
@@ -3223,7 +3223,7 @@ function TimelineTab({ scenes, setScenes, toast, projectId }) {
               {/* Act header */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
                 <div style={{
-                  padding: '3px 12px', borderRadius: '20px', fontSize: '11px', fontWeight: '700',
+                  padding: '3px 12px', borderRadius: '20px', fontSize: '12px', fontWeight: '700',
                   fontFamily: 'var(--font-mono)', letterSpacing: '0.06em', textTransform: 'uppercase',
                   background: col.bg, color: col.text, border: `1px solid ${col.border}`,
                 }}>
@@ -3265,7 +3265,7 @@ function TimelineTab({ scenes, setScenes, toast, projectId }) {
                               <path d="M2 6l3 3 5-5" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                             </svg>
                           ) : (
-                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', fontWeight: '700', color: 'var(--text-soft)' }}>{idx + 1}</span>
+                            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: 'var(--text-soft)' }}>{idx + 1}</span>
                           )}
                         </div>
                         {/* Connector line */}
@@ -3302,14 +3302,14 @@ function TimelineTab({ scenes, setScenes, toast, projectId }) {
                                 {scene.title}
                               </p>
                               {scene.beat_label && (
-                                <p style={{ fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)', margin: '2px 0 0', letterSpacing: '0.03em' }}>
+                                <p style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)', margin: '2px 0 0', letterSpacing: '0.03em' }}>
                                   {scene.beat_label}
                                 </p>
                               )}
                             </div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
                               {done && (
-                                <span style={{ fontSize: '10px', fontWeight: '700', color: 'var(--green)', fontFamily: 'var(--font-mono)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>Done</span>
+                                <span style={{ fontSize: '12px', fontWeight: '700', color: 'var(--green)', fontFamily: 'var(--font-mono)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>Done</span>
                               )}
                               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style={{ color: 'var(--text-soft)', transform: isExpanded ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}>
                                 <path d="M3 5l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -3503,7 +3503,7 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
         <div className="card" style={{ padding: '18px', marginBottom: '20px' }}>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'flex-end', marginBottom: '10px' }}>
             <div style={{ flex: 1, minWidth: '160px' }}>
-              <label style={{ fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '6px' }}>Label</label>
+              <label style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '6px' }}>Label</label>
               <input className="input" placeholder="e.g. Identity, Guilt, The Watch…" value={newLabel}
                 onChange={e => setNewLabel(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && addTheme()}
@@ -3511,7 +3511,7 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
               />
             </div>
             <div style={{ minWidth: '140px' }}>
-              <label style={{ fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '6px' }}>Type</label>
+              <label style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '6px' }}>Type</label>
               <select className="input" value={newType} onChange={e => setNewType(e.target.value)}>
                 <option value="theme">Theme</option>
                 <option value="motif">Motif</option>
@@ -3521,7 +3521,7 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
             </div>
           </div>
           <div style={{ marginBottom: '12px' }}>
-            <label style={{ fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '6px' }}>Notes (optional)</label>
+            <label style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', letterSpacing: '0.05em', display: 'block', marginBottom: '6px' }}>Notes (optional)</label>
             <textarea className="input" placeholder="How does this theme manifest in the story?" value={newNotes}
               onChange={e => setNewNotes(e.target.value)}
               rows={2}
@@ -3538,12 +3538,12 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
       {/* Legend */}
       <div style={{ display: 'flex', gap: '12px', marginBottom: '16px', flexWrap: 'wrap' }}>
         {Object.entries(THEME_COLORS).map(([type, c]) => (
-          <div key={type} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
+          <div key={type} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
             <div style={{ width: '10px', height: '10px', borderRadius: '2px', background: c.bg }} />
             {c.label}
           </div>
         ))}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
           <div style={{ width: '10px', height: '10px', borderRadius: '2px', background: 'var(--off-white)', border: '1.5px solid var(--border)' }} />
           Scene
         </div>
@@ -3577,12 +3577,12 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
 
               {/* Zone labels */}
               {themes.length > 0 && (
-                <text x="14" y="22" style={{ fontSize: '10px', fill: '#9aab8a', fontFamily: 'var(--font-mono)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                <text x="14" y="22" style={{ fontSize: '12px', fill: '#9aab8a', fontFamily: 'var(--font-mono)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                   THEMES
                 </text>
               )}
               {scenes.length > 0 && (
-                <text x="14" y="368" style={{ fontSize: '10px', fill: '#9aab8a', fontFamily: 'var(--font-mono)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
+                <text x="14" y="368" style={{ fontSize: '12px', fill: '#9aab8a', fontFamily: 'var(--font-mono)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                   SCENES
                 </text>
               )}
@@ -3634,7 +3634,7 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
                       <rect width="112" height="36" rx="6" fill="rgba(42,39,96,0.04)" />
                     )}
                     <text x="56" y="23" textAnchor="middle"
-                      style={{ fontSize: '11px', fill: isLinked ? '#2A2760' : 'var(--text-dark)', fontFamily: 'var(--font-sans)', fontWeight: isLinked ? '600' : '400', pointerEvents: 'none' }}
+                      style={{ fontSize: '12px', fill: isLinked ? '#2A2760' : 'var(--text-dark)', fontFamily: 'var(--font-sans)', fontWeight: isLinked ? '600' : '400', pointerEvents: 'none' }}
                     >
                       {scene.title.length > 14 ? scene.title.slice(0, 13) + '…' : scene.title}
                     </text>
@@ -3666,7 +3666,7 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
                       <rect width="120" height="44" rx="10" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1.5" strokeDasharray="4,3" />
                     )}
                     <text x="60" y="16" textAnchor="middle"
-                      style={{ fontSize: '9px', fill: 'rgba(255,255,255,0.55)', fontFamily: 'var(--font-mono)', letterSpacing: '0.09em', textTransform: 'uppercase', pointerEvents: 'none' }}
+                      style={{ fontSize: '12px', fill: 'rgba(255,255,255,0.55)', fontFamily: 'var(--font-mono)', letterSpacing: '0.09em', textTransform: 'uppercase', pointerEvents: 'none' }}
                     >
                       {col.label}
                     </text>
@@ -3679,7 +3679,7 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
                       <>
                         <circle cx="108" cy="8" r="9" fill="white" />
                         <text x="108" y="12" textAnchor="middle"
-                          style={{ fontSize: '9px', fontWeight: '700', fill: col.bg, fontFamily: 'var(--font-mono)', pointerEvents: 'none' }}
+                          style={{ fontSize: '12px', fontWeight: '700', fill: col.bg, fontFamily: 'var(--font-mono)', pointerEvents: 'none' }}
                         >{linkedCount}</text>
                       </>
                     )}
@@ -3714,7 +3714,7 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
           {/* Theme list */}
           {themes.length > 0 && (
             <div style={{ marginTop: '28px' }}>
-              <p style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '12px' }}>
+              <p style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '12px' }}>
                 All entries ({themes.length})
               </p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -3728,14 +3728,14 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
                         <div style={{ width: '8px', height: '8px', borderRadius: '2px', background: col.bg, flexShrink: 0 }} />
                         <div style={{ flex: 1 }}>
                           <span style={{ fontSize: '13px', fontWeight: '500', color: 'var(--text-dark)' }}>{t.label}</span>
-                          <span style={{ fontSize: '11px', color: 'var(--text-soft)', marginLeft: '8px', fontFamily: 'var(--font-mono)' }}>{col.label.toLowerCase()}</span>
+                          <span style={{ fontSize: '12px', color: 'var(--text-soft)', marginLeft: '8px', fontFamily: 'var(--font-mono)' }}>{col.label.toLowerCase()}</span>
                         </div>
-                        <span style={{ fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
+                        <span style={{ fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
                           {linkedScenes.length} scene{linkedScenes.length !== 1 ? 's' : ''}
                         </span>
                         <button
                           className="btn-ghost"
-                          style={{ fontSize: '11px', padding: '4px 10px' }}
+                          style={{ fontSize: '12px', padding: '4px 10px' }}
                           onClick={() => {
                             if (isEditing) {
                               setEditingId(null)
@@ -3749,7 +3749,7 @@ function ThemesMapTab({ projectId, scenes, themes, setThemes, toast }) {
                         </button>
                         <button
                           className="btn-danger"
-                          style={{ fontSize: '11px', padding: '4px 10px' }}
+                          style={{ fontSize: '12px', padding: '4px 10px' }}
                           onClick={() => deleteTheme(t.id)}
                         >
                           Remove
@@ -4078,7 +4078,7 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
           <h2 style={{ fontSize: '18px', marginBottom: '3px' }}>Story Map</h2>
           <p style={{ fontSize: '13px', color: 'var(--text-soft)' }}>
             {scenes.length} scene{scenes.length !== 1 ? 's' : ''} &middot; {characters.length} character{characters.length !== 1 ? 's' : ''} &middot; {themes.length} theme{themes.length !== 1 ? 's' : ''}
-            {saving && <span style={{ marginLeft: '10px', color: 'var(--green)', fontFamily: 'var(--font-mono)', fontSize: '11px' }}>Saving&hellip;</span>}
+            {saving && <span style={{ marginLeft: '10px', color: 'var(--green)', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>Saving&hellip;</span>}
           </p>
         </div>
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -4115,11 +4115,11 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
           {showAdd === 'scene' && (
             <>
               <div style={{ flex: 1, minWidth: '150px' }}>
-                <label style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Scene title</label>
+                <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Scene title</label>
                 <input className="input" placeholder="e.g. Opening argument" value={addForm.title || ''} onChange={e => setAddForm(f => ({ ...f, title: e.target.value }))} autoFocus onKeyDown={e => e.key === 'Enter' && submitAdd()} />
               </div>
               <div style={{ minWidth: '110px' }}>
-                <label style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Act</label>
+                <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Act</label>
                 <select className="input" value={addForm.act || 1} onChange={e => setAddForm(f => ({ ...f, act: e.target.value }))}>
                   <option value={1}>Act 1</option>
                   <option value={2}>Act 2</option>
@@ -4131,18 +4131,18 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
           {showAdd === 'character' && (
             <>
               <div style={{ flex: 1, minWidth: '150px' }}>
-                <label style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Name</label>
+                <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Name</label>
                 <input className="input" placeholder="Character name" value={addForm.name || ''} onChange={e => setAddForm(f => ({ ...f, name: e.target.value }))} autoFocus onKeyDown={e => e.key === 'Enter' && submitAdd()} />
               </div>
               <div style={{ flex: 1, minWidth: '140px' }}>
-                <label style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Role</label>
+                <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Role</label>
                 <input className="input" placeholder="e.g. Protagonist" value={addForm.role || ''} onChange={e => setAddForm(f => ({ ...f, role: e.target.value }))} onKeyDown={e => e.key === 'Enter' && submitAdd()} />
               </div>
             </>
           )}
           {showAdd === 'subplot' && (
             <div style={{ flex: 1, minWidth: '200px' }}>
-              <label style={{ fontSize: '11px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Subplot name</label>
+              <label style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', color: 'var(--text-soft)', display: 'block', marginBottom: '5px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Subplot name</label>
               <input className="input" placeholder="e.g. The love story" value={addForm.label || ''} onChange={e => setAddForm(f => ({ ...f, label: e.target.value }))} autoFocus onKeyDown={e => e.key === 'Enter' && submitAdd()} />
             </div>
           )}
@@ -4221,7 +4221,7 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
                     <rect x={zone.x} y={zone.y} width={zone.w} height={zone.h}
                       fill={z.fill} stroke={z.stroke} strokeWidth="1" rx="14" />
                     <text x={zone.x + 12} y={zone.y + 17}
-                      style={{ fontSize: '10px', fontFamily: 'var(--font-mono)', fill: '#888', letterSpacing: '0.09em', textTransform: 'uppercase' }}>
+                      style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', fill: '#888', letterSpacing: '0.09em', textTransform: 'uppercase' }}>
                       ACT {zone.act}
                     </text>
                   </g>
@@ -4251,7 +4251,7 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
                     {edge.label && (
                       <text x={(fc.x + tc.x) / 2} y={(fc.y + tc.y) / 2 - 7}
                         textAnchor="middle"
-                        style={{ fontSize: '9px', fontFamily: 'var(--font-mono)', fill: color, letterSpacing: '0.07em', pointerEvents: 'none' }}>
+                        style={{ fontSize: '12px', fontFamily: 'var(--font-mono)', fill: color, letterSpacing: '0.07em', pointerEvents: 'none' }}>
                         {edge.label.toUpperCase()}
                       </text>
                     )}
@@ -4314,7 +4314,7 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
                     {truncSub && (
                       <text x={nt.w / 2} y={nt.h / 2 + 12}
                         textAnchor="middle"
-                        style={{ fontSize: '9px', fill: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-mono)', letterSpacing: '0.04em', pointerEvents: 'none' }}>
+                        style={{ fontSize: '12px', fill: 'rgba(255,255,255,0.6)', fontFamily: 'var(--font-mono)', letterSpacing: '0.04em', pointerEvents: 'none' }}>
                         {truncSub.toUpperCase()}
                       </text>
                     )}
@@ -4344,12 +4344,12 @@ function StoryMapTab({ projectId, project, scenes, setScenes, characters, setCha
               { color: '#2A2760', label: 'Theme' },
               { color: '#D3CDEE', label: 'Subplot' },
             ].map(({ color, label }) => (
-              <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
+              <div key={label} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--text-soft)', fontFamily: 'var(--font-mono)' }}>
                 <div style={{ width: '10px', height: '10px', borderRadius: '2px', background: color, flexShrink: 0 }} />
                 {label}
               </div>
             ))}
-            <span style={{ marginLeft: 'auto', fontSize: '11px', color: 'var(--text-soft)' }}>
+            <span style={{ marginLeft: 'auto', fontSize: '12px', color: 'var(--text-soft)' }}>
               Drag to move &middot; Draw line to connect &middot; Click line to delete
             </span>
           </div>
@@ -4609,13 +4609,13 @@ function WorldTab({ projectId, project, toast }) {
                 border: active ? '1px solid var(--green)' : '1px solid var(--border)',
                 transition: 'all 0.15s',
               }}>
-              <span style={{ fontSize: '11px' }}>{s.icon}</span>
+              <span style={{ fontSize: '12px' }}>{s.icon}</span>
               {s.label}
               {count > 0 && (
                 <span style={{
                   background: active ? 'rgba(255,255,255,0.25)' : 'var(--green-pale)',
                   color: active ? '#fff' : 'var(--green)',
-                  borderRadius: '10px', padding: '1px 7px', fontSize: '11px', fontWeight: '700',
+                  borderRadius: '10px', padding: '1px 7px', fontSize: '12px', fontWeight: '700',
                 }}>{count}</span>
               )}
             </button>

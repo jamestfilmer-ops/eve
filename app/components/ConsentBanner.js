@@ -19,7 +19,7 @@ export default function ConsentBanner() {
   if (!visible) return null
 
   return (
-    <div style={{
+    <div className="consent-bar" role="region" aria-label="Cookie notice" style={{
       position: 'fixed',
       bottom: 0,
       left: 0,
@@ -59,8 +59,9 @@ export default function ConsentBanner() {
           color: 'var(--green)',
           border: 'none',
           borderRadius: '6px',
+          minHeight: '44px',
           padding: '8px 18px',
-          fontSize: '13px',
+          fontSize: '14px',
           fontWeight: '700',
           fontFamily: 'var(--font-ui)',
           cursor: 'pointer',

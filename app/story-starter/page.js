@@ -4,7 +4,7 @@ export const dynamic = 'force-dynamic'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { supabase } from '../../lib/supabase'
+import { supabase, getSessionUser } from '../../lib/supabase'
 import { useToast } from '../components/Toast'
 import { FRAMEWORK_GUIDED_PROMPTS, UNIVERSAL_PREMISE_QUESTIONS } from '../../lib/storyStarterPrompts'
 import { isLimitError, limitMessage } from '../../lib/planUtils'
@@ -88,7 +88,7 @@ function Progress({ step }) {
                   : <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: '700', color: active ? '#fff' : 'var(--text-soft)' }}>{num}</span>
                 }
               </div>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.06em', textTransform: 'uppercase', color: active ? 'var(--green)' : 'var(--text-soft)', whiteSpace: 'nowrap' }}>{label}</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.06em', textTransform: 'uppercase', color: active ? 'var(--green)' : 'var(--text-soft)', whiteSpace: 'nowrap' }}>{label}</span>
             </div>
             {i < labels.length - 1 && (
               <div style={{ width: '60px', height: '1.5px', background: done ? 'var(--green)' : 'var(--border)', margin: '0 8px', marginBottom: '22px', transition: 'background 0.3s ease', flexShrink: 0 }} />
@@ -138,7 +138,7 @@ export default function StoryStarter() {
     setError('')
 
     try {
-      const { data: { user }, error: authErr } = await supabase.auth.getUser()
+      const { data: { user }, error: authErr } = await getSessionUser()
       if (authErr || !user) { setError('Sign in to create a project.'); setSaving(false); return }
 
       // Insert project
@@ -202,7 +202,7 @@ export default function StoryStarter() {
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7l4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
             My projects
           </Link>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)' }}>Story Starter</span>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)' }}>Story Starter</span>
         </div>
       </div>
 
@@ -277,7 +277,7 @@ export default function StoryStarter() {
 
             {/* Universal questions */}
             <div style={{ marginBottom: '28px' }}>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '16px' }}>Foundation</p>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '16px' }}>Foundation</p>
               {UNIVERSAL_PREMISE_QUESTIONS.map(q => (
                 <PremiseField key={q.id} q={q} value={premiseAnswers[q.id] || ''} onChange={v => handlePremise(q.id, v)} />
               ))}
@@ -286,7 +286,7 @@ export default function StoryStarter() {
             {/* Framework-specific premise questions */}
             {premiseQs.length > 0 && (
               <div style={{ marginBottom: '28px' }}>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '16px' }}>{fData.displayName} — specific</p>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '16px' }}>{fData.displayName} — specific</p>
                 {premiseQs.map(q => (
                   <PremiseField key={q.id} q={q} value={premiseAnswers[q.id] || ''} onChange={v => handlePremise(q.id, v)} />
                 ))}
@@ -351,7 +351,7 @@ export default function StoryStarter() {
 
             {/* Title input */}
             <div style={{ background: '#fff', border: '1.5px solid var(--border)', borderRadius: '12px', padding: '24px', marginBottom: '20px', boxShadow: 'var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.8)' }}>
-              <label style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', display: 'block', marginBottom: '8px' }}>Project title</label>
+              <label style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', display: 'block', marginBottom: '8px' }}>Project title</label>
               <input
                 value={title}
                 onChange={e => { setTitle(e.target.value); setError('') }}
@@ -362,7 +362,7 @@ export default function StoryStarter() {
 
             {/* Summary of what was filled */}
             <div style={{ background: '#fff', border: '1px solid var(--border)', borderRadius: '12px', padding: '20px 24px', marginBottom: '28px' }}>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '14px' }}>What will be pre-loaded</p>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '14px' }}>What will be pre-loaded</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <SummaryRow
                   icon="framework"
@@ -422,7 +422,7 @@ function PremiseField({ q, value, onChange }) {
         <label style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', fontWeight: '600', color: 'var(--text-dark)', lineHeight: '1.4', flex: 1 }}>{q.label}</label>
         <button
           onClick={() => setShowHint(h => !h)}
-          style={{ flexShrink: 0, padding: '3px 8px', borderRadius: '5px', border: '1px solid var(--border)', background: showHint ? 'var(--green-pale)' : 'transparent', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.06em', textTransform: 'uppercase', color: showHint ? 'var(--green)' : 'var(--text-soft)', cursor: 'pointer' }}
+          style={{ flexShrink: 0, padding: '3px 8px', borderRadius: '5px', border: '1px solid var(--border)', background: showHint ? 'var(--green-pale)' : 'transparent', fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.06em', textTransform: 'uppercase', color: showHint ? 'var(--green)' : 'var(--text-soft)', cursor: 'pointer' }}
         >
           {showHint ? 'Hide hint' : 'Hint'}
         </button>
@@ -453,8 +453,8 @@ function BeatCard({ beat, index, total, value, onChange }) {
   return (
     <div style={{ background: '#fff', border: `1.5px solid ${filled ? 'var(--green-border)' : 'var(--border)'}`, borderRadius: '14px', overflow: 'hidden', boxShadow: 'var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,0.85)', transition: 'border-color 0.2s ease' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 20px', borderBottom: '1px solid var(--border)', background: filled ? 'var(--green-pale)' : 'var(--off-white)' }}>
-        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--text-soft)' }}>{index}/{total}</span>
-        <span style={{ background: ac.bg, color: ac.color, border: `1px solid ${ac.border}`, fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px' }}>Act {beat.act}</span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', color: 'var(--text-soft)' }}>{index}/{total}</span>
+        <span style={{ background: ac.bg, color: ac.color, border: `1px solid ${ac.border}`, fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 8px', borderRadius: '4px' }}>Act {beat.act}</span>
         <span style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', fontWeight: '700', color: filled ? 'var(--green)' : 'var(--text-dark)' }}>{beat.beat}</span>
         <div style={{ marginLeft: 'auto', display: 'flex', gap: '8px', alignItems: 'center' }}>
           {filled && (
@@ -462,7 +462,7 @@ function BeatCard({ beat, index, total, value, onChange }) {
           )}
           <button
             onClick={() => setShowHint(h => !h)}
-            style={{ padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--border)', background: showHint ? 'var(--green-pale)' : 'transparent', fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.06em', textTransform: 'uppercase', color: showHint ? 'var(--green)' : 'var(--text-soft)', cursor: 'pointer' }}
+            style={{ padding: '2px 8px', borderRadius: '4px', border: '1px solid var(--border)', background: showHint ? 'var(--green-pale)' : 'transparent', fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.06em', textTransform: 'uppercase', color: showHint ? 'var(--green)' : 'var(--text-soft)', cursor: 'pointer' }}
           >
             {showHint ? 'Hide' : 'Why'}
           </button>

@@ -529,9 +529,9 @@ export default function GlossaryPage() {
                   <p style={{ fontSize: '15px', color: 'var(--text-dark)', lineHeight: '1.75', marginBottom: '12px' }}>{t.definition}</p>
                   {t.related && (
                     <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
-                      <span style={{ fontSize: '11px', color: 'var(--text-soft)', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em' }}>See also:</span>
+                      <span style={{ fontSize: '12px', color: 'var(--text-soft)', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.05em' }}>See also:</span>
                       {t.related.map((r, j) => (
-                        <span key={j} className="badge" style={{ fontSize: '10px', cursor: 'default' }}>{r}</span>
+                        <span key={j} className="badge" style={{ fontSize: '12px', cursor: 'default' }}>{r}</span>
                       ))}
                     </div>
                   )}
