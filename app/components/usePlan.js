@@ -11,9 +11,13 @@ export function usePlan() {
 
   useEffect(() => {
     let mounted = true
-    async function load() {
+
+    // Takes the session as an argument. Never call supabase.auth.* inside an
+    // onAuthStateChange callback: Supabase holds its auth lock while the callback
+    // runs, so getSession()/getUser()/signOut() anywhere else on the page would
+    // wait forever (this froze Projects, Ideas, Profile and Sign out on Dec 1, 2026).
+    async function load(session) {
       try {
-        const { data: { session } } = await supabase.auth.getSession()
         if (!session) { if (mounted) setState({ status: 'guest', plan: guestPlan(), label: null, profile: null, user: null }); return }
         const { data: profile } = await supabase
           .from('profiles')
@@ -26,8 +30,14 @@ export function usePlan() {
         if (mounted) setState({ status: 'guest', plan: guestPlan(), label: null, profile: null, user: null })
       }
     }
-    load()
-    const { data: sub } = supabase.auth.onAuthStateChange(() => load())
+
+    supabase.auth.getSession().then(({ data }) => load(data?.session ?? null))
+
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return
+      // Defer so the database query runs after Supabase releases its auth lock
+      setTimeout(() => load(session), 0)
+    })
     return () => { mounted = false; sub?.subscription?.unsubscribe?.() }
   }, [])
 
