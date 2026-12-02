@@ -2,10 +2,10 @@ import Link from 'next/link'
 
 export const metadata = {
   title: 'About Eve — The Story Behind the Tool',
-  description: 'Eve is a screenwriting craft platform built for writers who believe structure serves the work. No AI. No shortcuts. Just the fundamentals that professionals have used for decades.',
+  description: 'Eve teaches beginners how stories are built, with short lessons on structure, character and dialogue, and gives them a workspace to organize their own screenplay or novel.',
   openGraph: {
     title: 'About Eve — The Story Behind the Tool',
-    description: 'Eve is a screenwriting craft platform built for writers who believe structure serves the work. No AI. No shortcuts.',
+    description: 'Short lessons on how stories are built, and a workspace to organize yours.',
     url: 'https://eve-screenwriting.vercel.app/about',
   },
 }
@@ -60,20 +60,20 @@ const tracks = [
 
 const values = [
   {
-    title: 'No AI. Ever.',
-    body: 'Every word in the Craft Library was written by a human. Every lesson takes a position. AI-generated craft advice is average by design — it reflects the statistical center of every mediocre screenplay ever written. Eve does not do that.',
+    title: 'Beginners first.',
+    body: 'Most craft books assume you already know the vocabulary. The lessons here start from zero, so a fifteen-year-old with a notebook and someone who has been watching movies for sixty years can both follow along.',
   },
   {
-    title: 'Structure serves the work.',
-    body: 'Eve is not prescriptive. The frameworks are tools, not rules. Save the Cat is useful. So is the Fichtean Curve. So is freeform. The goal is always a story that works. The path is yours.',
+    title: 'Structure serves the story.',
+    body: 'Save the Cat is useful. So is the Fichtean Curve, and so is ignoring both. Eve lays the frameworks side by side and lets you pick one, mix them, or write freeform.',
   },
   {
-    title: 'The fundamentals do not change.',
-    body: 'Aristotle described dramatic reversal and recognition in 335 BC. Blake Snyder described the same thing in 2005 with different names. Good craft is not new. It just needs to be explained clearly.',
+    title: 'Old ideas, explained again.',
+    body: 'Aristotle wrote about reversal and recognition around 335 BC. Blake Snyder described much the same moves in 2005 under different names. Most good craft advice is old, so every lesson says where its idea came from.',
   },
   {
-    title: 'Education is always free.',
-    body: 'The entire Craft Library — every lesson, the glossary, the frameworks — is free forever. The tools are what the Writer tier funds. You should never have to pay to learn.',
+    title: 'Your work stays yours.',
+    body: 'Projects are private to your account. We don\'t sell your writing or use it to train anything, and you can export everything or delete your account from the Profile page.',
   },
 ]
 
@@ -100,7 +100,7 @@ export default function AboutPage() {
             Built for the writer who just needs to get the story out
           </h1>
           <p style={{ fontFamily: 'var(--font-ui)', fontSize: '18px', lineHeight: '1.75', color: 'rgba(255,255,255,0.65)', maxWidth: '540px', margin: '0 auto 36px' }}>
-            Eve is a craft library and story workspace. Screenplays, novels, short fiction — all of it. The lessons are free. The tools are worth paying for. No AI anywhere.
+            Eve has short lessons on how stories are built and a workspace for keeping your own story in order. It covers screenplays, novels and short fiction. The beginner lessons and one project are free.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link href="/learn" style={{ display: 'inline-block', background: 'linear-gradient(160deg, #2A2760 0%, var(--green) 55%, #5D57A8 100%)', color: '#fff', fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '14px', padding: '12px 28px', borderRadius: '8px', textDecoration: 'none' }}>Browse the Craft Library</Link>
@@ -160,7 +160,7 @@ export default function AboutPage() {
         <div style={{ marginBottom: '44px' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 3.5vw, 34px)', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '12px' }}>The reading list</h2>
           <p style={{ fontFamily: 'var(--font-ui)', fontSize: '15px', lineHeight: '1.7', color: 'var(--text-mid)', maxWidth: '540px' }}>
-            The books the Craft Library draws from. When a lesson cites McKee or Aristotle, this is where to go deeper. No affiliate links.
+            A few of the books the Craft Library draws from. The full Sourcebook has the rest, sorted by shelf. No affiliate links.
           </p>
         </div>
         <div>
@@ -182,6 +182,7 @@ export default function AboutPage() {
             </a>
           ))}
         </div>
+        <Link href="/sourcebook" style={{ display: 'inline-block', marginTop: '20px', fontFamily: 'var(--font-ui)', fontSize: '14px', fontWeight: '600', color: 'var(--green)', textDecoration: 'none' }}>See the full Sourcebook &rarr;</Link>
       </section>
 
       {/* CTA */}
@@ -189,7 +190,7 @@ export default function AboutPage() {
         <div style={{ maxWidth: '520px', margin: '0 auto' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(26px, 4vw, 36px)', fontWeight: '700', color: '#fff', marginBottom: '16px' }}>Start writing. For free.</h2>
           <p style={{ fontFamily: 'var(--font-ui)', fontSize: '16px', color: 'rgba(255,255,255,0.6)', lineHeight: '1.7', marginBottom: '32px' }}>
-            One project, the full Craft Library, all the fundamentals. No credit card.
+            One project and the beginner lessons. No credit card.
           </p>
           <Link href="/auth" style={{ display: 'inline-block', background: 'var(--green)', color: '#fff', fontFamily: 'var(--font-ui)', fontWeight: '700', fontSize: '15px', padding: '14px 36px', borderRadius: '8px', textDecoration: 'none' }}>Create your free account</Link>
         </div>

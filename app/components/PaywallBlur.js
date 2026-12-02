@@ -50,7 +50,7 @@ export default function PaywallBlur({ children, slug }) {
         <p style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', color: 'var(--text-mid)', maxWidth: '380px', margin: '0 auto 28px', lineHeight: '1.75' }}>
           {isGuest
             ? 'Create a free account to read 10 lessons. Upgrade to Pro for all lessons, every framework, and the full project workspace.'
-            : '$4.99 a month, or $30 a year, unlocks every lesson, all 17 frameworks, and unlimited projects.'}
+            : '$4.99 a month, or $30 a year, opens every lesson, every framework, and unlimited projects.'}
         </p>
 
         <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>

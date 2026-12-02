@@ -4,7 +4,7 @@ import { LEGAL } from '../../lib/legal'
 
 export const metadata = {
   title: 'Terms of Service',
-  description: 'The terms for using Eve, the no-AI story workspace and craft library for writers.',
+  description: 'The terms for using Eve, the craft library and story workspace for writers.',
   alternates: { canonical: '/terms' },
 }
 

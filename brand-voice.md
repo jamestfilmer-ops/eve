@@ -16,7 +16,11 @@ It is not a writing tool. It is not an AI generator. It is a **thinking tool bui
 
 **Literary and nautical.** EB Garamond. Careful language. The voice reads like a good editor — direct, knowing, occasionally dry. The visual feeling: a ship's log written by someone who reads well.
 
-**Anti-AI.** This is a feature, not a disclaimer. Eve contains zero AI. It never writes a word for you. Writers who are tired of being offered shortcuts will find this genuinely refreshing. Lead with it confidently.
+**Beginner-first (Dec 2026, replaces the old "Anti-AI" positioning).** Eve is sold as two things: a place to learn how stories are built, and a place to organize your own story. Do not lead with "No AI" anywhere in marketing copy, badges, headlines or metadata. Isaac's call: it is not the selling point we thought, and the site itself is built with AI help, so the claim reads as hollow. The privacy promise (we never sell writing or use it to train anything) stays, stated plainly, in Privacy, Terms, the consent banner and the pricing note. The app still has no generative features; that is a product rule, not a slogan.
+
+**Voice (Dec 2026).** Write like a thoughtful older brother sharing something worth reading: natural, specific, relaxed, direct. Warmth comes from attention and good choices, not reassurance. No motivational-poster lines, no artificially profound closers, no repeated three-part maxims, no "This isn't just X; it's Y", no second-person openings that diagnose the reader. Vary sentence length, use concrete details, allow humor. A section can end on its last useful sentence. Banned words: delve, tapestry, testament to, beacon of hope, journey (as filler), game-changer, unlock, embark, navigate the, realm, seamless, leverage.
+
+**No hard counts in marketing copy.** Don't write "119 lessons", "17 frameworks", "87+ terms" or "53 scripts" in headlines, pricing bullets or metadata. They go stale the day something is added. Dynamic counts computed from data (like the pills on /learn) are fine.
 
 **Calm and directional.** Like maritime charts — precise, purposeful, not decorative. The design says: you are heading somewhere.
 
@@ -39,7 +43,8 @@ It is not a writing tool. It is not an AI generator. It is a **thinking tool bui
 - Use emojis anywhere in the UI (no exceptions)
 - Use vague superlatives ("amazing," "incredible," "best")
 - Sound like a startup trying to be everyone's friend
-- Offer shortcuts, suggestions, or AI-generated anything
+- Offer shortcuts, suggestions, or generated text inside the product
+- Lead marketing copy with "No AI"
 - Apologize for expecting craft from the writer
 
 ## Design Language

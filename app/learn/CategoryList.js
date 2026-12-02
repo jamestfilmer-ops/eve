@@ -77,7 +77,7 @@ function LessonCard({ item, writtenSlugs, isRead, onRead, plan }) {
         </div>
         <p style={{ fontSize:'12px', color:'var(--text-soft)', lineHeight:'1.55', flex:1, margin:0 }}>{item.preview}</p>
         <p style={{ fontSize:'12px', color:'var(--green)', fontWeight:'600', margin:'10px 0 0' }}>
-          {locked ? 'Unlock with Pro' : 'Read'}
+          {locked ? 'Read with Pro' : 'Read'}
         </p>
       </div>
     </Link>

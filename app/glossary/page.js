@@ -472,11 +472,11 @@ const terms = [
 
 export const metadata = {
   title: "Story Glossary — Screenwriting & Novel Writing Terms Defined",
-  description: "87+ screenwriting and novel writing terms defined precisely — from three-act structure and character arc to query letters, POV, free indirect discourse, and narrative distance. For screenwriters and novelists at every level.",
+  description: "Screenwriting and novel writing terms defined plainly — from three-act structure and character arc to query letters, POV, free indirect discourse, and narrative distance. For screenwriters and novelists at every level.",
   keywords: "screenwriting terms glossary, screenplay terminology, novel writing terms, story structure vocabulary, query letter definition, literary agent terms, point of view types, unreliable narrator, free indirect discourse, narrative distance, story craft glossary",
   openGraph: {
     title: "Story Craft Glossary — Screenwriting & Novel Writing Terms",
-    description: "87+ craft terms defined — from act breaks and subtext to query letters, POV types, and free indirect discourse.",
+    description: "Craft terms defined — from act breaks and subtext to query letters, POV types, and free indirect discourse.",
     url: "https://eve-screenwriting.vercel.app/glossary",
   },
   alternates: {

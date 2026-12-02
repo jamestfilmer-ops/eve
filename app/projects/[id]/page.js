@@ -7,6 +7,7 @@ import { supabase, getSessionUser } from '../../../lib/supabase'
 import { useToast } from '../../components/Toast'
 import { PRO_TABS, getPlan, isLimitError, limitMessage, FREE_LIMITS } from '../../../lib/planUtils'
 import DevelopTab from '../../components/DevelopTab'
+import { buildProjectPdf, projectPdfFilename } from '../../../lib/projectPdf'
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -308,7 +309,7 @@ function ProTabGate({ tabName }) {
         {tabName}
       </h3>
       <p style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', color: 'var(--text-mid)', maxWidth: '380px', margin: '0 auto 28px', lineHeight: '1.75' }}>
-        {descriptions[tabName] || 'Upgrade to Pro to unlock this tool.'}
+        {descriptions[tabName] || 'This tool is part of Pro.'}
       </p>
       <Link href="/pricing" style={{ textDecoration: 'none' }}>
         <button style={{
@@ -332,29 +333,31 @@ function OverviewTab({ project, characters, scenes, plotHoles, onUpdate }) {
   const openHoles   = plotHoles.filter(h => h.status === 'open').length
   const [exporting, setExporting] = useState(false)
 
+  // Built in the browser from data already on screen. The old server route ran
+  // python3 + ReportLab, which Vercel does not have, so every export failed.
   async function exportPDF() {
     setExporting(true)
     try {
-      const { data: { session } } = await supabase.auth.getSession()
-      const res = await fetch('/api/export-pdf', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${session?.access_token}`,
-        },
-        body: JSON.stringify({ projectId: project.id }),
+      const bytes = buildProjectPdf({
+        project,
+        characters,
+        scenes,
+        plotHoles,
+        frameworkName: frameworkLabel[project.framework] || '',
       })
-      if (!res.ok) throw new Error('Export failed')
-      const blob = await res.blob()
+      const blob = new Blob([bytes], { type: 'application/pdf' })
       const url  = URL.createObjectURL(blob)
       const a    = document.createElement('a')
       a.href     = url
-      a.download = `${(project.title || 'project').replace(/[^a-z0-9]/gi,'-').toLowerCase()}.pdf`
+      a.download = projectPdfFilename(project)
+      document.body.appendChild(a)
       a.click()
-      URL.revokeObjectURL(url)
+      a.remove()
+      // Safari cancels the download if the URL is revoked in the same tick.
+      setTimeout(() => URL.revokeObjectURL(url), 4000)
     } catch (err) {
-      console.error(err)
-      alert('Export failed. Try again.')
+      console.error('PDF export failed:', err)
+      alert('The PDF could not be created. Try again, and if it keeps failing, use Export my data on your Profile page.')
     }
     setExporting(false)
   }

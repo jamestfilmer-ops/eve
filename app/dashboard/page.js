@@ -257,10 +257,10 @@ function DashboardInner() {
               <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-soft)', marginBottom: '12px' }}>Quick links</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                 {[
-                  { label: 'Craft library', href: '/learn', sub: '100+ lessons' },
+                  { label: 'Craft library', href: '/learn', sub: 'Short craft lessons' },
                   { label: 'Idea capture', href: '/ideas', sub: 'Sparks and fragments' },
                   { label: 'Frameworks', href: '/frameworks', sub: '7 story structures' },
-                  { label: 'Glossary', href: '/glossary', sub: '87+ terms defined' },
+                  { label: 'Glossary', href: '/glossary', sub: 'Terms, defined plainly' },
                 ].map(link => (
                   <Link key={link.href} href={link.href} style={{ textDecoration: 'none' }}>
                     <div className="track-lesson-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 10px', borderRadius: '6px', cursor: 'pointer' }}>

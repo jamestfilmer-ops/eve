@@ -15,6 +15,7 @@ const STATIC_PAGES = [
   { path: '/road-to-short-story', priority: 0.9,  changeFrequency: 'monthly' },
   { path: '/scripts',             priority: 0.85, changeFrequency: 'monthly' },
   { path: '/glossary',            priority: 0.85, changeFrequency: 'monthly' },
+  { path: '/sourcebook',          priority: 0.8,  changeFrequency: 'monthly' },
   { path: '/reading-list',        priority: 0.8,  changeFrequency: 'monthly' },
   { path: '/genres',              priority: 0.8,  changeFrequency: 'monthly' },
   { path: '/visual-craft',        priority: 0.8,  changeFrequency: 'monthly' },

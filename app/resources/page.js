@@ -90,7 +90,7 @@ export default function ResourcesPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {[
             { label: 'Craft Library', href: '/learn', desc: '65 lessons on structure, character, dialogue, and theme' },
-            { label: 'Story Glossary', href: '/glossary', desc: '87+ terms defined for working writers' },
+            { label: 'Story Glossary', href: '/glossary', desc: 'Craft terms in a sentence or two' },
             { label: 'Session Mode', href: '/session', desc: 'Work through your story beat by beat' },
           ].map((l, i) => (
             <Link key={i} href={l.href} style={{ textDecoration: 'none' }}>

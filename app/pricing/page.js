@@ -7,8 +7,8 @@ import { supabase } from '../../lib/supabase'
 // Nav is rendered by root layout — do not import here
 
 const COMPARISON = [
-  { feature: 'Craft lessons',         free: '10 Start Here lessons',  pro: 'All lessons (119+)'       },
-  { feature: 'Story frameworks',      free: "Hero's Journey + Save the Cat", pro: 'All 17 frameworks'  },
+  { feature: 'Craft lessons',         free: '10 Start Here lessons',  pro: 'Every lesson'             },
+  { feature: 'Story frameworks',      free: "Hero's Journey + Save the Cat", pro: 'Every framework'    },
   { feature: 'Active projects',       free: '1',                       pro: 'Unlimited'                },
   { feature: 'Characters per project',free: 'Up to 4',                 pro: 'Unlimited'                },
   { feature: 'Scenes per project',    free: 'Up to 8',                 pro: 'Unlimited'                },
@@ -20,7 +20,7 @@ const COMPARISON = [
   { feature: 'Timeline view',         free: false,                     pro: true                       },
   { feature: 'Themes Map canvas',     free: false,                     pro: true                       },
   { feature: 'Story Map canvas',      free: false,                     pro: true                       },
-  { feature: 'No AI. Ever.',          free: true,                      pro: true                       },
+  { feature: 'Export or delete your data', free: true,                pro: true                       },
   { feature: 'Your data stays yours', free: true,                      pro: true                       },
 ]
 
@@ -69,11 +69,11 @@ function Pricing() {
             Free to start.<br />Pro when you are ready.
           </h1>
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: '18px', color: 'var(--text-mid)', lineHeight: '1.7', maxWidth: '480px', margin: '0 auto 36px' }}>
-            Ten lessons and a full project workspace are free, forever. Pro unlocks everything.
+            The beginner lessons and one full project are free for good. Pro opens up the rest.
           </p>
           {upgraded && (
             <p role="status" style={{ fontFamily: 'var(--font-sans)', fontSize: '15px', color: 'var(--green)', background: 'var(--green-pale)', border: '1px solid var(--green-border)', borderRadius: '10px', padding: '12px 16px', margin: '0 auto 24px', maxWidth: '480px' }}>
-              Payment received. Pro unlocks as soon as Stripe confirms it, usually within a few seconds. A receipt is on its way to your email.
+              Payment received. Pro switches on as soon as Stripe confirms it, usually within a few seconds. A receipt is on its way to your email.
             </p>
           )}
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', background: 'var(--white)', border: '1px solid var(--border)', borderRadius: '40px', padding: '6px 8px' }}>
@@ -115,7 +115,7 @@ function Pricing() {
               <span style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(255,255,255,0.65)', paddingBottom: '6px' }}>/ month</span>
             </div>
             <p style={{ fontFamily: 'var(--font-sans)', fontSize: '13px', color: 'rgba(255,255,255,0.6)', marginBottom: '4px' }}>{annual ? `Billed $${annualTotal}/year` : 'Billed monthly'}</p>
-            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(255,255,255,0.8)', marginBottom: '28px', lineHeight: '1.5' }}>Everything unlocked. No limits, no friction.</p>
+            <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(255,255,255,0.8)', marginBottom: '28px', lineHeight: '1.5' }}>The whole library and every workspace tool.</p>
             {isPaidPro ? (
               <button type="button" onClick={openPortal} disabled={busy} style={{ width: '100%', padding: '13px', borderRadius: '8px', border: 'none', background: '#fff', fontFamily: 'var(--font-sans)', fontWeight: '700', fontSize: '14px', color: 'var(--green)', cursor: 'pointer' , minHeight: '46px', marginBottom: '12px' }}>{busy ? 'Opening…' : 'Manage billing'}</button>
             ) : (
@@ -133,7 +133,7 @@ function Pricing() {
               <Link href="/privacy" style={{ color: '#fff' }}>Privacy Policy</Link>. Payments are processed by Stripe.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              {['Every lesson — 119 and growing', 'All 17 story frameworks', 'Unlimited projects', 'Plot Holes, Timeline, Themes Map', 'Story Map canvas', 'Unlimited scenes and characters', 'Cancel anytime'].map(f => (
+              {['Every lesson in the library', 'Every story framework', 'Unlimited projects', 'Plot Holes, Timeline, Themes Map', 'Story Map canvas', 'Unlimited scenes and characters', 'Cancel anytime'].map(f => (
                 <div key={f} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
                   <svg width="16" height="16" viewBox="0 0 16 16" style={{ flexShrink: 0, marginTop: '2px' }}><circle cx="8" cy="8" r="7" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" strokeWidth="1"/><path d="M5 8l2 2 4-4" stroke="#fff" strokeWidth="1.5" fill="none" strokeLinecap="round"/></svg>
                   <span style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'rgba(255,255,255,0.9)', lineHeight: '1.5' }}>{f}</span>
@@ -172,9 +172,9 @@ function Pricing() {
         <div style={{ maxWidth: '820px', margin: '48px auto 0', padding: '0 24px' }}>
           <div style={{ background: 'var(--green-pale)', border: '1px solid var(--green-border)', borderRadius: '12px', padding: '28px 32px', display: 'flex', gap: '20px', alignItems: 'flex-start', flexWrap: 'wrap' }}>
             <div style={{ flex: 1, minWidth: '240px' }}>
-              <p style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '6px' }}>No AI. On either plan.</p>
+              <p style={{ fontFamily: 'var(--font-display)', fontSize: '18px', fontWeight: '700', color: 'var(--text-dark)', marginBottom: '6px' }}>Your work stays private.</p>
               <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: 'var(--text-mid)', lineHeight: '1.7', margin: 0 }}>
-                Eve does not write for you, suggest dialogue, or complete your sentences. Free or Pro, the story is yours. Your work is never used to train anything.
+                Free or Pro, your projects are visible only to you. We don&apos;t sell your writing or use it to train anything, and you can export or delete all of it from your Profile page.
               </p>
             </div>
             <Link href="/auth?signup=true" style={{ textDecoration: 'none', alignSelf: 'center', display: 'inline-flex', alignItems: 'center', minHeight: '44px', background: 'var(--green)', color: '#fff', fontFamily: 'var(--font-sans)', fontWeight: '700', fontSize: '14px', padding: '12px 28px', borderRadius: '8px', border: 'none', cursor: 'pointer', whiteSpace: 'nowrap' }}>Start free</Link>

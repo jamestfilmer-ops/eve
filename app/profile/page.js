@@ -189,7 +189,7 @@ export default function ProfilePage() {
         <div className="card" style={{ padding: '18px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div>
             <p style={{ fontSize: '14px', fontWeight: '600', color: 'var(--text-dark)', marginBottom: '2px' }}>
-              {planLabel(profile) || 'Free'}{profile?.paywall_enforced === false && profile?.role !== 'admin' ? ' (early access: everything unlocked)' : ''}
+              {planLabel(profile) || 'Free'}{profile?.paywall_enforced === false && profile?.role !== 'admin' ? ' (early access: everything is open)' : ''}
             </p>
             <p style={{ fontSize: '13px', color: 'var(--text-soft)' }}>
               {profile?.plan && profile.plan !== 'free'

@@ -29,7 +29,7 @@ function checkoutAllowed() {
 
 export async function POST(req) {
   if (!checkoutAllowed()) {
-    return Response.json({ error: 'Pro subscriptions open soon. Early accounts have everything unlocked in the meantime.' }, { status: 503 })
+    return Response.json({ error: 'Pro subscriptions open soon. Early accounts have everything open in the meantime.' }, { status: 503 })
   }
   const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
   try {

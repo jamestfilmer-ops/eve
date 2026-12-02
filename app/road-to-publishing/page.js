@@ -65,7 +65,7 @@ const stages = [
   },
   {
     number: "04",
-    title: "Navigate the query process",
+    title: "How the query process works",
     subtitle: "How agents actually work and what to expect",
     content: [
       "Query 10-15 agents at a time, not everyone simultaneously. Research each agent before querying — know what they represent, what they have sold recently, and what they have said publicly about what they are looking for. A query to an agent who does not represent your genre is not a query. It is noise.",

@@ -7,7 +7,7 @@ export const metadata = {
   keywords: "free screenwriting lessons, how to write a screenplay, story structure lessons, character arc, dialogue writing, how to write a novel, point of view fiction, adaptation screenwriting, save the cat beats, hero journey steps, screenwriting course free, film school alternative online",
   openGraph: {
     title: "Free Screenwriting & Story Craft Lessons",
-    description: "100+ lessons on structure, character, dialogue, theme, directors on craft, visual storytelling, and frameworks. For screenwriters, novelists, and short story writers. Free to start.",
+    description: "Short lessons on structure, character, dialogue, theme, directors on craft, visual storytelling, and frameworks. For screenwriters, novelists, and short story writers. Free to start.",
     url: "https://eve-screenwriting.vercel.app/learn",
   },
   alternates: {
@@ -38,7 +38,7 @@ export default function LearnPage() {
             The craft library.
           </h1>
           <p style={{ fontSize: '15px', color: 'rgba(255,255,255,0.78)', lineHeight: '1.7', maxWidth: '520px', marginBottom: '24px' }}>
-            100+ lessons on structure, character, dialogue, directors on craft, and everything else that separates a story that works from one that doesn&apos;t. Written from first principles. No AI. No filler.
+            Short lessons on structure, character, dialogue, and how directors use the camera. Each one takes a single idea, shows it in a real film or book, and names where it came from.
           </p>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <span className="stat-pill">
