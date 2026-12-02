@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import PaywallBlur from '../../components/PaywallBlur'
-import { UnsplashImage } from '../../components/CraftImage'
+import { LensSketch } from '../../components/CraftDiagrams'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
@@ -18,7 +18,7 @@ const lensTypes = [
       { film: 'Citizen Kane (1941)', note: "Toland's deep focus wide-angle cinematography shows Kane in the foreground while the full environment behind him remains sharp. He is never free of his context." },
       { film: 'Children of Men (2006)', note: "Lubezki uses wide lenses for the combat and chaos sequences—being inside the physical experience, the distortion of space during crisis." },
     ],
-    photo: { id: 'photo-1486325212027-8081e485255e', credit: 'Scott Webb', creditUrl: 'https://unsplash.com/@scottwebb', caption: 'Wide angle—exaggerated perspective, expansive space, small figures dominated by environment' },
+    diagram: 'wide', photo: null,
   },
   {
     name: 'Normal (40mm—60mm)',
@@ -28,7 +28,7 @@ const lensTypes = [
     examples: [
       { film: 'Au Hasard Balthazar (1966)', note: "Bresson's normal lenses create a flat, observational distance. The camera refuses to editorialize about what it shows—making the audience do the emotional work." },
     ],
-    photo: { id: 'photo-1508214751196-bcfd4ca60f91', credit: 'Christian Ferrer', creditUrl: 'https://unsplash.com/@christianferrer', caption: 'Normal focal length—neutral perspective, the world as it appears to the eye, no spatial exaggeration' },
+    diagram: 'normal', photo: null,
   },
   {
     name: 'Telephoto / Long (85mm—400mm+)',
@@ -39,7 +39,7 @@ const lensTypes = [
       { film: 'The Tree of Life (2011)', note: "Lubezki and Malick use long lenses for the intimate domestic scenes—faces in close focus, the world behind them blurred into color. Privacy, isolation, the interior world." },
       { film: 'Zodiac (2007)', note: "Harris Savides uses long telephoto compression for surveillance sequences—the killer is always seen at a distance that makes him feel simultaneously close and untouchable." },
     ],
-    photo: { id: 'photo-1542204165-65bf26472b9b', credit: 'Roberto Nickson', creditUrl: 'https://unsplash.com/@rpnickson', caption: 'Long lens—shallow depth of field separates subject from world, creates isolation and the feeling of stolen intimacy' },
+    diagram: 'tele', photo: null,
   },
 ]
 
@@ -107,9 +107,9 @@ export default function LensesAndDepthLesson() {
                 <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '17px', fontWeight: '700', color: 'var(--text-dark)', margin: '0 0 6px' }}>{lens.name}</h3>
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '13px', color: 'var(--text-soft)', margin: '0 0 12px', fontStyle: 'italic' }}>{lens.properties}</p>
                 <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', lineHeight: '1.8', color: 'var(--text-dark)', margin: '0 0 12px' }}>{lens.emotionalEffect}</p>
-                {lens.photo && (
-                  <div style={{ marginBottom: '12px' }}>
-                    <UnsplashImage id={lens.photo.id} alt={lens.photo.caption} credit={lens.photo.credit} creditUrl={lens.photo.creditUrl} caption={lens.photo.caption} aspectRatio="16/9" />
+                {lens.diagram && (
+                  <div style={{ background: 'var(--off-white)', border: '1px solid var(--border)', borderRadius: '8px', marginBottom: '12px', maxWidth: '520px' }}>
+                    <LensSketch kind={lens.diagram} />
                   </div>
                 )}
                 <div style={{ background: 'var(--off-white)', borderRadius: '6px', padding: '12px 14px', marginBottom: '12px' }}>

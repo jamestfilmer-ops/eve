@@ -33,7 +33,6 @@ const learnGroups = [
       { href: '/visual-craft',      label: 'Visual Craft' },
       { href: '/scripts',           label: 'Famous Scripts' },
       { href: '/sourcebook',        label: 'The Sourcebook' },
-      { href: '/questionnaire',     label: 'Story Questionnaire' },
     ],
   },
 ]
@@ -101,7 +100,7 @@ export default function Nav() {
   async function handleSignOut() { await supabase.auth.signOut(); router.push('/') }
 
   const isActive = (href) => pathname === href || pathname.startsWith(href + '/')
-  const learnActive = ['/learn','/frameworks','/for-beginners','/glossary','/road-to-hollywood','/road-to-publishing','/road-to-short-story','/reading-list','/genres','/visual-craft','/scripts','/sourcebook','/questionnaire'].some(p => isActive(p))
+  const learnActive = ['/learn','/frameworks','/for-beginners','/glossary','/road-to-hollywood','/road-to-publishing','/road-to-short-story','/reading-list','/genres','/visual-craft','/scripts','/sourcebook'].some(p => isActive(p))
   const panelId = 'learn-dropdown-panel'
 
   return (

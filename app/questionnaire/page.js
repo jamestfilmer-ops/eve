@@ -1,6 +1,7 @@
+import Link from 'next/link'
 export const metadata = {
-  title: 'The 150-Question Story Development Questionnaire — Eve',
-  description: 'The complete framework writers and directors use to develop a story before a single word is written. 150 questions across 21 sections, from loose idea to production-ready vision.',
+  title: 'The Story Development Questionnaire — Answer It in Your Project',
+  description: 'The questions writers and directors work through before a story is filmed, from first spark to final shot. Read them here and answer them inside any Eve project.',
   openGraph: {
     title: 'The 150-Question Story Development Questionnaire',
     description: 'From loose idea to locked vision. Every question a writer and director must answer before a camera rolls.',
@@ -442,7 +443,7 @@ export default function QuestionnairePage() {
               padding:'4px 10px',
               borderRadius:'100px',
             }}>
-              Reference
+              Part of every project
             </span>
             <span style={{ fontFamily:'var(--font-mono)',fontSize: '12px',color:'var(--text-soft)' }}>150 questions — 21 sections</span>
           </div>
@@ -459,27 +460,15 @@ export default function QuestionnairePage() {
             The Story Development Questionnaire
           </h1>
 
-          <p style={{ fontFamily:'var(--font-ui)',fontSize:'17px',color:'var(--text-mid)',lineHeight:'1.65',margin:'0 0 28px',maxWidth:'640px' }}>
-            Every question a writer and director must answer before a camera rolls.
-            From loose idea to locked vision — the complete pre-production interrogation.
+          <p style={{ fontFamily:'var(--font-ui)',fontSize:'17px',color:'var(--text-mid)',lineHeight:'1.65',margin:'0 0 14px',maxWidth:'640px' }}>
+            The questions a writer and director work through before anyone films anything, from the first spark to how the final shot should look.
           </p>
-
-          <div style={{ display:'flex',flexWrap:'wrap',gap:'12px' }}>
-            {[
-              { label:'Average development time in Hollywood', value:'800 days' },
-              { label:'Principal photography (actual filming)', value:'30–90 days' },
-              { label:'Questions in this document', value:'150' },
-            ].map((stat, i) => (
-              <div key={i} style={{
-                background:'var(--off-white)',
-                border:'1px solid var(--border)',
-                borderRadius:'10px',
-                padding:'14px 20px',
-              }}>
-                <div style={{ fontFamily:'var(--font-display)',fontSize:'22px',fontWeight:'800',color:'var(--green)',letterSpacing:'-0.02em' }}>{stat.value}</div>
-                <div style={{ fontFamily:'var(--font-ui)',fontSize:'12px',color:'var(--text-soft)',marginTop:'3px' }}>{stat.label}</div>
-              </div>
-            ))}
+          <p style={{ fontFamily:'var(--font-ui)',fontSize:'15px',color:'var(--text-mid)',lineHeight:'1.65',margin:'0 0 26px',maxWidth:'640px' }}>
+            You can read them all below. To answer them, open a project and go to its <strong style={{ color:'var(--text-dark)' }}>Questionnaire</strong> tab. Answers save to that project as you type, and the ones about characters, themes and setting can be sent straight to those tabs.
+          </p>
+          <div style={{ display:'flex',flexWrap:'wrap',gap:'10px' }}>
+            <Link href="/projects" className="btn-primary" style={{ textDecoration:'none',fontSize:'14px',padding:'11px 22px' }}>Answer it in a project</Link>
+            <Link href="/start" className="btn-ghost" style={{ textDecoration:'none',fontSize:'14px',padding:'11px 20px' }}>Start a new story</Link>
           </div>
         </div>
       </div>
@@ -501,9 +490,7 @@ export default function QuestionnairePage() {
             </span>
           </div>
           <p style={{ fontFamily:'var(--font-ui)',fontSize:'14px',color:'var(--text-mid)',margin:0,lineHeight:'1.6' }}>
-            Questions 1–118. This is where the story is invented, argued over, and pressure-tested.
-            In Hollywood, this phase averages 800 days before cameras roll.
-            Writers who also direct (Nolan, Tarantino, Kubrick) live in this layer for years before anyone else touches the project.
+            Questions 1–118. This is where the story gets invented, argued over and tested. Writer-directors like Nolan and Tarantino are known for spending years here before anyone else sees the script.
           </p>
         </div>
 

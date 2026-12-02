@@ -1,7 +1,8 @@
 import Link from 'next/link'
+import { PdStill } from '../../components/CraftImage'
+import { PD } from '../../../lib/pdStills'
 import PaywallBlur from '../../components/PaywallBlur'
 import { AngleDiagram, DutchAngleDiagram } from '../../components/ShotDiagram'
-import { WikiImage } from '../../components/CraftImage'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
@@ -237,30 +238,12 @@ export default function CameraAnglesLesson() {
             Camera angles in the public domain
           </h2>
           <p style={{ fontFamily: 'var(--font-ui)', fontSize: '14px', color: 'var(--text-mid)', lineHeight: '1.7', marginBottom: '20px' }}>
-            These pre-1928 films are fully in the public domain. They are also where many of cinema's angle conventions were invented. Study them as primary sources.
+            These films are in the public domain in the United States. They are also where many of cinema's angle conventions were invented. Study them as primary sources.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px' }}>
-            <WikiImage
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Nosferatu_Orlok.jpg/480px-Nosferatu_Orlok.jpg"
-              alt="Nosferatu 1922 - extreme Dutch angle and shadow"
-              caption="Nosferatu (1922)—F.W. Murnau. German Expressionism invented the horror film's visual grammar: deep shadows, extreme angles, distorted sets."
-              credit={true}
-              aspectRatio="4/5"
-            />
-            <WikiImage
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Metropolis_movie_image.jpg/440px-Metropolis_movie_image.jpg"
-              alt="Metropolis 1927 - low angle industrial scale"
-              caption="Metropolis (1927)—Fritz Lang. Low angles and extreme wide shots established visual language for depicting systems larger than individuals."
-              credit={true}
-              aspectRatio="4/5"
-            />
-            <WikiImage
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/The_Cabinet_of_Dr_Caligari_1920.jpg/480px-The_Cabinet_of_Dr_Caligari_1920.jpg"
-              alt="Cabinet of Dr Caligari 1920 - expressionist angles"
-              caption="The Cabinet of Dr. Caligari (1920)—painted sets with built-in angular distortion. The Dutch angle is the world, not the camera."
-              credit={true}
-              aspectRatio="4/5"
-            />
+            <PdStill still={PD.nosferatuLooming} maxHeight={340} caption="Nosferatu (1922), F.W. Murnau. Count Orlok is framed so he fills the height of the shot, a black shape against a pale ground. German Expressionism worked out much of horror's visual grammar." />
+            <PdStill still={PD.metropolisStreet} maxHeight={340} caption="A set photograph from Metropolis (1927), Fritz Lang. Looking up the canyon of towers, the people below barely register. A system larger than any person in it." />
+            <PdStill still={PD.caligariStreet} maxHeight={340} caption="The Cabinet of Dr. Caligari (1920). The walls, windows and street are painted at slants, so the world itself is tilted before the camera does anything." />
           </div>
         </section>
 

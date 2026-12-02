@@ -259,7 +259,8 @@ function DashboardInner() {
                 {[
                   { label: 'Craft library', href: '/learn', sub: 'Short craft lessons' },
                   { label: 'Idea capture', href: '/ideas', sub: 'Sparks and fragments' },
-                  { label: 'Frameworks', href: '/frameworks', sub: '7 story structures' },
+                  { label: 'Story questionnaire', href: '/questionnaire', sub: 'Lives in each project' },
+                  { label: 'Frameworks', href: '/frameworks', sub: 'Story structures' },
                   { label: 'Glossary', href: '/glossary', sub: 'Terms, defined plainly' },
                 ].map(link => (
                   <Link key={link.href} href={link.href} style={{ textDecoration: 'none' }}>

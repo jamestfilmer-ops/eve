@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import PaywallBlur from '../../components/PaywallBlur'
-import { WikiImage, ImagePair } from '../../components/CraftImage'
+import { PdStill } from '../../components/CraftImage'
+import { PD } from '../../../lib/pdStills'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
@@ -11,7 +12,7 @@ export const metadata = {
 const lightingConcepts = [
   {
     name: 'Hard Light vs Soft Light',
-    photo: { type: 'pair', hard: { type: 'wiki', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Nosferatu_Orlok.jpg/480px-Nosferatu_Orlok.jpg', alt: 'Nosferatu (1922) hard expressionist light', caption: 'Hard light in Nosferatu (1922): every shadow has a knife edge, creating a world where threat is geometrically visible' }, soft: { type: 'wiki', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Buster_Keaton_in_The_General_%281926%29.jpg/480px-Buster_Keaton_in_The_General_%281926%29.jpg', alt: 'The General (1926) natural location light', caption: 'The General (1926): open, natural light that does not dramatize — the world simply exists in even illumination' } },
+    photo: { type: 'pair', hard: { pd: 'nosferatuLooming', caption: 'Hard light: Nosferatu (1922). Crisp edges, deep black, nothing softened.' }, soft: { pd: 'charadeHeadscarf', caption: 'Soft light: a Charade (1963) publicity photo. Even, wrapping light that flatters and reassures.' } },
     category: 'Foundational',
     description: 'The quality of light—whether its edge is sharp or diffused—is the most fundamental lighting choice in cinematography.',
     detail: 'Hard light comes from a small, direct source (a bare bulb, the midday sun, a spotlight). It creates crisp, defined shadows with sharp edges. Hard light reveals—it shows every pore, every crease, every line. It is honest, harsh, and unforgiving. Soft light comes from a large, diffused source (an overcast sky, a light bounced through a silk, a window on a grey day). It wraps around surfaces, creating gradual shadow transitions. Soft light flatters—it makes skin look smooth, rooms look comfortable, the world look kinder than it is. The choice between hard and soft light is a choice about the emotional temperature of the world. Noir lives in hard light. Romantic comedies live in soft light. The horror film that uses soft light is making an argument: this world looks safe, and that appearance is a lie.',
@@ -34,7 +35,7 @@ const lightingConcepts = [
   },
   {
     name: 'Chiaroscuro',
-    photo: { type: 'single', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/M_1931_film.jpg/900px-M_1931_film.jpg', alt: 'M (1931) Fritz Lang chiaroscuro', caption: 'M (1931), dir. Fritz Lang: chiaroscuro used to externalize guilt — half the face in light, half in shadow, neither wholly innocent nor wholly condemned' },
+    photo: { type: 'single', pd: 'kaneMicrophone', caption: "From the Citizen Kane (1941) trailer. One hard source from above, the rest falls to black. The shape is carved out of darkness." },
     category: 'Style',
     description: 'The dramatic use of contrasting light and dark—deep shadow and bright highlight in the same frame.',
     detail: 'Chiaroscuro (Italian: "light-dark") originated in Renaissance painting—Caravaggio and Rembrandt are its masters. In cinema, it is the defining visual grammar of film noir and horror. A chiaroscuro frame does not describe the whole scene: it selects what to reveal and what to hide. The characters exist at the edge of darkness; what they are doing can only be partially seen. This is not just atmosphere—it is information management. A face half in shadow is a face with secrets. A room where the source of danger cannot be seen is a room that is more threatening than one where everything is visible. The darkest shadow in a frame is not emptiness—it is potential. Something could be there.',
@@ -78,7 +79,7 @@ const lightingConcepts = [
   },
   {
     name: 'Colored Light',
-    photo: { type: 'single', src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/The_Cabinet_of_Dr_Caligari_1920.jpg/900px-The_Cabinet_of_Dr_Caligari_1920.jpg', alt: 'The Cabinet of Dr. Caligari (1920) expressionist lighting', caption: 'The Cabinet of Dr. Caligari (1920): light painted onto the set itself — psychological state made literal, interiority externalized through illumination' },
+    photo: { type: 'single', pd: 'nosferatuStairs', caption: "Nosferatu (1922). Silent prints were often tinted by dyeing the film; blue-green usually told the audience it was night. Orlok's shadow climbs the stairs." },
     category: 'Expression',
     description: 'Light with a distinct color cast, either from the source itself or from gels placed over lights.',
     detail: 'Colored light in film is almost always expressionistic—it says "this is not how things look, but this is how things feel." The blue light of a cold, empty bedroom. The red light of danger or passion. The green-yellow of sickness or the uncanny. The golden light of memory and warmth. When a filmmaker uses colored light, they are adding a second layer of emotional information—the scene is not just happening, it is happening in a particular emotional key. The risk is that colored light can feel like obvious emotional instruction. The skill is using it with enough restraint and specificity that it feels earned rather than imposed.',
@@ -171,13 +172,13 @@ export default function LightingAndStoryLesson() {
 
               {concept.photo && concept.photo.type === 'single' && (
                 <div style={{ marginBottom: '16px' }}>
-                  <WikiImage src={concept.photo.src} alt={concept.photo.caption}  caption={concept.photo.caption} aspectRatio="16/9" />
+                  <PdStill still={PD[concept.photo.pd]} caption={concept.photo.caption} maxHeight={380} />
                 </div>
               )}
               {concept.photo && concept.photo.type === 'pair' && (
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '16px' }}>
-                  <WikiImage src={concept.photo.hard.src} alt={concept.photo.hard.caption}  caption={concept.photo.hard.caption} aspectRatio="4/3" />
-                  <WikiImage src={concept.photo.soft.src} alt={concept.photo.soft.caption}  caption={concept.photo.soft.caption} aspectRatio="4/3" />
+                  <PdStill still={PD[concept.photo.hard.pd]} caption={concept.photo.hard.caption} maxHeight={300} />
+                  <PdStill still={PD[concept.photo.soft.pd]} caption={concept.photo.soft.caption} maxHeight={300} />
                 </div>
               )}
 

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import PaywallBlur from '../../components/PaywallBlur'
-import { WikiImage, ImagePair } from '../../components/CraftImage'
+import { PdStill } from '../../components/CraftImage'
+import { PD } from '../../../lib/pdStills'
 import LessonProgress from '../../components/LessonProgress'
 
 export const metadata = {
@@ -12,7 +13,7 @@ const colors = [
   {
     name: 'Red',
     hex: '#C0392B',
-    photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Metropolis_movie_image.jpg/900px-Metropolis_movie_image.jpg', credit: 'Oladimeji Ajegbile', creditUrl: 'https://unsplash.com/@diimejii', caption: 'Saturated red—the most physiologically arousing color, earning its power through contrast' },
+    photo: null,
     light: '#fdf2f2',
     border: '#f5c6c6',
     primary: 'Danger, passion, violence, love, power, warning',
@@ -45,7 +46,7 @@ const colors = [
   {
     name: 'Blue',
     hex: '#2471A3',
-    photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Metropolis_movie_image.jpg/900px-Metropolis_movie_image.jpg', credit: 'Josh Hild', creditUrl: 'https://unsplash.com/@joshhild', caption: 'Cool blue hour—distance, isolation, the receding quality of blue in a frame' },
+    photo: null,
     light: '#f0f6fc',
     border: '#c5dff8',
     primary: 'Cold, isolation, melancholy, trust, technology, authority',
@@ -78,7 +79,7 @@ const colors = [
   {
     name: 'Yellow / Amber',
     hex: '#D4AC0D',
-    photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Metropolis_movie_image.jpg/900px-Metropolis_movie_image.jpg', credit: 'Alvin Engler', creditUrl: 'https://unsplash.com/@alvin_engler', caption: 'Golden hour amber—warmth and nostalgia versus the sickly chartreuse of unease' },
+    photo: { pd: 'charadeColonnade', caption: "Charade (1963). Audrey Hepburn's yellow coat is the warmest, brightest thing in a cold night frame, so the eye goes to her first." },
     light: '#fefbea',
     border: '#f7e68e',
     primary: 'Unease, caution, cowardice, warmth, nostalgia, madness',
@@ -111,7 +112,7 @@ const colors = [
   {
     name: 'Green',
     hex: '#1E8449',
-    photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Metropolis_movie_image.jpg/900px-Metropolis_movie_image.jpg', credit: 'Eberhard Grossgasteiger', creditUrl: 'https://unsplash.com/@eberhardgross', caption: 'Dark forest green—the tension between natural abundance and the uncanny' },
+    photo: null,
     light: '#f0fbf4',
     border: '#a9dfbf',
     primary: 'Nature, growth, envy, poison, the uncanny, money',
@@ -176,7 +177,7 @@ const colors = [
   {
     name: 'Black',
     hex: '#2C3E50',
-    photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Metropolis_movie_image.jpg/900px-Metropolis_movie_image.jpg', credit: 'Drew Hays', creditUrl: 'https://unsplash.com/@drew_hays', caption: 'A single light source in darkness—black as the condition of possibility, not absence' },
+    photo: null,
     light: '#f4f6f7',
     border: '#d5dbdf',
     primary: 'Death, authority, elegance, absence, grief, nihilism, the unknown',
@@ -338,12 +339,7 @@ export default function ColorTheoryLesson() {
 
             {color.photo && (
               <div style={{ marginBottom: '16px' }}>
-                <WikiImage
-                  src={color.photo.src}
-                  alt={color.photo.alt || color.photo.caption}
-                  caption={color.photo.caption}
-                  aspectRatio="16/9"
-                />
+                <PdStill still={PD[color.photo.pd]} caption={color.photo.caption} maxHeight={380} />
               </div>
             )}
 

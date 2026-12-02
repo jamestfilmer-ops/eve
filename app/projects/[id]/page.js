@@ -11,7 +11,7 @@ import { buildProjectPdf, projectPdfFilename } from '../../../lib/projectPdf'
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const TABS = ['Overview', 'Beat Tracker', 'Develop', 'Characters', 'Scenes', 'Plot Holes', 'Timeline', 'Themes Map', 'Story Map', 'World']
+const TABS = ['Overview', 'Beat Tracker', 'Questionnaire', 'Characters', 'Scenes', 'Plot Holes', 'Timeline', 'Themes Map', 'Story Map', 'World']
 
 const frameworkLabel = {
   'save-the-cat':      'Save the Cat',
@@ -94,6 +94,11 @@ export default function ProjectPage() {
   const toast   = useToast()
 
   const [tab,        setTab]        = useState('Overview')
+  // Deep link: /projects/[id]?tab=Questionnaire (used by the /questionnaire page)
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('tab')
+    if (t && TABS.includes(t)) setTab(t)
+  }, [])
   const [project,    setProject]    = useState(null)
   const [characters, setCharacters] = useState([])
   const [scenes,     setScenes]     = useState([])
@@ -247,7 +252,7 @@ export default function ProjectPage() {
       <div className="fade-up fade-up-delay-2">
         {tab === 'Overview'      && <OverviewTab    project={project} characters={characters} scenes={scenes} plotHoles={plotHoles} onUpdate={updateProject} />}
         {tab === 'Beat Tracker'  && <BeatTrackerTab project={project} toast={toast} scenes={scenes} setScenes={setScenes} />}
-        {tab === 'Develop'       && <DevelopTab projectId={id} toast={toast} characters={characters} setCharacters={setCharacters} themes={themes} setThemes={setThemes} />}
+        {tab === 'Questionnaire' && <DevelopTab projectId={id} toast={toast} characters={characters} setCharacters={setCharacters} themes={themes} setThemes={setThemes} />}
         {tab === 'Characters'    && <CharactersTab  projectId={id} characters={characters} setCharacters={setCharacters} toast={toast} />}
         {tab === 'Scenes'      && <ScenesTab      projectId={id} scenes={scenes} setScenes={setScenes} framework={project.framework} toast={toast} />}
         {tab === 'Plot Holes'  && (userPlan === 'pro'

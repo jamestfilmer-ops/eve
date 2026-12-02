@@ -1635,3 +1635,19 @@ a.btn-primary, a.btn-ghost { display: inline-flex; align-items: center; text-dec
 @media (max-width: 560px) {
   .sourcebook-row { grid-template-columns: 1fr !important; }
 }
+
+/* ── Visual Craft diagrams (Dec 2026) ─────────────────────────── */
+@media (max-width: 720px) {
+  .shot-scale-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .shot-card-body { grid-template-columns: 1fr !important; }
+  .example-row { grid-template-columns: 1fr !important; }
+  .angle-grid { grid-template-columns: 1fr !important; }
+  .move-card-body { grid-template-columns: 28px 1fr !important; }
+  .move-card-body .move-diagram { grid-column: 2 / 3; }
+}
+@media (max-width: 620px) {
+  .comp-visuals { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 560px) {
+  .genre-examples { grid-template-columns: 1fr !important; }
+}
